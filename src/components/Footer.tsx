@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Image
-                src="/images/gnosis-logo-white.png"
+                src="/images/brand/gnosis-global-logo-white.png"
                 alt="GNOSIS Global"
                 width={80}
                 height={80}

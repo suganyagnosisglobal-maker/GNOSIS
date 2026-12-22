@@ -41,7 +41,7 @@ export default function SchoolsPage() {
           <div className="lg:col-span-4 flex justify-center">
             <div className="bg-white border border-[#E8DFC5] rounded-2xl p-6 shadow-xs">
               <Image
-                src="/images/school-illustration.png"
+                src="/images/services/gnosis-global-schools-k12-innovation.png"
                 alt="Schools — K–12 Innovation"
                 width={320}
                 height={220}

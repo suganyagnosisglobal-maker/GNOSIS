@@ -114,17 +114,17 @@ export default function HomePage() {
             {[
               {
                 label: "Mission",
-                image: "/images/mission.png",
+                image: "/images/about/gnosis-global-mission.png",
                 text: "To give every institution we work with a clear strategy and the international partnerships to deliver it.",
               },
               {
                 label: "Vision",
-                image: "/images/vision.png",
+                image: "/images/about/gnosis-global-vision.png",
                 text: "Institutions that are globally connected, innovation-led, and recognised for the outcomes of their students and faculty.",
               },
               {
                 label: "Focus",
-                image: "/images/focus.png",
+                image: "/images/about/gnosis-global-focus.png",
                 text: "Two pillars only — Strategic Advisory and International Partnerships — so every engagement stays focused and measurable.",
               },
             ].map((item) => (
@@ -162,8 +162,8 @@ export default function HomePage() {
                   <Image
                     src={
                       pillar.id === "advisory"
-                        ? "/images/strategic-advisory.png"
-                        : "/images/international-partnerships.png"
+                        ? "/images/services/gnosis-global-strategic-advisory.png"
+                        : "/images/services/gnosis-global-international-partnerships.png"
                     }
                     alt={pillar.title}
                     width={460}
@@ -203,7 +203,7 @@ export default function HomePage() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="mb-6 flex justify-center">
               <Image
-                src="/images/our-services.png"
+                src="/images/services/gnosis-global-institutional-services.png"
                 alt="Our Services"
                 width={640}
                 height={420}
@@ -328,7 +328,7 @@ export default function HomePage() {
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
               <Image
-                src="/images/school-illustration.png"
+                src="/images/services/gnosis-global-schools-k12-innovation.png"
                 alt="Schools"
                 width={600}
                 height={420}
@@ -379,7 +379,7 @@ export default function HomePage() {
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
               <Image
-                src="/images/college-illustration.png"
+                src="/images/services/gnosis-global-colleges-faculty-development.png"
                 alt="Colleges & Universities"
                 width={600}
                 height={420}

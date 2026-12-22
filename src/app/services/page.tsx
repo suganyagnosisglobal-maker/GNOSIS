@@ -89,8 +89,8 @@ export default function ServicesOverviewPage() {
                   <Image
                     src={
                       p.id === "advisory"
-                        ? "/images/strategic-advisory.png"
-                        : "/images/international-partnerships.png"
+                        ? "/images/services/gnosis-global-strategic-advisory.png"
+                        : "/images/services/gnosis-global-international-partnerships.png"
                     }
                     alt={p.title}
                     width={420}

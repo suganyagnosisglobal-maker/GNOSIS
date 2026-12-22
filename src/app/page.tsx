@@ -32,7 +32,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         >
-          <source src="/videos/header-v.mp4" type="video/mp4" />
+          <source src="/videos/gnosis-global-hero-background.mp4" type="video/mp4" />
         </video>
 
         {/* Subtle White Readability Overlay */}
@@ -41,7 +41,7 @@ export default function HomePage() {
           className="absolute inset-0 bg-gradient-to-r from-white/65 via-white/30 to-transparent"
         />
 
-        <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-10 flex items-center">
+        <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-10 flex items-center">
           <div className="max-w-3xl space-y-6">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E1B16] leading-[1.08] drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]">
               Building Globally Connected,{" "}

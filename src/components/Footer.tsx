@@ -64,7 +64,7 @@ export default function Footer() {
               <li>
                 <Link href="/founder" className="inline-flex items-center gap-2 hover:text-[#E5C158] transition-colors">
                   <ArrowRight className="w-3.5 h-3.5 text-[#E5C158]" />
-                  Founder — Suganya Gladies AX
+                  About Us
                 </Link>
               </li>
               <li>

@@ -5,10 +5,10 @@ import {
   CheckCircle2,
   Award,
 } from "lucide-react";
-import MetricCounter from "@/components/MetricCounter";
+import HeroSlider from "@/components/HeroSlider";
+import GlobalMapCarousel from "@/components/GlobalMapCarousel";
 import {
   SITE_CONFIG,
-  IMPACT_METRICS,
   PILLARS,
   ENGAGEMENT_STEPS,
   DIFFERENTIATORS,
@@ -20,96 +20,243 @@ import {
 export default function HomePage() {
   return (
     <div className="bg-white text-[#1E1B16]">
-      {/* 1. Hero with Responsive Looping Video + Attached Luxury Metrics Bar */}
-      <section className="relative overflow-hidden bg-white border-b border-[#E8DFC5] min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex flex-col justify-between">
-        {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-        >
-          <source src="/videos/gnosis-global-hero-background.mp4" type="video/mp4" />
-        </video>
+      {/* 1. Hero Image Slider (Reference Layout) */}
+      <HeroSlider />
 
-        {/* Subtle White Readability Overlay */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-white/65 via-white/30 to-transparent"
-        />
+      {/* 2. About GNOSIS Global (Reference 3-Photo Collage + Checklist Layout) */}
+      <section className="pt-12 pb-4 sm:pt-16 sm:pb-6 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-4">
+            {/* Left: Asymmetric 3-Photo Collage (matching eduallianceworld.com) */}
+            <div className="lg:col-span-6 relative">
+              <div className="grid grid-cols-2 gap-4 sm:gap-5 items-center">
+                {/* Left tall photo */}
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
+                  <Image
+                    src="/images/hero/gnosis-global-building-stronger-institutions.jpg"
+                    alt="GNOSIS Global institutional strategy and leadership advisory"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 300px"
+                    className="object-cover object-[72%_center]"
+                  />
+                </div>
 
-        <div className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32 pb-10 flex items-center">
-          <div className="max-w-3xl space-y-6">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E1B16] leading-[1.08] drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]">
-              Building Globally Connected,{" "}
-              <span className="gold-gradient-text">Innovation-Led</span>{" "}
-              Institutions.
-            </h1>
+                {/* Right stacked 2 photos */}
+                <div className="flex flex-col gap-4 sm:gap-5">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
+                    <Image
+                      src="/images/hero/gnosis-global-connect-campus-world.jpg"
+                      alt="International university partnerships and academic exchanges"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 300px"
+                      className="object-cover object-[75%_center]"
+                    />
+                  </div>
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
+                    <Image
+                      src="/images/hero/gnosis-global-research-meets-innovation.jpg"
+                      alt="R&D, innovation ecosystems and institutional incubation"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 300px"
+                      className="object-cover object-[78%_center]"
+                    />
+                  </div>
+                </div>
+              </div>
 
-            <p className="text-base sm:text-lg text-[#3A342B] leading-relaxed max-w-2xl">
-              GNOSIS Global partners with international universities, schools,
-              colleges, and faculty to grow R&amp;D, innovation capacity, and
-              global academic alliances — from first conversation to signed MoU
-              and delivered programme.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 gold-gradient-bg text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm hover:opacity-95 transition-opacity"
-              >
-                Explore Our Services
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-white/95 border-2 border-[#C9A227] text-[#7C5B0C] font-semibold px-6 py-3 rounded-xl hover:bg-[#FBF6E6] transition-colors"
-              >
-                Book a Discovery Call
-              </Link>
+              {/* Floating Experience Badge */}
+              <div className="absolute -bottom-5 left-4 sm:left-6 bg-[#061b47] border-2 border-[#C9A227] text-white rounded-2xl px-5 py-3 shadow-xl">
+                <div className="font-display text-2xl font-bold text-[#E5C158] leading-none">
+                  13+ Years
+                </div>
+                <div className="text-[11px] text-white/90 mt-1">
+                  Education, Incubation &amp; Innovation
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        {/* Luxury Transparent Metrics Bar Attached to Bottom of Video */}
-        <div className="relative z-10 w-full border-t border-[#C9A227]/45 bg-white/60 sm:bg-white/30 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-3 lg:grid-cols-6">
-              {IMPACT_METRICS.map((m) => (
-                <MetricCounter
-                  key={m.label}
-                  value={m.value}
-                  suffix={m.suffix}
-                  label={m.label}
-                  minimal
-                />
-              ))}
+            {/* Right: Copy + Checklist + CTA */}
+            <div className="lg:col-span-6 pt-4 lg:pt-0">
+              <div className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#9A7414] bg-[#FBF6E6] border border-[#DFD1A7] px-3.5 py-1.5 rounded-full mb-4">
+                About GNOSIS Global
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1E1B16] leading-[1.15]">
+                Your Trusted Partner for{" "}
+                <span className="gold-gradient-text">Institutional Strategy</span>{" "}
+                &amp; Global Alliances
+              </h2>
+              <p className="mt-5 text-base text-[#5A5346] leading-relaxed">
+                Gnosis Global is a Coimbatore-based advisory firm working with
+                colleges, universities, and schools across India and abroad. Built
+                on more than a decade of hands-on work inside institutions,
+                incubators, and innovation programmes, we advise leadership on
+                strategy and connect campuses with international universities,
+                programmes, and industry from first conversation to signed MoU
+                and delivered programme.
+              </p>
+
+              {/* Reference-style Checklist */}
+              <ul className="mt-6 space-y-3">
+                {[
+                  {
+                    lead: "Ready International Network:",
+                    text: "157+ universities and industry partners across 7 countries.",
+                  },
+                  {
+                    lead: "Insider Understanding:",
+                    text: "Designed around academic calendars, approvals, and accreditation.",
+                  },
+                  {
+                    lead: "Single Point of Contact:",
+                    text: "One team manages discovery, proposal, partner tie-up, and delivery.",
+                  },
+                  {
+                    lead: "Department-Wise Design:",
+                    text: "Built for Engineering, Management, Health Sciences, Nursing, and Arts & Science.",
+                  },
+                ].map((item) => (
+                  <li key={item.lead} className="flex items-start gap-3 text-sm sm:text-base text-[#1E1B16]">
+                    <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-[#FBF6E6] border border-[#C9A227] flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-[#9A7414]" />
+                    </span>
+                    <span>
+                      <strong className="text-[#061b47]">{item.lead}</strong>{" "}
+                      <span className="text-[#5A5346]">{item.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/founder"
+                  className="inline-flex items-center gap-2 gold-gradient-bg text-white text-sm sm:text-base font-semibold px-6 py-3 rounded-lg shadow-sm hover:opacity-95 transition-opacity"
+                >
+                  Discover About Us <ArrowRight className="w-4 h-4" />
+                </Link>
+                <a
+                  href={SITE_CONFIG.profilePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white border-2 border-[#C9A227] text-[#7C5B0C] text-sm sm:text-base font-semibold px-5 py-2.5 rounded-lg hover:bg-[#FBF6E6] transition-colors"
+                >
+                  Company Profile (PDF)
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Mission, Vision, Focus & Two Pillars */}
-      <section className="py-16 sm:py-20 bg-white">
+      {/* 2B. Services Built For Institutions (Exact 4x3 Reference Grid from PDF) */}
+      <section className="pt-6 pb-14 sm:pt-8 sm:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
-              About GNOSIS Global
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#061b47] text-center mb-8">
+            Services Built For Institutions
+          </h2>
+
+          <div className="border border-[#DFE3EA] rounded-2xl overflow-hidden bg-white shadow-xs">
+            <div className="grid grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  icon: "/images/services/icons/institutional-strategy.png",
+                  title: "Institutional Strategy & Planning",
+                  href: "/services/colleges",
+                },
+                {
+                  icon: "/images/services/icons/innovation-incubation.png",
+                  title: "Innovation & Incubation",
+                  href: "/services/colleges",
+                },
+                {
+                  icon: "/images/services/icons/rnd-ipr-cells.png",
+                  title: "R&D & IPR Cells",
+                  href: "/services/colleges",
+                },
+                {
+                  icon: "/images/services/icons/funding-pathways.png",
+                  title: "Funding Pathways & Grants",
+                  href: "/services/colleges",
+                },
+                {
+                  icon: "/images/services/icons/faculty-development.png",
+                  title: "Faculty Development Programmes",
+                  href: "/services/colleges#fdp",
+                },
+                {
+                  icon: "/images/services/icons/career-guidance.png",
+                  title: "Career Guidance & Keynotes",
+                  href: "/services/schools",
+                },
+                {
+                  icon: "/images/services/icons/university-partnerships.png",
+                  title: "University Partnerships & MoUs",
+                  href: "/services/international",
+                },
+                {
+                  icon: "/images/services/icons/student-faculty-exchange.svg",
+                  title: "Student & Faculty Exchange",
+                  href: "/services/international",
+                },
+                {
+                  icon: "/images/services/icons/global-immersion.png",
+                  title: "Global Immersion Programmes",
+                  href: "/services/international",
+                },
+                {
+                  icon: "/images/services/icons/overseas-internships.svg",
+                  title: "Overseas Internships & Placements",
+                  href: "/services/international",
+                },
+                {
+                  icon: "/images/services/icons/study-abroad-language.svg",
+                  title: "Study Abroad & Language Training",
+                  href: "/services/international",
+                },
+                {
+                  icon: "/images/services/icons/international-conferences.svg",
+                  title: "International Conferences",
+                  href: "/services/international",
+                },
+              ].map((service) => (
+                <Link
+                  key={service.title}
+                  href={service.href}
+                  className="group flex flex-col items-center justify-center text-center px-5 py-8 sm:py-10 border-r border-b border-[#DFE3EA] hover:bg-[#E6EFFC] hover:ring-2 hover:ring-inset hover:ring-[#061b47]/60 active:bg-[#D2E2FA] active:ring-2 active:ring-inset active:ring-[#061b47] focus-visible:outline-none focus-visible:bg-[#E6EFFC] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#061b47] transition-all"
+                >
+                  <Image
+                    src={service.icon}
+                    alt={service.title}
+                    width={96}
+                    height={96}
+                    className="w-20 h-20 sm:w-24 sm:h-24 object-contain mix-blend-multiply mb-3.5 group-hover:scale-105 group-active:scale-95 transition-transform"
+                  />
+                  <span className="text-sm sm:text-[15px] font-semibold text-[#1E2433] group-hover:text-[#061b47] group-active:text-[#061b47] leading-snug max-w-[210px] transition-colors">
+                    {service.title}
+                  </span>
+                </Link>
+              ))}
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1B16]">
-              Two Focused Pillars. Measurable Institutional Outcomes.
-            </h2>
-            <p className="mt-3 text-[#5A5346] leading-relaxed">
-              Built on more than a decade of hands-on work inside institutions,
-              incubators, and innovation programmes, we support campuses for a
-              single programme or a long-term partnership.
-            </p>
           </div>
 
-          {/* Mission / Vision / Focus */}
+          <div className="mt-9 text-center">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 gold-gradient-bg text-white text-sm sm:text-base font-semibold px-7 py-3 rounded-md shadow-sm hover:opacity-95 transition-opacity"
+            >
+              <span>View All Services</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2C. Global Partnership Map Carousel (Reference Template, 7 PDF Countries) */}
+      <GlobalMapCarousel />
+
+      {/* Mission / Vision / Focus */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {[
               {

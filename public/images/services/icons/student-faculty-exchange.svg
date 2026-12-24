@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="#1E2433" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="48" cy="48" r="24"/>
+  <ellipse cx="48" cy="48" rx="11" ry="24"/>
+  <line x1="24" y1="48" x2="72" y2="48"/>
+  <path d="M27 36c6 3 13 4 21 4s15-1 21-4"/>
+  <path d="M27 60c6-3 13-4 21-4s15 1 21 4"/>
+  <path d="M18 33c6-13 18-22 33-22 8 0 16 3 22 8"/>
+  <polyline points="67,19 74,19 72,12"/>
+  <path d="M78 63c-6 13-18 22-33 22-8 0-16-3-22-8"/>
+  <polyline points="29,77 22,77 24,84"/>
+  <polygon points="48,14 58,18 48,22 38,18" fill="#ffffff"/>
+</svg>

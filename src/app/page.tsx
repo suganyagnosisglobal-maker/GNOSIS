@@ -18,6 +18,80 @@ import {
   PARTNER_COLLEGES,
 } from "@/data/gnosis";
 
+const DIFFERENTIATOR_ICONS = [
+  // Ready network
+  <svg key="network" aria-hidden="true" viewBox="0 0 64 64" fill="none" className="w-14 h-14 sm:w-16 sm:h-16">
+    <defs>
+      <linearGradient id="diff-network-globe" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#38BDF8" />
+        <stop offset="1" stopColor="#2563EB" />
+      </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="23" fill="url(#diff-network-globe)" />
+    <path d="M20 23c4-4 8-4 11-1 2 2 6 2 6 5 0 3-3 4-5 4-2 0-4 2-5 4-2 2-5 1-6-1-2-3-4-7-1-11Z" fill="#34D399" />
+    <path d="M34 39c2-2 5-2 7 0 2 1 3 4 1 6-2 2-5 2-7 0-2-1-2-4-1-6Z" fill="#34D399" />
+    <path d="M32 9c-6 6-9 14-9 23s3 17 9 23M32 9c6 6 9 14 9 23s-3 17-9 23M9 32h46" stroke="#fff" strokeOpacity=".35" strokeWidth="1.5" />
+    <path d="M15 14c10-4 23-4 35 2" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
+    <path d="M20 52c8 4 19 4 28-2" stroke="#A855F7" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="15" cy="14" r="4" fill="#F59E0B" stroke="#fff" strokeWidth="1.5" />
+    <circle cx="50" cy="16" r="4" fill="#F43F5E" stroke="#fff" strokeWidth="1.5" />
+    <circle cx="48" cy="50" r="4" fill="#A855F7" stroke="#fff" strokeWidth="1.5" />
+    <circle cx="20" cy="52" r="3.5" fill="#FBBF24" stroke="#fff" strokeWidth="1.5" />
+  </svg>,
+  // Insider understanding
+  <svg key="insight" aria-hidden="true" viewBox="0 0 64 64" fill="none" className="w-14 h-14 sm:w-16 sm:h-16">
+    <defs>
+      <linearGradient id="diff-insight-bulb" x1="16" y1="10" x2="46" y2="45" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#FDE047" />
+        <stop offset="1" stopColor="#F59E0B" />
+      </linearGradient>
+    </defs>
+    <path d="M32 4v5M13 12l4 3M51 12l-4 3M6 30h5M53 30h5" stroke="#F97316" strokeWidth="3" strokeLinecap="round" />
+    <path d="M15 9l3 3M49 9l-3 3" stroke="#F43F5E" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M32 11c-9 0-16 6.8-16 15.3 0 5.8 3.2 10.9 8 13.6v4.6c0 1.7 1.3 3 3 3h10c1.7 0 3-1.3 3-3v-4.6c4.8-2.7 8-7.8 8-13.6C48 17.8 41 11 32 11Z" fill="url(#diff-insight-bulb)" stroke="#B45309" strokeWidth="1.5" />
+    <path d="M26 30l3-6 3 4 4-7" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="25" y="49" width="14" height="4" rx="2" fill="#6366F1" />
+    <rect x="27" y="55" width="10" height="3" rx="1.5" fill="#4F46E5" />
+  </svg>,
+  // Single point of contact
+  <svg key="contact" aria-hidden="true" viewBox="0 0 64 64" fill="none" className="w-14 h-14 sm:w-16 sm:h-16">
+    <defs>
+      <linearGradient id="diff-contact-band" x1="14" y1="9" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#8B5CF6" />
+        <stop offset="1" stopColor="#6366F1" />
+      </linearGradient>
+    </defs>
+    <path d="M14 32v-4c0-10.5 8-19 18-19s18 8.5 18 19v4" stroke="url(#diff-contact-band)" strokeWidth="5" strokeLinecap="round" />
+    <rect x="7" y="28" width="12" height="18" rx="6" fill="#EC4899" />
+    <rect x="10" y="32" width="5" height="10" rx="2.5" fill="#FDF2F8" />
+    <rect x="45" y="28" width="12" height="18" rx="6" fill="#14B8A6" />
+    <rect x="49" y="32" width="5" height="10" rx="2.5" fill="#F0FDFA" />
+    <path d="M51 46c0 6-5 10-11 10h-5" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
+    <circle cx="32" cy="56" r="4" fill="#EF4444" stroke="#fff" strokeWidth="1.5" />
+  </svg>,
+  // Department-wise design
+  <svg key="departments" aria-hidden="true" viewBox="0 0 64 64" fill="none" className="w-14 h-14 sm:w-16 sm:h-16">
+    <rect x="10" y="10" width="20" height="20" rx="5" fill="#3B82F6" />
+    <rect x="34" y="10" width="20" height="20" rx="5" fill="#F59E0B" />
+    <rect x="10" y="34" width="20" height="20" rx="5" fill="#10B981" />
+    <rect x="34" y="34" width="20" height="20" rx="5" fill="#EC4899" />
+    <circle cx="20" cy="17" r="3.5" fill="#fff" />
+    <path d="M13.5 25c1-3 3.5-4.5 6.5-4.5s5.5 1.5 6.5 4.5" fill="#fff" />
+    <path d="M44 15l2 4 4.5.7-3.3 3.2.8 4.6-4-2.2-4 2.2.8-4.6-3.3-3.2 4.5-.7L44 15Z" fill="#fff" />
+    <path d="M16 44l3 3 6-6" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M44 41c0-2 1.5-3.5 3.5-3.5 1.2 0 2.2.6 2.5 1.5.3-.9 1.3-1.5 2.5-1.5 2 0 3.5 1.5 3.5 3.5 0 3.5-6 7-6 7s-6-3.5-6-7Z" fill="#fff" />
+  </svg>,
+  // Strategy and outcomes together
+  <svg key="outcomes" aria-hidden="true" viewBox="0 0 64 64" fill="none" className="w-14 h-14 sm:w-16 sm:h-16">
+    <circle cx="29" cy="35" r="23" fill="#2563EB" />
+    <circle cx="29" cy="35" r="17" fill="#F8FAFC" />
+    <circle cx="29" cy="35" r="11" fill="#F43F5E" />
+    <circle cx="29" cy="35" r="5" fill="#FDE047" />
+    <path d="M31 33L55 9" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
+    <path d="M44 9h11v11" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>,
+];
+
 export default function HomePage() {
   return (
     <div className="bg-white text-[#1E1B16]">
@@ -498,18 +572,16 @@ export default function HomePage() {
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1B16]">
               Insider Understanding Meets Global Execution
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {DIFFERENTIATORS.map((d) => (
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-7 pt-4">
+              {DIFFERENTIATORS.map((d, idx) => (
                 <div
                   key={d.title}
-                  className="bg-white border border-[#E8DFC5] rounded-xl p-4"
+                  className="flex flex-col items-center text-center gap-3 last:col-span-2 sm:last:col-span-1"
                 >
-                  <div className="font-semibold text-sm text-[#7C5B0C] mb-1">
+                  {DIFFERENTIATOR_ICONS[idx]}
+                  <div className="font-semibold text-sm text-[#7C5B0C] leading-snug max-w-[150px]">
                     {d.title}
                   </div>
-                  <p className="text-xs text-[#5A5346] leading-relaxed">
-                    {d.detail}
-                  </p>
                 </div>
               ))}
             </div>

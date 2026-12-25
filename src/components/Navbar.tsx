@@ -93,9 +93,9 @@ export default function Navbar() {
           <Image
             src={SITE_CONFIG.logo}
             alt="GNOSIS Global"
-            width={44}
-            height={44}
-            className="w-9 h-9 sm:w-11 sm:h-11 rounded-md object-contain shrink-0"
+            width={60}
+            height={60}
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-md object-contain shrink-0"
             priority
           />
           <div className="leading-tight min-w-0">

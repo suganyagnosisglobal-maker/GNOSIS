@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   location: "Coimbatore, Tamil Nadu, India",
   linkedin: "https://www.linkedin.com/in/suganya-gladies-ax-0255492a2/",
   profilePdf: "/docs/Gnosis-Global-Company-Profile.pdf",
-  logo: "/images/brand/gnosis-global-logo-gold.jpg",
+  logo: "/images/brand/gnosis-global-crest-gold.png",
 };
 
 export const IMPACT_METRICS = [

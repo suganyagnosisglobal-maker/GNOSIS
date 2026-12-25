@@ -125,7 +125,11 @@ export default function Navbar() {
           >
             <button
               type="button"
-              onClick={() => setServicesOpen((v) => !v)}
+              onClick={(e) => {
+                // Hover opens the menu first; pointer clicks must keep it open instead of toggling it closed.
+                if (e.detail === 0) setServicesOpen((v) => !v);
+                else setServicesOpen(true);
+              }}
               className={`flex items-center gap-1 py-2 transition-colors whitespace-nowrap ${
                 isActive("/services")
                   ? "text-[#9A7414] font-semibold"
@@ -164,7 +168,10 @@ export default function Navbar() {
           >
             <button
               type="button"
-              onClick={() => setResourcesOpen((v) => !v)}
+              onClick={(e) => {
+                if (e.detail === 0) setResourcesOpen((v) => !v);
+                else setResourcesOpen(true);
+              }}
               className={`flex items-center gap-1 py-2 transition-colors whitespace-nowrap ${
                 isActive("/resources")
                   ? "text-[#9A7414] font-semibold"

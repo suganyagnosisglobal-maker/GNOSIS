@@ -257,46 +257,80 @@ export default function Navbar() {
             Home
           </Link>
 
-          <div className="py-2 my-1 border-y border-[#F2EBD9] space-y-1">
-            <div className="px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#9A7414]">
-              Our Services
-            </div>
-            {SERVICE_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-3.5 py-2 rounded-lg transition-colors ${
-                  pathname === item.href
-                    ? "bg-[#FBF6E6] text-[#7C5B0C]"
-                    : "text-[#1E1B16] hover:bg-[#FAF8F2]"
+          <div className="border-y border-[#F2EBD9] py-1">
+            <button
+              type="button"
+              onClick={() => setServicesOpen((v) => !v)}
+              aria-expanded={servicesOpen}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-base font-semibold text-[#1E1B16] hover:bg-[#FAF8F2] transition-colors"
+            >
+              <span>Our Services</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#9A7414] transition-transform duration-200 ${
+                  servicesOpen ? "rotate-180" : ""
                 }`}
-              >
-                <div className="text-[15px] font-semibold">{item.label}</div>
-                <div className="text-xs text-[#5A5346]">{item.desc}</div>
-              </Link>
-            ))}
+              />
+            </button>
+            {servicesOpen && (
+              <div className="mt-1 pl-3 space-y-1 pb-2">
+                {SERVICE_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setServicesOpen(false);
+                      setMobileOpen(false);
+                    }}
+                    className={`block px-3.5 py-2 rounded-lg transition-colors ${
+                      pathname === item.href
+                        ? "bg-[#FBF6E6] text-[#7C5B0C]"
+                        : "text-[#1E1B16] hover:bg-[#FAF8F2]"
+                    }`}
+                  >
+                    <div className="text-[15px] font-semibold">{item.label}</div>
+                    <div className="text-xs text-[#5A5346]">{item.desc}</div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="py-2 my-1 border-b border-[#F2EBD9] space-y-1">
-            <div className="px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#9A7414]">
-              Resources
-            </div>
-            {RESOURCE_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`block px-3.5 py-2 rounded-lg transition-colors ${
-                  pathname === item.href
-                    ? "bg-[#FBF6E6] text-[#7C5B0C]"
-                    : "text-[#1E1B16] hover:bg-[#FAF8F2]"
+          <div className="border-b border-[#F2EBD9] pb-1">
+            <button
+              type="button"
+              onClick={() => setResourcesOpen((v) => !v)}
+              aria-expanded={resourcesOpen}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-base font-semibold text-[#1E1B16] hover:bg-[#FAF8F2] transition-colors"
+            >
+              <span>Resources</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#9A7414] transition-transform duration-200 ${
+                  resourcesOpen ? "rotate-180" : ""
                 }`}
-              >
-                <div className="text-[15px] font-semibold">{item.label}</div>
-                <div className="text-xs text-[#5A5346]">{item.desc}</div>
-              </Link>
-            ))}
+              />
+            </button>
+            {resourcesOpen && (
+              <div className="mt-1 pl-3 space-y-1 pb-2">
+                {RESOURCE_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setResourcesOpen(false);
+                      setMobileOpen(false);
+                    }}
+                    className={`block px-3.5 py-2 rounded-lg transition-colors ${
+                      pathname === item.href
+                        ? "bg-[#FBF6E6] text-[#7C5B0C]"
+                        : "text-[#1E1B16] hover:bg-[#FAF8F2]"
+                    }`}
+                  >
+                    <div className="text-[15px] font-semibold">{item.label}</div>
+                    <div className="text-xs text-[#5A5346]">{item.desc}</div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <Link

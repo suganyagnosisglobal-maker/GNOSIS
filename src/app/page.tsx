@@ -441,23 +441,49 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-5">
-            {ENGAGEMENT_STEPS.map((s) => (
-              <div
-                key={s.step}
-                className="bg-[#FAF8F2] border border-[#E8DFC5] rounded-2xl p-5"
-              >
-                <div className="font-display text-2xl font-bold text-[#C9A227] mb-2">
-                  {s.step}
+          <div className="flex flex-col md:flex-row items-stretch gap-3">
+            {ENGAGEMENT_STEPS.map((s, idx) => {
+              const stepIcons = [
+                "/images/process/01-discovery-meeting.svg",
+                "/images/process/02-tailored-proposal.svg",
+                "/images/process/03-partner-connection.svg",
+                "/images/process/04-delivery.svg",
+                "/images/process/05-follow-through.svg",
+              ];
+              return (
+                <div key={s.step} className="contents">
+                  <div className="group flex-1 bg-white border-2 border-[#C9A227] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-display text-2xl font-bold text-[#9A7414]">
+                        {s.step}
+                      </span>
+                      <Image
+                        src={stepIcons[idx] ?? stepIcons[0]}
+                        alt={s.title}
+                        width={52}
+                        height={52}
+                        className="w-12 h-12 object-contain group-hover:-translate-y-1 transition-transform duration-300"
+                      />
+                    </div>
+                    <h3 className="font-bold text-sm text-[#1E1B16] mb-1.5">
+                      {s.title}
+                    </h3>
+                    <p className="text-xs text-[#5A5346] leading-relaxed">
+                      {s.detail}
+                    </p>
+                  </div>
+
+                  {idx < ENGAGEMENT_STEPS.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="flex items-center justify-center shrink-0 py-1 md:py-0"
+                    >
+                      <ArrowRight className="w-5 h-5 text-[#C9A227] rotate-90 md:rotate-0" />
+                    </div>
+                  )}
                 </div>
-                <h3 className="font-bold text-sm text-[#1E1B16] mb-1.5">
-                  {s.title}
-                </h3>
-                <p className="text-xs text-[#5A5346] leading-relaxed">
-                  {s.detail}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

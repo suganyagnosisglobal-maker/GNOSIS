@@ -295,28 +295,21 @@ export default function HomePage() {
         >
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
-              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 mb-3 overflow-hidden bg-white">
+              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 rounded-3xl bg-gradient-to-b from-[#FAF8F2] via-[#FBF6E6]/70 to-white border border-[#E8DFC5] mb-3 overflow-hidden">
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 600 240"
-                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  viewBox="0 0 600 220"
+                  className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
                   fill="none"
+                  stroke="#9A7414"
+                  strokeWidth="1.5"
                 >
-                  {/* Curved dotted flight trails */}
-                  <path d="M40 210 Q 140 120, 220 95" stroke="#CBD5E1" strokeWidth="1.2" strokeDasharray="3 4" />
-                  <path d="M370 155 Q 450 95, 535 120" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="3 4" />
-                  <path d="M210 185 Q 290 135, 355 150" stroke="#93C5FD" strokeWidth="1.1" strokeDasharray="3 4" />
-                  {/* Small dots along flight paths */}
-                  <circle cx="95" cy="160" r="3" fill="#CBD5E1" />
-                  <circle cx="155" cy="122" r="2.5" fill="#93C5FD" />
-                  <circle cx="425" cy="122" r="3" fill="#60A5FA" />
-                  <circle cx="485" cy="112" r="2.5" fill="#60A5FA" />
-                  {/* Large faint silhouette bird */}
-                  <path d="M240 42 C258 38, 278 46, 292 60 C306 42, 326 36, 344 40 C324 52, 308 66, 298 84 C290 66, 268 52, 240 42 Z" fill="#F1F5F9" />
-                  {/* Medium soft-blue birds */}
-                  <path d="M55 170 C70 165, 86 172, 96 184 C106 168, 122 163, 136 167 C120 176, 108 188, 100 202 C93 188, 76 177, 55 170 Z" fill="#BFDBFE" />
-                  <path d="M510 112 C522 108, 535 114, 543 123 C551 111, 564 107, 575 110 C562 117, 553 127, 546 138 C540 127, 526 118, 510 112 Z" fill="#60A5FA" />
-                  <path d="M208 86 C216 83, 224 87, 229 93 C234 85, 242 83, 249 85 C241 89, 235 96, 231 103 C227 96, 218 90, 208 86 Z" fill="#60A5FA" />
+                  <circle cx="80" cy="60" r="24" strokeDasharray="4 4" />
+                  <path d="M510 45 l24 10 -24 10 -24-10 z" />
+                  <path d="M495 58 v14 c0 5 30 5 30 0 v-14" />
+                  <rect x="65" y="145" width="34" height="26" rx="3" />
+                  <line x1="82" y1="145" x2="82" y2="171" />
+                  <circle cx="520" cy="155" r="18" />
                 </svg>
                 <Image
                   src="/images/services/gnosis-global-schools-k12-innovation.png"
@@ -371,28 +364,23 @@ export default function HomePage() {
         >
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
-              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 mb-3 overflow-hidden bg-white">
+              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 rounded-3xl bg-gradient-to-b from-[#FAF8F2] via-[#FBF6E6]/70 to-white border border-[#E8DFC5] mb-3 overflow-hidden">
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 600 240"
-                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  viewBox="0 0 600 220"
+                  className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
                   fill="none"
+                  stroke="#061b47"
+                  strokeWidth="1.5"
                 >
-                  {/* Curved dotted flight trails */}
-                  <path d="M40 210 Q 140 120, 220 95" stroke="#CBD5E1" strokeWidth="1.2" strokeDasharray="3 4" />
-                  <path d="M370 155 Q 450 95, 535 120" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="3 4" />
-                  <path d="M210 185 Q 290 135, 355 150" stroke="#93C5FD" strokeWidth="1.1" strokeDasharray="3 4" />
-                  {/* Small dots along flight paths */}
-                  <circle cx="95" cy="160" r="3" fill="#CBD5E1" />
-                  <circle cx="155" cy="122" r="2.5" fill="#93C5FD" />
-                  <circle cx="425" cy="122" r="3" fill="#60A5FA" />
-                  <circle cx="485" cy="112" r="2.5" fill="#60A5FA" />
-                  {/* Large faint silhouette bird */}
-                  <path d="M240 42 C258 38, 278 46, 292 60 C306 42, 326 36, 344 40 C324 52, 308 66, 298 84 C290 66, 268 52, 240 42 Z" fill="#F1F5F9" />
-                  {/* Medium soft-blue birds */}
-                  <path d="M55 170 C70 165, 86 172, 96 184 C106 168, 122 163, 136 167 C120 176, 108 188, 100 202 C93 188, 76 177, 55 170 Z" fill="#BFDBFE" />
-                  <path d="M510 112 C522 108, 535 114, 543 123 C551 111, 564 107, 575 110 C562 117, 553 127, 546 138 C540 127, 526 118, 510 112 Z" fill="#60A5FA" />
-                  <path d="M208 86 C216 83, 224 87, 229 93 C234 85, 242 83, 249 85 C241 89, 235 96, 231 103 C227 96, 218 90, 208 86 Z" fill="#60A5FA" />
+                  <path d="M75 45 l26 10 -26 10 -26-10 z" />
+                  <path d="M58 58 v14 c0 5 34 5 34 0 v-14" />
+                  <circle cx="520" cy="65" r="24" />
+                  <ellipse cx="520" cy="65" rx="10" ry="24" />
+                  <line x1="496" y1="65" x2="544" y2="65" />
+                  <rect x="65" y="145" width="36" height="28" rx="3" />
+                  <line x1="83" y1="145" x2="83" y2="173" />
+                  <circle cx="515" cy="160" r="18" strokeDasharray="4 4" />
                 </svg>
                 <Image
                   src="/images/services/gnosis-global-colleges-faculty-development.png"

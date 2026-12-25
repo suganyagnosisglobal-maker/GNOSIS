@@ -82,32 +82,33 @@ body {
 }
 
 .clay-whatsapp {
-  color: #25d366;
-  background: linear-gradient(145deg, #ffffff 0%, #e6f8ec 100%);
+  border-radius: 1.25rem;
+  color: #ffffff;
+  background: linear-gradient(145deg, #5be58e 0%, #25d366 55%, #12a957 100%);
   box-shadow:
-    8px 8px 18px rgba(18, 140, 74, 0.22),
-    -6px -6px 14px rgba(255, 255, 255, 0.95),
-    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
-    inset -6px -6px 12px rgba(18, 140, 74, 0.2);
+    8px 8px 18px rgba(18, 140, 74, 0.26),
+    -6px -6px 14px rgba(255, 255, 255, 0.9),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.42),
+    inset -6px -6px 12px rgba(12, 105, 55, 0.38);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .clay-whatsapp:hover {
   transform: translateY(-2px);
   box-shadow:
-    10px 12px 22px rgba(18, 140, 74, 0.28),
+    10px 12px 22px rgba(18, 140, 74, 0.3),
     -6px -6px 14px rgba(255, 255, 255, 0.95),
-    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
-    inset -6px -6px 12px rgba(18, 140, 74, 0.2);
+    inset 5px 5px 10px rgba(255, 255, 255, 0.48),
+    inset -6px -6px 12px rgba(12, 105, 55, 0.36);
 }
 
 .clay-whatsapp:active {
-  transform: translateY(1px) scale(0.97);
+  transform: translateY(1px) scale(0.985);
   box-shadow:
-    3px 3px 8px rgba(18, 140, 74, 0.2),
+    3px 3px 8px rgba(18, 140, 74, 0.22),
     -2px -2px 6px rgba(255, 255, 255, 0.85),
-    inset 5px 5px 10px rgba(18, 140, 74, 0.22),
-    inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+    inset 6px 6px 12px rgba(12, 105, 55, 0.38),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.32);
 }
 
 @keyframes marquee-scroll {

@@ -77,6 +77,32 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes walk-across {
+  0% {
+    transform: translateX(-140px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 140px));
+  }
+}
+
+@keyframes walk-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-walk-across {
+  animation: walk-across 22s linear infinite;
+}
+
+.animate-walk-bob {
+  animation: walk-bob 0.65s ease-in-out infinite;
+}
+
 .marquee-fade {
   -webkit-mask-image: linear-gradient(
     to right,

@@ -7,9 +7,10 @@ import {
 } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import GlobalMapCarousel from "@/components/GlobalMapCarousel";
+import AboutThreeBackground from "@/components/AboutThreeBackground";
+import WalkingStudents from "@/components/WalkingStudents";
 import {
   SITE_CONFIG,
-  PILLARS,
   ENGAGEMENT_STEPS,
   DIFFERENTIATORS,
   ECOSYSTEM_BODIES,
@@ -27,17 +28,18 @@ export default function HomePage() {
       <section className="pt-12 pb-4 sm:pt-16 sm:pb-6 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-4">
-            {/* Left: Asymmetric 3-Photo Collage (matching eduallianceworld.com) */}
+            {/* Left: Asymmetric 3-Photo Collage with Three.js 3D Globe & Orbital Animation Behind */}
             <div className="lg:col-span-6 relative">
-              <div className="grid grid-cols-2 gap-4 sm:gap-5 items-center">
+              <AboutThreeBackground />
+              <div className="relative z-10 grid grid-cols-2 gap-4 sm:gap-5 items-center">
                 {/* Left tall photo */}
                 <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
                   <Image
-                    src="/images/hero/gnosis-global-building-stronger-institutions.jpg"
+                    src="/images/about/gnosis-global-advisory-boardroom.jpg"
                     alt="GNOSIS Global institutional strategy and leadership advisory"
                     fill
                     sizes="(max-width: 1024px) 50vw, 300px"
-                    className="object-cover object-[72%_center]"
+                    className="object-cover"
                   />
                 </div>
 
@@ -45,27 +47,27 @@ export default function HomePage() {
                 <div className="flex flex-col gap-4 sm:gap-5">
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
                     <Image
-                      src="/images/hero/gnosis-global-connect-campus-world.jpg"
-                      alt="International university partnerships and academic exchanges"
+                      src="/images/about/gnosis-global-faculty-development-workshop.jpg"
+                      alt="Faculty Development Programme workshop and academic collaboration"
                       fill
                       sizes="(max-width: 1024px) 50vw, 300px"
-                      className="object-cover object-[75%_center]"
+                      className="object-cover"
                     />
                   </div>
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-md border-2 border-[#E8DFC5]">
                     <Image
-                      src="/images/hero/gnosis-global-research-meets-innovation.jpg"
-                      alt="R&D, innovation ecosystems and institutional incubation"
+                      src="/images/about/gnosis-global-campus-innovation-lab.jpg"
+                      alt="Campus innovation and incubation lab mentoring"
                       fill
                       sizes="(max-width: 1024px) 50vw, 300px"
-                      className="object-cover object-[78%_center]"
+                      className="object-cover"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Floating Experience Badge */}
-              <div className="absolute -bottom-5 left-4 sm:left-6 bg-[#061b47] border-2 border-[#C9A227] text-white rounded-2xl px-5 py-3 shadow-xl">
+              <div className="relative z-20 inline-block -mt-6 ml-4 sm:ml-6 bg-[#061b47] border-2 border-[#C9A227] text-white rounded-2xl px-5 py-3 shadow-xl">
                 <div className="font-display text-2xl font-bold text-[#E5C158] leading-none">
                   13+ Years
                 </div>
@@ -77,12 +79,12 @@ export default function HomePage() {
 
             {/* Right: Copy + Checklist + CTA */}
             <div className="lg:col-span-6 pt-4 lg:pt-0">
-              <div className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#9A7414] bg-[#FBF6E6] border border-[#DFD1A7] px-3.5 py-1.5 rounded-full mb-4">
+              <div className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#7C5B0C] bg-[#F5E9D3] shadow-[inset_2px_2px_5px_rgba(255,255,255,0.95),inset_-2px_-2px_5px_rgba(176,144,92,0.38),0_4px_10px_rgba(154,116,20,0.16)] px-4 py-2 rounded-full mb-4">
                 About GNOSIS Global
               </div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1E1B16] leading-[1.15]">
                 Your Trusted Partner for{" "}
-                <span className="gold-gradient-text">Institutional Strategy</span>{" "}
+                <span className="text-black">Institutional Strategy</span>{" "}
                 &amp; Global Alliances
               </h2>
               <p className="mt-5 text-base text-[#5A5346] leading-relaxed">
@@ -116,8 +118,8 @@ export default function HomePage() {
                   },
                 ].map((item) => (
                   <li key={item.lead} className="flex items-start gap-3 text-sm sm:text-base text-[#1E1B16]">
-                    <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-[#FBF6E6] border border-[#C9A227] flex items-center justify-center">
-                      <CheckCircle2 className="w-4 h-4 text-[#9A7414]" />
+                    <span className="shrink-0 mt-0.5 w-8 h-8 rounded-xl bg-[#F5E9D3] shadow-[inset_2px_2px_5px_rgba(255,255,255,0.95),inset_-2px_-2px_5px_rgba(176,144,92,0.38),0_4px_10px_rgba(154,116,20,0.16)] flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-[#7C5B0C]" />
                     </span>
                     <span>
                       <strong className="text-[#061b47]">{item.lead}</strong>{" "}
@@ -219,22 +221,21 @@ export default function HomePage() {
                   href: "/services/international",
                 },
               ].map((service) => (
-                <Link
+                <div
                   key={service.title}
-                  href={service.href}
-                  className="group flex flex-col items-center justify-center text-center px-5 py-8 sm:py-10 border-r border-b border-[#DFE3EA] hover:bg-[#E6EFFC] hover:ring-2 hover:ring-inset hover:ring-[#061b47]/60 active:bg-[#D2E2FA] active:ring-2 active:ring-inset active:ring-[#061b47] focus-visible:outline-none focus-visible:bg-[#E6EFFC] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#061b47] transition-all"
+                  className="group flex flex-col items-center justify-center text-center px-5 py-8 sm:py-10 border-r border-b border-[#DFE3EA] hover:bg-[#E6EFFC] transition-colors duration-200 cursor-default"
                 >
                   <Image
                     src={service.icon}
                     alt={service.title}
                     width={96}
                     height={96}
-                    className="w-20 h-20 sm:w-24 sm:h-24 object-contain mix-blend-multiply mb-3.5 group-hover:scale-105 group-active:scale-95 transition-transform"
+                    className="w-20 h-20 sm:w-24 sm:h-24 object-contain mix-blend-multiply mb-3.5 group-hover:-translate-y-2 transition-transform duration-300"
                   />
-                  <span className="text-sm sm:text-[15px] font-semibold text-[#1E2433] group-hover:text-[#061b47] group-active:text-[#061b47] leading-snug max-w-[210px] transition-colors">
+                  <span className="text-sm sm:text-[15px] font-semibold text-[#1E2433] group-hover:text-[#061b47] leading-snug max-w-[210px] transition-colors">
                     {service.title}
                   </span>
-                </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -253,186 +254,6 @@ export default function HomePage() {
 
       {/* 2C. Global Partnership Map Carousel (Reference Template, 7 PDF Countries) */}
       <GlobalMapCarousel />
-
-      {/* Mission / Vision / Focus */}
-      <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            {[
-              {
-                label: "Mission",
-                image: "/images/about/gnosis-global-mission.png",
-                text: "To give every institution we work with a clear strategy and the international partnerships to deliver it.",
-              },
-              {
-                label: "Vision",
-                image: "/images/about/gnosis-global-vision.png",
-                text: "Institutions that are globally connected, innovation-led, and recognised for the outcomes of their students and faculty.",
-              },
-              {
-                label: "Focus",
-                image: "/images/about/gnosis-global-focus.png",
-                text: "Two pillars only — Strategic Advisory and International Partnerships — so every engagement stays focused and measurable.",
-              },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="bg-white border-2 border-[#C9A227] rounded-2xl p-6 text-center shadow-xs"
-              >
-                <div className="mb-4 flex items-center justify-center">
-                  <Image
-                    src={item.image}
-                    alt={item.label}
-                    width={320}
-                    height={210}
-                    className="w-full max-w-[260px] h-auto object-contain mix-blend-multiply"
-                  />
-                </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
-                  {item.label}
-                </div>
-                <p className="text-sm text-[#1E1B16] leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Two Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {PILLARS.map((pillar) => (
-              <div
-                key={pillar.id}
-                className="bg-white border-2 border-[#C9A227] rounded-2xl p-7 sm:p-8 transition-colors shadow-xs"
-              >
-                <div className="mb-6 flex items-center justify-center">
-                  <Image
-                    src={
-                      pillar.id === "advisory"
-                        ? "/images/services/gnosis-global-strategic-advisory.png"
-                        : "/images/services/gnosis-global-international-partnerships.png"
-                    }
-                    alt={pillar.title}
-                    width={460}
-                    height={300}
-                    className="w-full max-w-[380px] h-auto object-contain mix-blend-multiply"
-                  />
-                </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414]">
-                  {pillar.subtitle}
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16] mt-1 mb-3">
-                  {pillar.title}
-                </h3>
-                <p className="text-sm text-[#5A5346] mb-6 leading-relaxed">
-                  {pillar.description}
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {pillar.items.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2 text-sm text-[#1E1B16]"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#C9A227] mt-0.5 shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Three Pathways to Institutional Excellence */}
-      <section className="py-16 sm:py-20 bg-white border-y border-[#E8DFC5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="mb-6 flex justify-center">
-              <Image
-                src="/images/services/gnosis-global-institutional-services.png"
-                alt="Our Services"
-                width={640}
-                height={420}
-                className="w-80 sm:w-[460px] md:w-[560px] h-auto object-contain mix-blend-multiply"
-              />
-            </div>
-            <div className="text-base sm:text-lg font-bold uppercase tracking-[0.2em] text-[#9A7414] mb-3">
-              Our Services
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#1E1B16]">
-              Three Pathways to Institutional Excellence
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
-              Every engagement is tailored to your academic calendar, leadership
-              goals, and accreditation benchmarks, delivered with a single point
-              of contact from strategy to outcome report.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {[
-              {
-                key: "schools",
-                title: "Schools & K–12 Innovation",
-                desc: "Build a future-ready school with structured innovation labs (IDEA & INSPIRE), curriculum strategy, and career clarity for Classes 8–12, impacting 17,158 students across 20+ campuses.",
-                href: "/services/schools",
-              },
-              {
-                key: "colleges",
-                title: "Colleges & Faculty Development",
-                desc: "Strengthen R&D, incubation, and IPR cells while upskilling educators through flagship 1–5 day FDPs, with 25 FDPs delivered and 40+ NIT & college trainers equipped.",
-                href: "/services/colleges",
-              },
-              {
-                key: "international",
-                title: "International Partnerships",
-                desc: "Connect campuses globally across 7 countries and 157+ partners, from MoUs and TNE to 7-day immersions, exchanges, overseas internships, and German language.",
-                href: "/services/international",
-              },
-            ].map((card) => (
-              <Link
-                key={card.key}
-                href={card.href}
-                className="group bg-white border-2 border-[#C9A227] rounded-2xl p-8 flex flex-col justify-between min-h-[260px] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all"
-              >
-                <div>
-                  <h3 className="font-display text-2xl sm:text-[28px] font-bold text-[#1E1B16] leading-snug mb-4 group-hover:text-[#7C5B0C] transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="text-base text-[#5A5346] leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-
-                <div className="mt-8 inline-flex items-center text-base font-bold text-[#1E1B16] group-hover:text-[#9A7414] transition-colors">
-                  <span className="border-b-2 border-[#C9A227] pb-0.5">
-                    Know More
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-8 bg-white border-2 border-[#C9A227] rounded-lg px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <span className="font-bold text-[#7C5B0C] uppercase tracking-wider text-xs sm:text-sm">
-              Department-Wise Design Across
-            </span>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              {["Engineering", "Management (MBA)", "Health Sciences", "Nursing", "Arts & Science"].map(
-                (dept) => (
-                  <span
-                    key={dept}
-                    className="px-4 py-2 rounded-md bg-white border-2 border-[#C9A227] text-[#1E1B16] text-xs sm:text-sm font-semibold"
-                  >
-                    {dept}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 6. Ecosystem & Hosted Campuses */}
       <section className="py-14 bg-white border-y border-[#E8DFC5] overflow-hidden">
@@ -474,13 +295,38 @@ export default function HomePage() {
         >
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
-              <Image
-                src="/images/services/gnosis-global-schools-k12-innovation.png"
-                alt="Schools"
-                width={600}
-                height={420}
-                className="w-80 sm:w-[440px] md:w-[540px] h-auto object-contain mix-blend-multiply mb-4"
-              />
+              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 mb-3 overflow-hidden bg-white">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 600 240"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  fill="none"
+                >
+                  {/* Curved dotted flight trails */}
+                  <path d="M40 210 Q 140 120, 220 95" stroke="#CBD5E1" strokeWidth="1.2" strokeDasharray="3 4" />
+                  <path d="M370 155 Q 450 95, 535 120" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="3 4" />
+                  <path d="M210 185 Q 290 135, 355 150" stroke="#93C5FD" strokeWidth="1.1" strokeDasharray="3 4" />
+                  {/* Small dots along flight paths */}
+                  <circle cx="95" cy="160" r="3" fill="#CBD5E1" />
+                  <circle cx="155" cy="122" r="2.5" fill="#93C5FD" />
+                  <circle cx="425" cy="122" r="3" fill="#60A5FA" />
+                  <circle cx="485" cy="112" r="2.5" fill="#60A5FA" />
+                  {/* Large faint silhouette bird */}
+                  <path d="M240 42 C258 38, 278 46, 292 60 C306 42, 326 36, 344 40 C324 52, 308 66, 298 84 C290 66, 268 52, 240 42 Z" fill="#F1F5F9" />
+                  {/* Medium soft-blue birds */}
+                  <path d="M55 170 C70 165, 86 172, 96 184 C106 168, 122 163, 136 167 C120 176, 108 188, 100 202 C93 188, 76 177, 55 170 Z" fill="#BFDBFE" />
+                  <path d="M510 112 C522 108, 535 114, 543 123 C551 111, 564 107, 575 110 C562 117, 553 127, 546 138 C540 127, 526 118, 510 112 Z" fill="#60A5FA" />
+                  <path d="M208 86 C216 83, 224 87, 229 93 C234 85, 242 83, 249 85 C241 89, 235 96, 231 103 C227 96, 218 90, 208 86 Z" fill="#60A5FA" />
+                </svg>
+                <Image
+                  src="/images/services/gnosis-global-schools-k12-innovation.png"
+                  alt="Schools"
+                  width={680}
+                  height={460}
+                  className="relative z-10 w-80 sm:w-[480px] md:w-[580px] h-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <WalkingStudents variant="school" />
               <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#7C5B0C]">
                 Schools That Hosted Our Programmes
               </div>
@@ -525,13 +371,38 @@ export default function HomePage() {
         >
           <div className="bg-white py-4 overflow-hidden">
             <div className="flex flex-col items-center text-center mb-8">
-              <Image
-                src="/images/services/gnosis-global-colleges-faculty-development.png"
-                alt="Colleges & Universities"
-                width={600}
-                height={420}
-                className="w-80 sm:w-[440px] md:w-[540px] h-auto object-contain mix-blend-multiply mb-4"
-              />
+              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 mb-3 overflow-hidden bg-white">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 600 240"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                  fill="none"
+                >
+                  {/* Curved dotted flight trails */}
+                  <path d="M40 210 Q 140 120, 220 95" stroke="#CBD5E1" strokeWidth="1.2" strokeDasharray="3 4" />
+                  <path d="M370 155 Q 450 95, 535 120" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="3 4" />
+                  <path d="M210 185 Q 290 135, 355 150" stroke="#93C5FD" strokeWidth="1.1" strokeDasharray="3 4" />
+                  {/* Small dots along flight paths */}
+                  <circle cx="95" cy="160" r="3" fill="#CBD5E1" />
+                  <circle cx="155" cy="122" r="2.5" fill="#93C5FD" />
+                  <circle cx="425" cy="122" r="3" fill="#60A5FA" />
+                  <circle cx="485" cy="112" r="2.5" fill="#60A5FA" />
+                  {/* Large faint silhouette bird */}
+                  <path d="M240 42 C258 38, 278 46, 292 60 C306 42, 326 36, 344 40 C324 52, 308 66, 298 84 C290 66, 268 52, 240 42 Z" fill="#F1F5F9" />
+                  {/* Medium soft-blue birds */}
+                  <path d="M55 170 C70 165, 86 172, 96 184 C106 168, 122 163, 136 167 C120 176, 108 188, 100 202 C93 188, 76 177, 55 170 Z" fill="#BFDBFE" />
+                  <path d="M510 112 C522 108, 535 114, 543 123 C551 111, 564 107, 575 110 C562 117, 553 127, 546 138 C540 127, 526 118, 510 112 Z" fill="#60A5FA" />
+                  <path d="M208 86 C216 83, 224 87, 229 93 C234 85, 242 83, 249 85 C241 89, 235 96, 231 103 C227 96, 218 90, 208 86 Z" fill="#60A5FA" />
+                </svg>
+                <Image
+                  src="/images/services/gnosis-global-colleges-faculty-development.png"
+                  alt="Colleges & Universities"
+                  width={680}
+                  height={460}
+                  className="relative z-10 w-80 sm:w-[480px] md:w-[580px] h-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <WalkingStudents variant="college" />
               <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#7C5B0C]">
                 Colleges &amp; Universities Engaged
               </div>

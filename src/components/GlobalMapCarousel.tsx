@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -130,24 +130,26 @@ const COUNTRIES: CountryCard[] = [
 ];
 
 export default function GlobalMapCarousel() {
-  const [startIdx, setStartIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const next = useCallback(() => {
-    setStartIdx((i) => (i + 1) % COUNTRIES.length);
-  }, []);
-
-  const prev = useCallback(() => {
-    setStartIdx((i) => (i - 1 + COUNTRIES.length) % COUNTRIES.length);
+  const slideBy = useCallback((dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const step = card ? card.offsetWidth + 20 : 320;
+    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 8) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (dir === -1 && el.scrollLeft <= 8) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
   }, []);
 
   useEffect(() => {
-    const id = setInterval(next, 4500);
+    const id = setInterval(() => slideBy(1), 4500);
     return () => clearInterval(id);
-  }, [startIdx, next]);
-
-  const visible = [0, 1, 2].map(
-    (offset) => COUNTRIES[(startIdx + offset) % COUNTRIES.length]
-  );
+  }, [slideBy]);
 
   return (
     <section
@@ -214,35 +216,36 @@ export default function GlobalMapCarousel() {
           </h2>
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="relative max-w-6xl mx-auto sm:px-8">
           {/* Left Circular Arrow */}
           <button
             type="button"
-            onClick={prev}
+            onClick={() => slideBy(-1)}
             aria-label="Previous country"
-            className="absolute left-0 sm:left-2 top-[44%] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#2C3E6B] text-[#2C3E6B] shadow-md flex items-center justify-center hover:bg-[#061b47] hover:text-white hover:border-[#061b47] transition-colors cursor-pointer"
+            className="hidden sm:flex absolute left-2 top-[44%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-[#2C3E6B] text-[#2C3E6B] shadow-md items-center justify-center hover:bg-[#061b47] hover:text-white hover:border-[#061b47] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowLeft className="w-5 h-5" />
           </button>
 
           {/* Right Circular Arrow */}
           <button
             type="button"
-            onClick={next}
+            onClick={() => slideBy(1)}
             aria-label="Next country"
-            className="absolute right-0 sm:right-2 top-[44%] -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#2C3E6B] text-[#2C3E6B] shadow-md flex items-center justify-center hover:bg-[#061b47] hover:text-white hover:border-[#061b47] transition-colors cursor-pointer"
+            className="hidden sm:flex absolute right-2 top-[44%] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white border border-[#2C3E6B] text-[#2C3E6B] shadow-md items-center justify-center hover:bg-[#061b47] hover:text-white hover:border-[#061b47] transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ArrowRight className="w-5 h-5" />
           </button>
 
-          {/* 3-Card Showcase (1 on mobile, 2 on tablet, 3 on desktop) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {visible.map((country, idx) => (
+          {/* Smooth Horizontal Sliding Track (peek + swipe on mobile, 3-up on desktop) */}
+          <div
+            ref={trackRef}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {COUNTRIES.map((country) => (
               <div
-                key={`${country.code}-${startIdx}`}
-                className={`bg-white border border-[#D8DCE3] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between ${
-                  idx === 2 ? "hidden lg:flex" : idx === 1 ? "hidden md:flex" : "flex"
-                }`}
+                key={country.code}
+                className="snap-start shrink-0 w-[78%] sm:w-[47%] lg:w-[calc((100%-2.5rem)/3)] bg-white border border-[#D8DCE3] rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
               >
                 {/* Top Uniform Parchment Map Poster (3:4 exact match) */}
                 <div className="relative aspect-[3/4] w-full bg-[#F5F0E6] overflow-hidden">
@@ -250,14 +253,14 @@ export default function GlobalMapCarousel() {
                     src={country.mapSrc}
                     alt={`${country.name} partner destination map`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 380px"
+                    sizes="(max-width: 640px) 78vw, (max-width: 1024px) 47vw, 380px"
                     className="object-cover"
                   />
                 </div>
 
                 {/* Overlapping Circular Flag Badge */}
                 <div className="relative flex flex-col items-center px-6 pb-6 pt-11 text-center flex-1">
-                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full overflow-hidden border-4 border-white shadow-md bg-white">
+                  <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full overflow-hidden border-2 border-[#061b47] shadow-md">
                     {country.flag}
                   </div>
 

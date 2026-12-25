@@ -25,7 +25,7 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* 2. About GNOSIS Global (Reference 3-Photo Collage + Checklist Layout) */}
-      <section className="pt-12 pb-4 sm:pt-16 sm:pb-6 bg-white">
+      <section className="pt-12 pb-4 sm:pt-16 sm:pb-6 bg-white max-sm:overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-4">
             {/* Left: Asymmetric 3-Photo Collage with Three.js 3D Globe & Orbital Animation Behind */}

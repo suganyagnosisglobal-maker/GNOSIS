@@ -159,17 +159,17 @@ export default function HeroSlider() {
 
       {/* Overlapping Interactive Rounded-Pill White & Gold Stats Bar */}
       <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12 pb-6">
-        <div className="bg-white border-2 border-[#C9A227] rounded-3xl sm:rounded-full shadow-xl px-5 py-5 sm:px-10 sm:py-6">
+        <div className="bg-white border-2 border-[#C9A227] rounded-3xl sm:rounded-full shadow-xl px-5 py-5 sm:px-10 sm:py-6 max-[350px]:px-4">
           <div className="grid grid-cols-2 lg:grid-cols-6 gap-y-5 gap-x-4">
             {IMPACT_METRICS.map((m, i) => {
               const Icon = METRIC_ICONS[i] ?? Globe2;
               return (
                 <div
                   key={m.label}
-                  className="group flex items-center gap-3 text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-default"
+                  className="group flex items-center gap-3 max-[350px]:gap-2 text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-default"
                 >
-                  <div className="relative shrink-0 w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-2xl bg-[#F5E9D3] shadow-[inset_3px_3px_7px_rgba(255,255,255,0.95),inset_-3px_-3px_7px_rgba(176,144,92,0.38),0_6px_14px_rgba(154,116,20,0.18)] flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Icon className="w-6 h-6 text-[#7C5B0C] group-hover:text-[#061b47] transition-colors stroke-[1.75]" />
+                  <div className="relative shrink-0 w-12 h-12 sm:w-[52px] sm:h-[52px] max-[350px]:w-10 max-[350px]:h-10 rounded-2xl bg-[#F5E9D3] shadow-[inset_3px_3px_7px_rgba(255,255,255,0.95),inset_-3px_-3px_7px_rgba(176,144,92,0.38),0_6px_14px_rgba(154,116,20,0.18)] flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <Icon className="w-6 h-6 max-[350px]:w-5 max-[350px]:h-5 text-[#7C5B0C] group-hover:text-[#061b47] transition-colors stroke-[1.75]" />
                   </div>
                   <div className="min-w-0">
                     <div className="font-display text-xl sm:text-2xl font-bold text-[#9A7414] leading-none">

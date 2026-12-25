@@ -125,19 +125,19 @@ export default function ServicesOverviewPage() {
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr className="bg-[#FBF6E6] border-b-2 border-[#C9A227] text-[#7C5B0C]">
-                    <th className="py-3.5 px-4 font-bold">Programme</th>
-                    <th className="py-3.5 px-4 font-bold">Who It Serves</th>
-                    <th className="py-3.5 px-4 font-bold">What It Includes</th>
+                    <th className="py-3.5 px-4 max-[367px]:px-2 font-bold">Programme</th>
+                    <th className="py-3.5 px-4 max-[367px]:px-2 font-bold">Who It Serves</th>
+                    <th className="py-3.5 px-4 max-[367px]:px-2 font-bold">What It Includes</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E8DFC5]">
                   {PROGRAMMES.map((prog) => (
                     <tr key={prog.name} className="hover:bg-[#FAF8F2]">
-                      <td className="py-3.5 px-4 font-semibold text-[#1E1B16]">
+                      <td className="py-3.5 px-4 max-[367px]:px-2 font-semibold text-[#1E1B16]">
                         {prog.name}
                       </td>
-                      <td className="py-3.5 px-4 text-[#5A5346]">{prog.serves}</td>
-                      <td className="py-3.5 px-4 text-[#5A5346]">{prog.includes}</td>
+                      <td className="py-3.5 px-4 max-[367px]:px-2 text-[#5A5346]">{prog.serves}</td>
+                      <td className="py-3.5 px-4 max-[367px]:px-2 text-[#5A5346]">{prog.includes}</td>
                     </tr>
                   ))}
                 </tbody>

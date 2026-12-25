@@ -51,6 +51,65 @@ body {
   background: linear-gradient(135deg, #c9a227 0%, #d8b548 55%, #b58d1b 100%);
 }
 
+.clay-btn {
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #f8e39b 0%, #e7c04c 55%, #cfa327 100%);
+  color: #46320a;
+  box-shadow:
+    8px 8px 18px rgba(122, 91, 12, 0.26),
+    -6px -6px 14px rgba(255, 255, 255, 0.9),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.6),
+    inset -6px -6px 12px rgba(124, 91, 12, 0.32);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.clay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    10px 12px 22px rgba(122, 91, 12, 0.3),
+    -6px -6px 14px rgba(255, 255, 255, 0.95),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.7),
+    inset -6px -6px 12px rgba(124, 91, 12, 0.3);
+}
+
+.clay-btn:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow:
+    3px 3px 8px rgba(122, 91, 12, 0.25),
+    -2px -2px 6px rgba(255, 255, 255, 0.8),
+    inset 6px 6px 12px rgba(124, 91, 12, 0.32),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.45);
+}
+
+.clay-whatsapp {
+  color: #25d366;
+  background: linear-gradient(145deg, #ffffff 0%, #e6f8ec 100%);
+  box-shadow:
+    8px 8px 18px rgba(18, 140, 74, 0.22),
+    -6px -6px 14px rgba(255, 255, 255, 0.95),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -6px -6px 12px rgba(18, 140, 74, 0.2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.clay-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    10px 12px 22px rgba(18, 140, 74, 0.28),
+    -6px -6px 14px rgba(255, 255, 255, 0.95),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -6px -6px 12px rgba(18, 140, 74, 0.2);
+}
+
+.clay-whatsapp:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow:
+    3px 3px 8px rgba(18, 140, 74, 0.2),
+    -2px -2px 6px rgba(255, 255, 255, 0.85),
+    inset 5px 5px 10px rgba(18, 140, 74, 0.22),
+    inset -4px -4px 9px rgba(255, 255, 255, 0.9);
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);

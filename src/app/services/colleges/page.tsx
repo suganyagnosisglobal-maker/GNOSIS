@@ -1,103 +1,315 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Award, BookOpen, ShieldCheck, Coins, Mic } from "lucide-react";
+import Image from "next/image";
+import { Fragment } from "react";
+import { ArrowRight } from "lucide-react";
 import { PARTNER_COLLEGES } from "@/data/gnosis";
+import FundingReadinessForm from "@/components/FundingReadinessForm";
 
 export const metadata = {
-  title: "Colleges & Faculty Development Programs (FDPs) — GNOSIS Global",
+  title: "Colleges and Universities & Faculty Development Programs (FDPs) — GNOSIS Global",
   description:
-    "Institutional strategy, incubation & IPR cells, funding pathways (IVP, SISFS, CSR), and 1–5 day Faculty Development Programs for colleges and universities.",
+    "Institutional strategy, incubation & IPR cells, startup funding pathways (IVP, SISFS, CSR), and 1–5 day Faculty Development Programs for colleges and universities.",
 };
+
+const ADVISORY = [
+  {
+    icon: "/images/services/icons/colleges-advisory-strategy-ecosystems.webp",
+    title: "Institutional Strategy & Innovation Ecosystem",
+    desc: "Campus Innovation Pipelines, Pre-incubation Frameworks, Research-led Internships, R&D and IPR Cells, with documented outcomes for NAAC Criteria 3 & NIRF Ranking.",
+  },
+  {
+    icon: "/images/services/icons/colleges-advisory-rnd-ipr-cells.webp",
+    title: "R&D & IPR Cells",
+    desc: "Setting up and running an IPR cell: disclosure processes, patent and GI filings, faculty/student awareness, and state-council reporting.",
+  },
+  {
+    icon: "/images/services/icons/colleges-advisory-funding-pathways.webp",
+    title: "Startup Funding Pathways & Grants",
+    desc: "Funding for the campus startup ecosystem: IVP, SISFS, grants, and CSR. Eligibility, application strategy, pitch readiness, and follow-through.",
+  },
+  {
+    icon: "/images/services/icons/colleges-advisory-keynotes-jury.webp",
+    title: "Ideathons, Hackathons, Cohorts, Keynotes, Seminars, Workshops & Bootcamps",
+    desc: "End-to-end event and cohort design for campuses: ideathons, hackathons, structured cohorts, keynotes, seminars, workshops, and bootcamps.",
+  },
+];
+
+const PROCESS_STEPS = [
+  { icon: "/images/services/icons/colleges-flow-idea-to-impact.svg", label: "Idea to Impact" },
+  { icon: "/images/services/icons/colleges-flow-prototype.svg", label: "Prototype Development" },
+  { icon: "/images/services/icons/colleges-flow-fundraising.svg", label: "Fundraising" },
+  { icon: "/images/services/icons/colleges-flow-startup.svg", label: "Startup" },
+];
+
+const FDP_MODULES = [
+  { icon: "/images/services/icons/fdp-innovation-pedagogy.svg", title: "Innovation Pedagogy & Design Thinking" },
+  { icon: "/images/services/icons/fdp-research-ipr.svg", title: "Research, IPR Literacy & Patent Culture" },
+  { icon: "/images/services/icons/fdp-startup-trl.svg", title: "Student Startup Mentoring & TRL Coaching" },
+  { icon: "/images/services/icons/fdp-outcome-grants.svg", title: "Outcome-Based Ecosystem & Grant Readiness" },
+];
+
+const GALLERY = [
+  {
+    src: "/images/about/gnosis-global-faculty-development-workshop.jpg",
+    caption: "Faculty Development Workshop",
+  },
+  {
+    src: "/images/about/gnosis-global-campus-innovation-lab.jpg",
+    caption: "Campus Innovation Lab",
+  },
+  {
+    src: "/images/about/gnosis-global-advisory-boardroom.jpg",
+    caption: "Institutional Advisory Session",
+  },
+];
 
 export default function CollegesPage() {
   return (
     <div className="bg-white text-[#1E1B16]">
-      <section className="bg-white border-b border-[#E8DFC5] py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
-            Our Services &bull; Colleges &amp; FDPs
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16] max-w-3xl">
-            Strengthening Higher Education From Within.
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#5A5346] max-w-2xl">
-            We work with Principals, Deans, IQAC, and IIC teams to build
-            incubation pipelines, R&amp;D and IPR cells, funding readiness, and
-            high-impact Faculty Development Programs.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3 text-xs font-semibold">
-            <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#C9A227] text-[#7C5B0C]">
-              15,798 College Students Mentored
-            </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#C9A227] text-[#7C5B0C]">
-              25 FDPs Delivered
-            </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#C9A227] text-[#7C5B0C]">
-              40+ NIT &amp; College Trainers
-            </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#C9A227] text-[#7C5B0C]">
-              24-Institute TNSCST IPR Cell
-            </span>
+      <section className="relative isolate flex min-h-[calc(100svh-6.25rem)] sm:min-h-[calc(100svh-6.75rem)] items-center overflow-hidden bg-[#061b47]">
+        <Image
+          src="/images/hero/gnosis-global-colleges-collaborative-innovation.webp"
+          alt="Faculty members and students collaborating with a laptop on a college campus, with innovation, research and growth icons above them"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[50%_35%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#041635]/95 via-[#041635]/65 to-[#041635]/10"
+        />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-2xl">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#E5C158] mb-2">
+              Our Services &bull; Colleges and Universities
+            </div>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold text-white leading-[1.1] drop-shadow-[0_2px_12px_rgba(4,22,59,0.55)]">
+              Strengthening Higher Education{" "}
+              <span className="block text-[#E5C158]">From Within.</span>
+            </h1>
+            <div className="mt-5 flex items-center max-w-xs">
+              <span className="h-1 w-24 bg-[#C9A227] rounded-l-full" />
+              <span className="h-[3px] flex-1 bg-white/85 rounded-r-full" />
+            </div>
+            <p className="mt-5 text-base sm:text-lg text-white/90 max-w-2xl">
+              We work with Principals, Deans, IQAC, and IIC teams to build
+              incubation pipelines, R&amp;D and IPR cells, funding readiness, and
+              high-impact Faculty Development Programs.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3 text-xs font-semibold">
+              {[
+                "15,798 College Students Mentored",
+                "25 FDPs Delivered",
+                "40+ NIT & College Trainers",
+                "24-Institute TNSCST IPR Cell",
+              ].map((badge) => (
+                <span
+                  key={badge}
+                  className="px-4 py-2 rounded-full bg-[#C9A227] text-white shadow-[inset_3px_3px_6px_rgba(255,255,255,0.45),inset_-3px_-3px_6px_rgba(124,91,12,0.55),0_8px_18px_rgba(4,22,59,0.4)]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Institutional Advisory */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Institutional Advisory */}
           <h2 className="font-display text-3xl font-bold text-[#1E1B16] mb-8">
-            Institutional Advisory &amp; Ecosystem Setup
+            Institutional Advisory &amp; Ecosystem Setups
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-16">
-            {[
-              {
-                icon: BookOpen,
-                title: "Institutional Strategy & Innovation Ecosystems",
-                desc: "Campus innovation pipelines, pre-incubation frameworks, and research-led entrepreneurship with documented outcomes for NAAC Criterion III and rankings.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "R&D & IPR Cells",
-                desc: "Setting up and running an IPR cell: disclosure processes, patent and GI filings, faculty/student awareness, and state-council reporting.",
-              },
-              {
-                icon: Coins,
-                title: "Funding Pathways & Grants",
-                desc: "Government and institutional funding — IVP, SISFS, grants, and CSR. Eligibility, application strategy, pitch readiness, and follow-through.",
-              },
-              {
-                icon: Mic,
-                title: "Keynotes, Conclaves & Hackathon Jury",
-                desc: "Stage keynotes on innovation, entrepreneurship, and future-readiness — backed by 4× Smart India Hackathon national jury experience.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="bg-[#FAF8F2] border border-[#E8DFC5] rounded-2xl p-7 hover:border-[#C9A227] transition-colors"
-                >
-                  <Icon className="w-6 h-6 text-[#C9A227] mb-3" />
-                  <h3 className="font-display text-2xl font-bold text-[#1E1B16] mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#5A5346] leading-relaxed">{item.desc}</p>
+            {ADVISORY.map((item) => (
+              <div
+                key={item.title}
+                className="clay-shadow bg-white border-2 border-[#C9A227] rounded-2xl p-7 flex flex-col items-center text-center"
+              >
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={80}
+                  height={80}
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-contain mb-3"
+                />
+                <h3 className="font-display text-2xl font-bold text-[#1E1B16] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#5A5346] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Process Flow */}
+          <div className="clay-shadow bg-white border-2 border-[#C9A227] rounded-3xl p-7 sm:p-9 mb-16">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              Process Flow
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16] mb-6">
+              From Idea to Startup
+            </h2>
+            <ol className="flex flex-col md:flex-row md:items-stretch gap-3 md:gap-4">
+              {PROCESS_STEPS.map((step, idx) => (
+                <Fragment key={step.label}>
+                  <li className="flex-1 min-w-0 flex flex-col items-center justify-center text-center gap-2 py-2">
+                    <Image
+                      src={step.icon}
+                      alt=""
+                      width={112}
+                      height={112}
+                      className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+                    />
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A7414]">
+                      Step 0{idx + 1}
+                    </span>
+                    <span className="font-display text-base sm:text-lg font-bold text-[#1E1B16] leading-snug max-w-[220px]">
+                      {step.label}
+                    </span>
+                  </li>
+                  {idx < PROCESS_STEPS.length - 1 && (
+                    <li
+                      aria-hidden="true"
+                      className="flex items-center justify-center text-[#C9A227] shrink-0"
+                    >
+                      <ArrowRight className="w-6 h-6 rotate-90 md:rotate-0" />
+                    </li>
+                  )}
+                </Fragment>
+              ))}
+            </ol>
+          </div>
+
+          {/* Core Offerings */}
+          <div className="mb-16">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              Core Offerings
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16] mb-6">
+              Two Core Tracks
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+              {/* For Students */}
+              <div className="clay-shadow bg-[#F5E9D3] border-2 border-[#C9A227] rounded-2xl p-7">
+                <div className="flex items-center gap-3 mb-4">
+                  <Image
+                    src="/images/services/icons/schools-track-student-cohort.svg"
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414]">
+                      For Students
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-[#1E1B16]">
+                      Cohort
+                    </h3>
+                  </div>
                 </div>
-              );
-            })}
+                <p className="text-sm text-[#5A5346] leading-relaxed mb-6">
+                  <strong className="font-semibold text-[#1E1B16]">3-month / 6-month</strong>{" "}
+                  structured program that takes students from a random idea to a
+                  prototype and competition readiness.
+                </p>
+
+                <h3 className="font-display text-xl font-bold text-[#1E1B16] mb-2">
+                  Funding Readiness
+                </h3>
+                <p className="text-sm text-[#5A5346] leading-relaxed mb-4">
+                  Share your project idea and book a free initial 1-on-1 session.
+                  We review your idea and call you to plan the next step.
+                </p>
+                <FundingReadinessForm />
+              </div>
+
+              {/* For Faculty */}
+              <div className="clay-shadow bg-[#F5E9D3] border-2 border-[#C9A227] rounded-2xl p-7 flex flex-col">
+                <div className="flex items-center gap-3 mb-4">
+                  <Image
+                    src="/images/services/icons/schools-track-faculty-fdp.svg"
+                    alt=""
+                    width={80}
+                    height={80}
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
+                  />
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414]">
+                      For Faculty
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-[#1E1B16]">
+                      FDP (Faculty Development Program)
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-sm text-[#5A5346] leading-relaxed mb-5">
+                  <strong className="font-semibold text-[#1E1B16]">1-day, 3-day, or 5-day</strong>{" "}
+                  Faculty Development Program that turns educators into mentors
+                  for student startups and research.
+                </p>
+                <ul className="space-y-2.5 mb-6">
+                  {FDP_MODULES.map((mod, idx) => (
+                    <li
+                      key={mod.title}
+                      className="flex items-center gap-3 bg-white border border-[#E8DFC5] rounded-xl px-4 py-2.5 text-sm font-semibold text-[#1E1B16]"
+                    >
+                      <Image
+                        src={mod.icon}
+                        alt=""
+                        width={36}
+                        height={36}
+                        className="w-8 h-8 object-contain shrink-0"
+                      />
+                      <span>
+                        <span className="text-[#C9A227] font-bold mr-1.5">0{idx + 1}</span>
+                        {mod.title}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="#fdp"
+                  className="mt-auto inline-flex items-center justify-center gap-2 gold-gradient-bg text-white text-sm font-semibold px-5 py-3 rounded-xl hover:opacity-95"
+                >
+                  View FDP Details <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Dedicated FDP Spotlight */}
           <div
             id="fdp"
-            className="scroll-mt-24 bg-[#FBF6E6] border-2 border-[#C9A227] rounded-3xl p-8 sm:p-10 mb-16"
+            className="clay-shadow scroll-mt-24 bg-[#FBF6E6] border-2 border-[#C9A227] rounded-3xl p-8 sm:p-10 mb-16"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#7C5B0C] bg-white px-3 py-1 rounded-full border border-[#DFD1A7]">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-white bg-[#C9A227] px-4 py-2 rounded-full shadow-[inset_3px_3px_6px_rgba(255,255,255,0.45),inset_-3px_-3px_6px_rgba(124,91,12,0.55),0_8px_18px_rgba(154,116,20,0.35)]">
                 Flagship Offering &bull; Faculty Development Programs (FDPs)
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C5B0C]">
-                <Award className="w-4 h-4 text-[#C9A227]" />
-                25 FDPs Delivered &bull; 40+ Trainers Equipped
+              <span className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-[#7C5B0C]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Image
+                    src="/images/services/icons/colleges-fdp-award.webp"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain"
+                  />
+                  25 FDPs Delivered
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Image
+                    src="/images/services/icons/colleges-fdp-trainers.webp"
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="w-7 h-7 object-contain"
+                  />
+                  40+ Trainers Equipped
+                </span>
               </span>
             </div>
 
@@ -105,24 +317,34 @@ export default function CollegesPage() {
               Train the Faculty. Multiply the Impact.
             </h2>
             <p className="text-sm sm:text-base text-[#5A5346] max-w-3xl mb-8 leading-relaxed">
-              Faculty Development Programmes turn educators into mentors — so a
+              Faculty Development Programmes turn educators into mentors, so a
               campus can carry its own students from idea to prototype and IP
               long after our session ends. One trained faculty member reaches
               every cohort that follows.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              {[
-                "Innovation Pedagogy & Design Thinking",
-                "Research, IPR Literacy & Patent Culture",
-                "Student Startup Mentoring & TRL Coaching",
-                "Outcome-Based Ecosystem & Grant Readiness",
-              ].map((mod, idx) => (
-                <div key={mod} className="bg-white border border-[#E8DFC5] rounded-xl p-4">
-                  <div className="text-xs font-bold text-[#C9A227] mb-1">
-                    Module 0{idx + 1}
+            <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-8">
+              {FDP_MODULES.map((mod, idx) => (
+                <div key={mod.title} className="contents">
+                  <div className="clay-shadow flex-1 bg-white border-2 border-[#C9A227] rounded-xl p-5 flex flex-col items-center text-center">
+                    <Image
+                      src={mod.icon}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="w-14 h-14 sm:w-16 sm:h-16 object-contain mb-2"
+                    />
+                    <div className="text-xs font-bold text-[#C9A227] mb-1">
+                      Module 0{idx + 1}
+                    </div>
+                    <div className="font-semibold text-sm text-[#1E1B16]">{mod.title}</div>
                   </div>
-                  <div className="font-semibold text-sm text-[#1E1B16]">{mod}</div>
+                  {idx < FDP_MODULES.length - 1 && (
+                    <>
+                      <ArrowRight className="hidden lg:block w-6 h-6 shrink-0 text-[#C9A227]" />
+                      <ArrowRight className="lg:hidden w-6 h-6 mx-auto rotate-90 text-[#C9A227]" />
+                    </>
+                  )}
                 </div>
               ))}
             </div>
@@ -141,19 +363,74 @@ export default function CollegesPage() {
           </div>
 
           {/* Hosted Colleges */}
-          <div className="bg-white border border-[#E8DFC5] rounded-2xl p-7 mb-12">
-            <h3 className="font-display text-2xl font-bold text-[#1E1B16] mb-4">
-              Colleges &amp; Universities Engaged
+          <div
+            className="mb-12 overflow-hidden"
+            style={{ fontFamily: "var(--font-marquee), system-ui, sans-serif" }}
+          >
+            <div className="flex flex-col items-center text-center mb-8">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+                Partner Institutions
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16]">
+                Colleges &amp; Universities Engaged
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5A5346] mt-1.5 max-w-xl">
+                19+ partner colleges &amp; groups engaged through FDPs, incubation, IPR cells &amp; global programmes
+              </p>
+            </div>
+            <div className="marquee-viewport marquee-fade relative w-full overflow-hidden py-1">
+              <div className="marquee-track-slow items-stretch gap-4">
+                {[...PARTNER_COLLEGES, ...PARTNER_COLLEGES].map((college, idx) => (
+                  <Link
+                    key={`${college}-${idx}`}
+                    href="/contact?type=college"
+                    className="clay-shadow group shrink-0 w-64 sm:w-72 bg-white border-2 border-[#C9A227] rounded-2xl p-5 flex flex-col justify-between select-none"
+                  >
+                    <div className="mb-3">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-1">
+                        Partner Institution
+                      </div>
+                      <div className="text-base font-bold text-[#1E1B16] leading-snug group-hover:text-[#7C5B0C] transition-colors">
+                        {college}
+                      </div>
+                    </div>
+                    <div className="pt-2.5 border-t border-[#E8DFC5] flex items-center justify-between text-xs font-semibold text-[#7C5B0C]">
+                      <span>Advisory &amp; FDPs</span>
+                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                        Enquire <ArrowRight className="w-3.5 h-3.5 text-[#C9A227]" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Photo Gallery */}
+          <div className="mb-16">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              Photo Gallery
+            </div>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16] mb-6">
+              Programmes, Events &amp; MoU Signings
             </h3>
-            <div className="flex flex-wrap gap-2.5">
-              {PARTNER_COLLEGES.map((c) => (
-                <span
-                  key={c}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-[#FAF8F2] border border-[#E8DFC5] text-[#1E1B16]"
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {GALLERY.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="clay-shadow relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-[#C9A227] bg-[#FAF8F2]"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A227]" />
-                  {c}
-                </span>
+                  <Image
+                    src={photo.src}
+                    alt={photo.caption}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 py-3">
+                    <span className="text-xs font-semibold text-white">{photo.caption}</span>
+                  </div>
+                </div>
               ))}
             </div>
           </div>

@@ -43,7 +43,7 @@ export default function ServicesOverviewPage() {
               },
               {
                 icon: Building2,
-                title: "Colleges & FDPs",
+                title: "Colleges and Universities",
                 sub: "Higher Education & Faculty Upskilling",
                 desc: "Institutional strategy, incubation & IPR cells, funding pathways (IVP, SISFS, CSR), and 1–5 day Faculty Development Programs.",
                 href: "/services/colleges",

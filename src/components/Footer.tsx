@@ -28,7 +28,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm text-neutral-300 leading-relaxed">
-              Helping schools, colleges, and universities build R&amp;D,
+              Collaborating with schools, colleges, and universities to build R&amp;D,
               innovation capacity, faculty excellence, and international
               partnerships across 7 countries.
             </p>
@@ -89,7 +89,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/services/colleges" className="hover:text-[#E5C158] transition-colors">
-                  Colleges &amp; Institutional Advisory
+                  Colleges and Universities
                 </Link>
               </li>
               <li>

@@ -214,6 +214,12 @@ export default function GlobalMapCarousel() {
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A1D24]">
             Your Global Partnership Map Starts Here
           </h2>
+          <Link
+            href="/services/international#global-network"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#9A7414] hover:text-[#061b47] transition-colors"
+          >
+            Explore Global Partnerships <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         <div className="relative max-w-6xl mx-auto sm:px-8">
@@ -269,7 +275,7 @@ export default function GlobalMapCarousel() {
                   </h3>
 
                   <Link
-                    href={`/contact?type=international&country=${encodeURIComponent(country.name)}`}
+                    href="/services/international#global-network"
                     className="w-full inline-flex items-center justify-center bg-[#6C7582] hover:bg-[#061b47] text-white text-sm font-semibold py-2.5 rounded-md transition-colors"
                   >
                     Read More

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="880" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9EC"/>
+      <stop offset="1" stop-color="#F7EDD6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#F1D37A"/>
+      <stop offset="1" stop-color="#C99B2B"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1E3F6E"/>
+      <stop offset="1" stop-color="#122B4F"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#2EC4B6"/>
+      <stop offset="1" stop-color="#159A8E"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#F58B73"/>
+      <stop offset="1" stop-color="#E46A52"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#EBCB82"/>
+      <stop offset="1" stop-color="#D5A94D"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#183A68"/>
+      <stop offset="1" stop-color="#0C2240"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="960" height="640" rx="44" fill="url(#bg)"/>
+  <circle cx="480" cy="318" r="238" fill="#F5E7C1" opacity=".7"/>
+  <circle cx="480" cy="318" r="280" stroke="#C9A227" stroke-opacity=".18" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <circle cx="108" cy="520" r="92" fill="#2EC4B6" opacity=".1"/>
+  <circle cx="862" cy="512" r="112" fill="#E46A52" opacity=".09"/>
+  <circle cx="106" cy="122" r="74" fill="#E5C158" opacity=".16"/>
+
+  <!-- Dotted idea-to-trophy path -->
+  <path d="M196 128C322 26 638 26 764 128" stroke="#C9A227" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/>
+  <path d="M436 72l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2 7-14Z" fill="#E5C158"/>
+
+  <!-- Floating idea bulb badge -->
+  <g>
+    <circle cx="138" cy="128" r="58" fill="#fff" stroke="#E8DFC5" stroke-width="3"/>
+    <circle cx="138" cy="128" r="46" fill="#FBF6E6"/>
+    <path d="M138 94c-16 0-28 12-28 27 0 10 5 18 13 23v6c0 3 2 5 5 5h20c3 0 5-2 5-5v-6c8-5 13-13 13-23 0-15-12-27-28-27Z" fill="url(#gold)"/>
+    <path d="M130 164h16v5c0 4-3 7-8 7s-8-3-8-7v-5Z" fill="#9A7414"/>
+    <path d="M134 130l5-11 5 8 7-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 78v-9M96 96l-7-6M180 96l7-6M86 132h-9M181 132h9" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating trophy badge -->
+  <g>
+    <circle cx="822" cy="128" r="58" fill="#fff" stroke="#E8DFC5" stroke-width="3"/>
+    <circle cx="822" cy="128" r="46" fill="#FBF6E6"/>
+    <path d="M800 98h44v22c0 14-10 25-22 25s-22-11-22-25V98Z" fill="url(#gold)"/>
+    <path d="M800 104h-11c0 12 5 20 14 22M844 104h11c0 12-5 20-14 22" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+    <path d="M822 145v13M807 164h30" stroke="#9A7414" stroke-width="5" stroke-linecap="round"/>
+    <path d="M822 108l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1 4-8Z" fill="#fff"/>
+  </g>
+
+  <!-- Floating decorative doodles -->
+  <g opacity=".85">
+    <path d="M78 330c14-22 44-18 46 4 2 20-26 26-38 12" stroke="#2EC4B6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <circle cx="868" cy="330" r="18" stroke="#C9A227" stroke-width="4" stroke-dasharray="3 8"/>
+    <path d="M864 420l24-16-8 24-7-8-9 0Z" fill="#2EC4B6"/>
+    <path d="M108 424l18 10-18 10 4-10-4-10Z" fill="#E5C158"/>
+    <circle cx="478" cy="186" r="5" fill="#2EC4B6"/>
+    <circle cx="402" cy="158" r="4" fill="#E46A52"/>
+    <circle cx="566" cy="162" r="4" fill="#C9A227"/>
+  </g>
+
+  <!-- ================= STUDENTS ================= -->
+
+  <!-- Left student: teal sweater, hair bun -->
+  <g>
+    <!-- ponytail / bun -->
+    <circle cx="224" cy="256" r="19" fill="#1E2A44"/>
+    <path d="M232 274c-12 14-18 34-14 54" stroke="#1E2A44" stroke-width="16" stroke-linecap="round"/>
+    <!-- torso -->
+    <path d="M202 372c8-19 30-31 63-31s55 12 63 31c8 20 12 64 12 102H190c0-38 4-82 12-102Z" fill="url(#teal)"/>
+    <path d="M248 344c8 10 22 10 30 0l-4 20h-22l-4-20Z" fill="#FFF9EC"/>
+    <!-- neck -->
+    <rect x="251" y="326" width="28" height="30" rx="12" fill="#B7773F"/>
+    <!-- head -->
+    <circle cx="265" cy="298" r="39" fill="#C68642"/>
+    <circle cx="224" cy="302" r="8" fill="#C68642"/>
+    <path d="M226 294c2-29 19-47 40-47s38 18 40 47c-10-13-24-19-40-19s-30 6-40 19Z" fill="#1E2A44"/>
+    <path d="M243 313c4-4 9-4 13 0M274 313c4-4 9-4 13 0" stroke="#3B2415" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="250" cy="301" r="3.4" fill="#1E1B16"/>
+    <circle cx="280" cy="301" r="3.4" fill="#1E1B16"/>
+    <path d="M256 318c5 6 14 6 19 0" stroke="#8A4B24" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="239" cy="314" r="6" fill="#E29A78" opacity=".55"/>
+    <circle cx="291" cy="314" r="6" fill="#E29A78" opacity=".55"/>
+    <!-- arm toward laptop -->
+    <path d="M316 386c18 14 32 32 40 52" stroke="#1FA79A" stroke-width="27" stroke-linecap="round"/>
+    <circle cx="360" cy="444" r="13" fill="#C68642"/>
+  </g>
+
+  <!-- Center student: navy sweater -->
+  <g>
+    <!-- torso -->
+    <path d="M416 362c9-19 33-31 64-31s55 12 64 31c9 21 13 68 13 112H403c0-44 4-91 13-112Z" fill="url(#navy)"/>
+    <path d="M462 334c9 11 27 11 36 0l-5 22h-26l-5-22Z" fill="#FFF9EC"/>
+    <!-- neck -->
+    <rect x="465" y="316" width="30" height="32" rx="12" fill="#A8673A"/>
+    <!-- head -->
+    <circle cx="480" cy="288" r="41" fill="#B97745"/>
+    <circle cx="438" cy="292" r="8" fill="#B97745"/>
+    <circle cx="522" cy="292" r="8" fill="#B97745"/>
+    <path d="M439 286c1-30 19-49 41-49s40 19 41 49c-9-15-23-22-41-22s-32 7-41 22Z" fill="#1E2A44"/>
+    <path d="M461 302c4-4 9-4 13 0M486 302c4-4 9-4 13 0" stroke="#2E1B0E" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="467" cy="291" r="3.4" fill="#1E1B16"/>
+    <circle cx="493" cy="291" r="3.4" fill="#1E1B16"/>
+    <path d="M471 307c5 6 13 6 18 0" stroke="#73401E" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- arms reaching toward robot -->
+    <path d="M428 380c-4 20 0 40 8 56" stroke="#1B3A63" stroke-width="28" stroke-linecap="round"/>
+    <path d="M532 380c4 20 0 40-8 56" stroke="#16325B" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="439" cy="442" r="13" fill="#B97745"/>
+    <circle cx="521" cy="442" r="13" fill="#B97745"/>
+    <!-- small star on sweater -->
+    <path d="M480 384l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1 4-9Z" fill="#E5C158"/>
+  </g>
+
+  <!-- Right student: coral sweater, glasses -->
+  <g>
+    <!-- hair back -->
+    <path d="M652 300c0-35 21-56 50-56s50 21 50 56v78c0 12-10 20-22 20h-56c-12 0-22-8-22-20v-78Z" fill="#2B1B14"/>
+    <!-- torso -->
+    <path d="M634 378c8-19 29-31 60-31s52 12 60 31c8 20 12 66 12 102H622c0-36 4-82 12-102Z" fill="url(#coral)"/>
+    <path d="M677 348c8 10 24 10 32 0l-4 20h-24l-4-20Z" fill="#FFF9EC"/>
+    <!-- neck -->
+    <rect x="684" y="328" width="28" height="30" rx="12" fill="#C98B5A"/>
+    <!-- head -->
+    <circle cx="698" cy="299" r="39" fill="#D49A6A"/>
+    <path d="M658 295c1-29 19-47 40-47 22 0 39 18 40 47-10-14-24-21-40-21s-30 7-40 21Z" fill="#2B1B14"/>
+    <path d="M664 322c-4 18-4 34 2 48" stroke="#2B1B14" stroke-width="12" stroke-linecap="round"/>
+    <path d="M732 322c4 18 4 34-2 48" stroke="#2B1B14" stroke-width="12" stroke-linecap="round"/>
+    <!-- glasses -->
+    <circle cx="683" cy="302" r="12" stroke="#1E3F6E" stroke-width="3.5"/>
+    <circle cx="714" cy="302" r="12" stroke="#1E3F6E" stroke-width="3.5"/>
+    <path d="M695 302h7" stroke="#1E3F6E" stroke-width="3.5"/>
+    <circle cx="683" cy="302" r="3.2" fill="#1E1B16"/>
+    <circle cx="714" cy="302" r="3.2" fill="#1E1B16"/>
+    <path d="M690 320c5 6 14 6 19 0" stroke="#8A4B24" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- arms -->
+    <path d="M646 388c-12 18-18 36-20 52" stroke="#EE7A62" stroke-width="27" stroke-linecap="round"/>
+    <path d="M750 388c10 18 16 36 18 52" stroke="#E46A52" stroke-width="27" stroke-linecap="round"/>
+    <circle cx="625" cy="444" r="13" fill="#D49A6A"/>
+    <circle cx="769" cy="444" r="13" fill="#D49A6A"/>
+  </g>
+
+  <!-- ================= DESK ================= -->
+  <rect x="86" y="464" width="788" height="30" rx="15" fill="#EACB84"/>
+  <rect x="86" y="464" width="788" height="12" rx="6" fill="#F5DFA5" opacity=".7"/>
+  <rect x="118" y="490" width="724" height="108" rx="22" fill="url(#wood)"/>
+  <rect x="118" y="490" width="724" height="18" rx="9" fill="#B78C36" opacity=".3"/>
+  <rect x="382" y="536" width="196" height="14" rx="7" fill="#B78C36" opacity=".45"/>
+
+  <!-- Laptop -->
+  <g>
+    <rect x="176" y="378" width="150" height="92" rx="10" fill="url(#screen)" stroke="#0C2240" stroke-width="5"/>
+    <rect x="190" y="392" width="58" height="8" rx="4" fill="#2EC4B6"/>
+    <rect x="190" y="408" width="88" height="6" rx="3" fill="#E5C158"/>
+    <rect x="190" y="422" width="72" height="6" rx="3" fill="#8FB7E8" opacity=".75"/>
+    <rect x="190" y="436" width="44" height="6" rx="3" fill="#8FB7E8" opacity=".55"/>
+    <circle cx="300" cy="424" r="13" fill="#F5E7C1"/>
+    <path d="M300 416v8l6 4" stroke="#17345A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M162 470h178l12 14H150l12-14Z" fill="#DCE5EF" stroke="#B8C5D5" stroke-width="2"/>
+  </g>
+
+  <!-- Robot prototype -->
+  <g>
+    <!-- antenna -->
+    <path d="M480 366v-20" stroke="#17345A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="480" cy="340" r="8" fill="#E5C158" stroke="#9A7414" stroke-width="3"/>
+    <!-- head -->
+    <rect x="450" y="366" width="60" height="44" rx="14" fill="#fff" stroke="#17345A" stroke-width="4"/>
+    <circle cx="469" cy="386" r="6" fill="#17345A"/>
+    <circle cx="491" cy="386" r="6" fill="#17345A"/>
+    <path d="M470 399c5 4 15 4 20 0" stroke="#2EC4B6" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- body -->
+    <rect x="442" y="410" width="76" height="54" rx="12" fill="#E8F1FB" stroke="#17345A" stroke-width="4"/>
+    <rect x="457" y="422" width="46" height="24" rx="6" fill="#2EC4B6" opacity=".22"/>
+    <path d="M465 434h6l4-8 6 14 4-8h12" stroke="#17345A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- arms -->
+    <path d="M440 424l-16 12M520 424l16 12" stroke="#17345A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="422" cy="437" r="6" fill="#E5C158" stroke="#17345A" stroke-width="3"/>
+    <circle cx="538" cy="437" r="6" fill="#E5C158" stroke="#17345A" stroke-width="3"/>
+    <!-- base -->
+    <rect x="450" y="462" width="60" height="10" rx="5" fill="#17345A"/>
+    <circle cx="464" cy="473" r="8" fill="#17345A"/>
+    <circle cx="496" cy="473" r="8" fill="#17345A"/>
+    <circle cx="464" cy="473" r="3" fill="#E5C158"/>
+    <circle cx="496" cy="473" r="3" fill="#E5C158"/>
+  </g>
+
+  <!-- Notebook and gear on desk right -->
+  <g>
+    <rect x="700" y="446" width="112" height="30" rx="7" fill="#fff" stroke="#D9CCAE" stroke-width="2.5" transform="rotate(-4 700 446)"/>
+    <path d="M716 456h54M716 465h36" stroke="#C9A227" stroke-width="3.4" stroke-linecap="round" transform="rotate(-4 700 446)"/>
+    <path d="M790 456l4 2-4 2" stroke="#2EC4B6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gears and sparkles on desk -->
+  <g>
+    <circle cx="602" cy="452" r="14" fill="#F5E7C1" stroke="#C9A227" stroke-width="3.5"/>
+    <circle cx="602" cy="452" r="5" fill="#C9A227"/>
+    <path d="M602 433v-6M602 477v-6M583 452h-6M627 452h-6M589 439l-4-4M619 469l-4-4M615 439l4-4M585 469l4-4" stroke="#C9A227" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M346 450l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1 4-8Z" fill="#E5C158"/>
+  </g>
+
+  <!-- subtle bottom glow -->
+  <ellipse cx="480" cy="614" rx="210" ry="10" fill="#C9A227" opacity=".13"/>
+</svg>

@@ -8,8 +8,8 @@ import { ChevronDown, Menu, X, Phone, Mail, ArrowRight, FileDown, ExternalLink }
 import { SITE_CONFIG } from "@/data/gnosis";
 
 const SERVICE_LINKS = [
-  { href: "/services/schools", label: "Schools and FDP's", desc: "K–12 Strategy, IDEA & Faculty Development" },
-  { href: "/services/colleges", label: "Colleges & FDPs", desc: "Advisory, IPR & Faculty Development" },
+  { href: "/services/schools", label: "Schools", desc: "K–12 Strategy, IDEA & Faculty Development" },
+  { href: "/services/colleges", label: "Colleges", desc: "Advisory, IPR & Faculty Development" },
   { href: "/services/international", label: "International", desc: "7 Countries, MoUs & Immersions" },
 ];
 

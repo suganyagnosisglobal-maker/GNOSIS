@@ -18,8 +18,46 @@ const RESOURCE_LINKS = [
   { href: "/resources/case-studies", label: "Case Studies", desc: "Institutional outcomes & impact stories" },
 ];
 
+const TAGLINE = "STRATEGIC ADVISORY AND GLOBAL PARTNERSHIPS";
+
+function useTypewriter(text: string) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(text.length);
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    let index = 0;
+    let deleting = false;
+    const tick = () => {
+      if (deleting) {
+        index -= 1;
+        setCount(index);
+        timer = setTimeout(tick, index === 0 ? 600 : 24);
+        if (index === 0) deleting = false;
+      } else {
+        index += 1;
+        setCount(index);
+        if (index === text.length) {
+          deleting = true;
+          timer = setTimeout(tick, 3200);
+        } else {
+          timer = setTimeout(tick, 55);
+        }
+      }
+    };
+    timer = setTimeout(tick, 350);
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  return text.slice(0, count);
+}
+
 export default function Navbar() {
   const pathname = usePathname();
+  const typedTagline = useTypewriter(TAGLINE);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
@@ -101,6 +139,16 @@ export default function Navbar() {
           <div className="leading-tight min-w-0">
             <span className="font-display text-base sm:text-xl lg:text-[22px] font-bold tracking-wide text-[#9A7414] block whitespace-nowrap">
               GNOSIS GLOBAL
+            </span>
+            <span className="mt-0.5 block text-[7px] sm:text-[8px] lg:text-[7px] xl:text-[9px] font-semibold uppercase tracking-[0.08em] leading-[1.35] text-[#9A7414]">
+              <span className="sr-only">Strategic Advisory and Global Partnerships</span>
+              <span aria-hidden="true" className="relative block">
+                <span className="invisible block">{TAGLINE}</span>
+                <span className="absolute inset-y-0 left-0 block w-[calc(100%+2px)]">
+                  {typedTagline}
+                  <span className="typewriter-caret" />
+                </span>
+              </span>
             </span>
           </div>
         </Link>

@@ -10,7 +10,8 @@ import {
   BadgeCheck,
   Quote,
 } from "lucide-react";
-import { SITE_CONFIG, RECOGNITIONS } from "@/data/gnosis";
+import CountUp from "@/components/CountUp";
+import { RECOGNITIONS } from "@/data/gnosis";
 
 export const metadata = {
   title: "Founder — Suganya Gladies AX | GNOSIS Global",
@@ -44,76 +45,71 @@ const JOURNEY = [
 export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16] overflow-x-clip">
-      {/* Hero with centred logo */}
-      <section className="relative isolate overflow-hidden border-b border-[#E8DFC5] bg-gradient-to-b from-[#FBF6E6] via-white to-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-        >
-          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#E5C158]/30 blur-3xl" />
-          <div className="absolute -right-24 top-32 h-80 w-80 rounded-full bg-[#061b47]/10 blur-3xl" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
+      {/* Hero with founder banner */}
+      <section className="relative isolate overflow-hidden border-b border-[#E8DFC5] bg-[#03102B]">
+        <div className="relative h-56 sm:absolute sm:inset-0 sm:h-full">
+          <Image
+            src="/images/hero/gnosis-global-founder-header.webp"
+            alt="Golden globe with global network connections symbolising GNOSIS Global’s international education partnerships"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[68%_center] sm:object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#03102B] via-[#03102B]/25 to-transparent sm:bg-gradient-to-r sm:from-[#03102B]/95 sm:via-[#05183F]/60 sm:to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden sm:block bg-gradient-to-b from-[#03102B]/40 via-transparent to-[#03102B]/50"
+          />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-[#C9A227] p-3 flex items-center justify-center shadow-[inset_3px_3px_7px_rgba(255,255,255,0.95),inset_-3px_-3px_7px_rgba(176,144,92,0.3),0_14px_30px_rgba(154,116,20,0.28)]">
-              <Image
-                src={SITE_CONFIG.logo}
-                alt="GNOSIS Global logo"
-                width={112}
-                height={112}
-                priority
-                className="w-full h-full object-contain"
-              />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-6 sm:py-20 lg:py-28">
+          <div className="max-w-xl">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] xl:text-6xl font-bold text-white leading-[1.05] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
+              Suganya Gladies AX
+            </h1>
+            <p className="mt-3 font-display text-lg sm:text-2xl font-semibold text-[#E5C158]">
+              Founder and CEO, GNOSIS Global |{" "}
+              <span className="whitespace-nowrap">Institutional Strategist</span>
+            </p>
+            <p className="mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
+              She has worked on both sides of the table: teaching inside an
+              institution and building the ecosystems that support it. Today she
+              connects campuses with strategy and international partnerships that
+              deliver measurable outcomes.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#recognitions"
+                className="clay-btn inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] focus-visible:ring-offset-2 focus-visible:ring-offset-[#03102B]"
+              >
+                Explore Recognition <ArrowRight className="w-4 h-4" />
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 gold-gradient-bg text-white font-semibold px-6 py-3 rounded-xl hover:opacity-95 transition-opacity"
+              >
+                Connect With Suganya <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </div>
 
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#9A7414] bg-white/80 border border-[#E8DFC5] rounded-full px-4 py-1.5 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#C9A227]" />
-            Our Founder
-          </div>
-
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1E1B16] leading-[1.05]">
-            Suganya Gladies AX
-          </h1>
-          <p className="mt-3 font-display text-lg sm:text-2xl font-semibold text-[#7C5B0C]">
-            Founder and CEO, GNOSIS Global | Institutional Strategist
-          </p>
-          <p className="mt-5 text-base sm:text-lg text-[#5A5346] max-w-2xl mx-auto leading-relaxed">
-            She has worked on both sides of the table: teaching inside an
-            institution and building the ecosystems that support it. Today she
-            connects campuses with strategy and international partnerships that
-            deliver measurable outcomes.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#recognitions"
-              className="clay-btn inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
-            >
-              Explore Recognition <ArrowRight className="w-4 h-4" />
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 gold-gradient-bg text-white font-semibold px-6 py-3 rounded-xl hover:opacity-95 transition-opacity"
-            >
-              Connect With Suganya <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5 text-xs font-semibold text-[#1E1B16]">
-            {["13+ Years Experience", "4× National Jury", "ISRO Recognised"].map(
-              (chip) => (
-                <span
-                  key={chip}
-                  className="clay-shadow inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border-2 border-[#C9A227]/60"
-                >
-                  <Award className="w-3.5 h-3.5 text-[#C9A227]" />
-                  {chip}
-                </span>
-              ),
-            )}
+            <div className="mt-8 flex flex-wrap gap-2.5 text-xs font-semibold text-white">
+              {["13+ Years Experience", "4× National Jury", "ISRO CHAIRMAN Recognised"].map(
+                (chip) => (
+                  <span
+                    key={chip}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm"
+                  >
+                    <Award className="w-3.5 h-3.5 text-[#E5C158]" />
+                    {chip}
+                  </span>
+                ),
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -136,7 +132,7 @@ export default function FounderPage() {
                 />
               </div>
             </div>
-            <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-[#061b47] text-white rounded-2xl px-5 py-2.5 flex items-center gap-3 border-2 border-[#C9A227] shadow-[0_10px_24px_rgba(6,27,71,0.3)] whitespace-nowrap">
+            <div className="clay-navy absolute -bottom-5 left-1/2 -translate-x-1/2 text-white rounded-[1.35rem] px-5 py-3 flex items-center gap-3 border-2 border-[#C9A227] whitespace-nowrap">
               <span className="font-display text-2xl sm:text-3xl font-bold text-[#E5C158] leading-none">
                 13+
               </span>
@@ -336,15 +332,15 @@ export default function FounderPage() {
           <div className="clay-shadow mb-10 rounded-3xl border-2 border-[#C9A227] bg-[#FBF6E6] px-5 py-6 sm:px-8">
             <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 text-center">
               {[
-                ["13+", "Years across education, incubation and innovation"],
-                ["17,158+", "School students taken from idea to prototype"],
-                ["20+", "Schools and campuses reached across India"],
-                ["40+", "Faculty trainers equipped through FDPs"],
-                ["24", "Institutes in the TNSCST IPR Cell"],
-              ].map(([value, label]) => (
+                { value: 13, suffix: "+", label: "Years across education, incubation and innovation" },
+                { value: 17158, suffix: "+", label: "School students taken from idea to prototype" },
+                { value: 20, suffix: "+", label: "Schools and campuses reached across India" },
+                { value: 40, suffix: "+", label: "Faculty trainers equipped through FDPs" },
+                { value: 24, suffix: "", label: "Institutes in the TNSCST IPR Cell" },
+              ].map(({ value, suffix, label }) => (
                 <div key={label}>
                   <dt className="font-display text-3xl font-bold text-[#7C5B0C]">
-                    {value}
+                    <CountUp value={value} suffix={suffix} />
                   </dt>
                   <dd className="mt-1 text-xs sm:text-sm text-[#5A5346] leading-snug">
                     {label}
@@ -358,24 +354,22 @@ export default function FounderPage() {
             {RECOGNITIONS.map((r) => (
               <div
                 key={r.title}
-                className="clay-shadow bg-white border-2 border-[#C9A227] rounded-2xl p-3.5 sm:p-6 flex flex-col"
+                className="clay-card border-2 border-[#C9A227] rounded-3xl p-4 sm:p-6 flex flex-col items-center text-center"
               >
-                <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  <div className="w-14 h-14 sm:w-[76px] sm:h-[76px] rounded-2xl bg-white border-2 border-[#E8DFC5] flex items-center justify-center shrink-0 shadow-[0_6px_14px_rgba(6,27,71,0.10)]">
-                    <Image
-                      src={r.icon}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="w-10 h-10 sm:w-14 sm:h-14 object-contain"
-                    />
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 sm:px-2.5 py-1 rounded-full bg-[#FBF6E6] text-[#7C5B0C] border border-[#DFD1A7]">
-                    <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C9A227] shrink-0" />
-                    {r.badge}
-                  </div>
+                <div className="clay-icon w-16 h-16 sm:w-20 sm:h-20 rounded-[1.4rem] sm:rounded-[1.75rem] flex items-center justify-center shrink-0">
+                  <Image
+                    src={r.icon}
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="w-10 h-10 sm:w-14 sm:h-14 object-contain"
+                  />
                 </div>
-                <h3 className="font-display text-base sm:text-xl font-bold text-[#1E1B16] leading-snug">
+                <div className="mt-3 sm:mt-4 inline-flex items-center gap-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 sm:px-2.5 py-1 rounded-full bg-[#FBF6E6] text-[#7C5B0C] border border-[#DFD1A7]">
+                  <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C9A227] shrink-0" />
+                  {r.badge}
+                </div>
+                <h3 className="mt-2.5 sm:mt-3 font-display text-base sm:text-xl font-bold text-[#1E1B16] leading-snug">
                   {r.title}
                 </h3>
               </div>

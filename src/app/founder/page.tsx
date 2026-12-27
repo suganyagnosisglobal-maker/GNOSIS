@@ -30,6 +30,19 @@ export const metadata = {
 export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16]">
+      {/* Page Header */}
+      <section className="bg-white">
+        <Image
+          src="/images/hero/gnosis-global-about-header.webp"
+          alt="GNOSIS Global — Your Trusted Educational Partner, with students walking through a university campus"
+          width={1920}
+          height={1080}
+          priority
+          sizes="100vw"
+          className="block w-full h-auto"
+        />
+      </section>
+
       {/* Leadership Team */}
       <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -107,55 +120,96 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* Hero */}
+      {/* Founder Profile */}
       <section id="founder" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-8 space-y-4">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414]">
-              Founder &amp; Institutional Strategist
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="md:float-left md:mr-8 lg:mr-12 mb-7 md:mb-4 w-full md:w-[260px] lg:w-[300px] xl:w-[340px]">
+            <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)] flex items-center justify-center">
+              <svg
+                role="img"
+                aria-label="Suganya Gladies AX portrait placeholder"
+                viewBox="0 0 64 64"
+                fill="currentColor"
+                className="w-1/3 h-1/3 text-[#C9A227]"
+              >
+                <circle cx="32" cy="22" r="11" />
+                <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
+              </svg>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16]">
-              {SITE_CONFIG.founder}
-            </h1>
-            <p className="text-base sm:text-lg text-[#5A5346] leading-relaxed max-w-2xl">
+          </div>
+
+          <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
+            Our Founder
+          </div>
+          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16] leading-[1.1]">
+            {SITE_CONFIG.founder}
+          </h1>
+          <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E1B16]">
+            Founder and CEO, GNOSIS Global | Institutional Strategist
+          </p>
+          <div className="mt-5 space-y-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
+            <p>
               Suganya Gladies AX has worked on both sides of the table: teaching
               inside an institution and building the ecosystems that support it.
               With 13+ years across education, incubation, and innovation, she
               founded GNOSIS Global to connect campuses with strategy and
               international partnerships that deliver measurable outcomes.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <p>
+              Her journey spans the BPO call floor, the classroom, a
+              DST-supported incubator and the TNSCST IPR Cell across 24
+              institutes. Her work has been recognised by the ISRO Chairman for
+              the IDEA initiative, and she has served four times on the Smart
+              India Hackathon national jury.
+            </p>
+          </div>
+
+          <div className="clear-both" />
+
+          <div className="mt-10 bg-[#FAF8F2] border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-4">
+                At A Glance
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-base text-[#1E1B16]">
+                {[
+                  { strong: "13+ Years", rest: " in education & innovation" },
+                  { strong: "17,158", rest: " school students mentored" },
+                  { strong: "15,798", rest: " college students mentored" },
+                  { strong: "25 FDPs", rest: " & 274 speaking stages" },
+                  { strong: "ISRO Chairman", rest: " recognised IDEA initiative" },
+                  { strong: "4×", rest: " Smart India Hackathon National Jury" },
+                ].map((fact) => (
+                  <li key={fact.strong} className="flex items-start gap-2.5">
+                    <span className="shrink-0 mt-1 w-5 h-5 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
+                      <Check className="w-3 h-3" strokeWidth={3.5} />
+                    </span>
+                    <span>
+                      <strong className="text-[#061b47]">{fact.strong}</strong>
+                      {fact.rest}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap lg:flex-col gap-3">
               <a
                 href={SITE_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 gold-gradient-bg text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-95"
+                className="clay-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
               >
                 <ExternalLink className="w-4 h-4" />
                 Connect on LinkedIn
               </a>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex items-center gap-2 bg-white border border-[#C9A227] text-[#7C5B0C] text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[#FBF6E6]"
+                className="clay-btn-light inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
               >
                 <Mail className="w-4 h-4" />
                 Email Suganya
               </a>
             </div>
-          </div>
-
-          <div className="lg:col-span-4 bg-white border-2 border-[#C9A227] rounded-2xl p-6 space-y-3">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414]">
-              At A Glance
-            </div>
-            <ul className="space-y-2.5 text-sm text-[#1E1B16]">
-              <li>&bull; <strong>13+ Years</strong> in education &amp; innovation</li>
-              <li>&bull; <strong>17,158</strong> school students mentored</li>
-              <li>&bull; <strong>15,798</strong> college students mentored</li>
-              <li>&bull; <strong>25</strong> FDPs &amp; <strong>274</strong> speaking stages</li>
-              <li>&bull; <strong>ISRO Chairman</strong> recognised IDEA initiative</li>
-              <li>&bull; <strong>4×</strong> Smart India Hackathon National Jury</li>
-            </ul>
           </div>
         </div>
       </section>

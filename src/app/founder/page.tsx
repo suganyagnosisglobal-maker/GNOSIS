@@ -139,7 +139,7 @@ export default function FounderPage() {
       </section>
 
       {/* Leadership Team */}
-      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
+      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-3">
@@ -258,7 +258,7 @@ export default function FounderPage() {
 
           <div className="clear-both" />
 
-          <div className="mt-10 bg-[#FAF8F2] border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
+          <div className="mt-10 bg-white border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
             <div>
               <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-4">
                 At A Glance

@@ -147,7 +147,7 @@ export default function GlobalMapCarousel() {
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => slideBy(1), 4500);
+    const id = setInterval(() => slideBy(1), 2500);
     return () => clearInterval(id);
   }, [slideBy]);
 

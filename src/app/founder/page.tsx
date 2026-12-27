@@ -398,7 +398,7 @@ export default function FounderPage() {
             {WHAT_WE_DO.map((item) => (
               <article
                 key={item.title}
-                className="flex flex-col items-center text-center rounded-2xl border border-[#E8DFC5] bg-white px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
+                className="flex flex-col items-center text-center rounded-2xl border-2 border-[#C9A227] bg-white px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9A7414] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
               >
                 <Image
                   src={item.icon}

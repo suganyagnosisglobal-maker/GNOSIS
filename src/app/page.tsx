@@ -211,12 +211,12 @@ export default function HomePage() {
                   Discover About Us <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href={SITE_CONFIG.profilePdf}
+                  href={SITE_CONFIG.brochurePdf}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-white border-2 border-[#C9A227] text-[#7C5B0C] text-sm sm:text-base font-semibold px-5 py-2.5 rounded-lg hover:bg-[#FBF6E6] transition-colors"
                 >
-                  Company Profile (PDF)
+                  Company Brochure (PDF)
                 </a>
               </div>
             </div>

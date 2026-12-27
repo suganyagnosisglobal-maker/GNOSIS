@@ -248,13 +248,13 @@ export default function ContactPage() {
 
               <div className="pt-3 border-t border-[#E8DFC5]">
                 <a
-                  href={SITE_CONFIG.profilePdf}
+                  href={SITE_CONFIG.brochurePdf}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-semibold text-[#7C5B0C] bg-[#FBF6E6] border border-[#DFD1A7] px-4 py-2.5 rounded-lg hover:border-[#C9A227]"
                 >
                   <FileDown className="w-4 h-4 text-[#C9A227]" />
-                  Download Company Profile (PDF)
+                  Download Company Brochure (PDF)
                 </a>
               </div>
             </div>

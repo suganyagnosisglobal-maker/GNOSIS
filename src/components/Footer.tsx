@@ -33,13 +33,13 @@ export default function Footer() {
               partnerships across 7 countries.
             </p>
             <a
-              href={SITE_CONFIG.profilePdf}
+              href={SITE_CONFIG.brochurePdf}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5C158] bg-neutral-900 border border-[#C9A227]/60 px-3.5 py-2 rounded-lg hover:border-[#E5C158] transition-colors"
             >
               <FileDown className="w-4 h-4 text-[#E5C158]" />
-              Company Profile (PDF)
+              Company Brochure (PDF)
             </a>
           </div>
 

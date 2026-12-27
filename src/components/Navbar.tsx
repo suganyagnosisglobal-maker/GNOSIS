@@ -98,13 +98,13 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3.5 shrink-0">
             <a
-              href={SITE_CONFIG.profilePdf}
+              href={SITE_CONFIG.brochurePdf}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-1 hover:text-[#E5C158] transition-colors whitespace-nowrap"
             >
               <FileDown className="w-3.5 h-3.5 text-[#E5C158]" />
-              <span>Company Profile</span>
+              <span>Company Brochure</span>
             </a>
             <a
               href={SITE_CONFIG.linkedin}

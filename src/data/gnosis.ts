@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   whatsapp: "919789369169",
   location: "Coimbatore, Tamil Nadu, India",
   linkedin: "https://www.linkedin.com/in/suganya-gladies-ax-0255492a2/",
-  profilePdf: "/docs/Gnosis-Global-Company-Profile.pdf",
+  brochurePdf: "/docs/Gnosis-Global-Brochure.pdf",
   logo: "/images/brand/gnosis-global-crest-gold.png",
 };
 

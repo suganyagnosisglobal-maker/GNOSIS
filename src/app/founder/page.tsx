@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Check, HeartHandshake } from "lucide-react";
-import { SITE_CONFIG, FOUNDER_CHAPTERS, RECOGNITIONS } from "@/data/gnosis";
+import { SITE_CONFIG, RECOGNITIONS } from "@/data/gnosis";
 
 const LEADERSHIP = [
   {
@@ -398,19 +398,19 @@ export default function FounderPage() {
             {WHAT_WE_DO.map((item) => (
               <article
                 key={item.title}
-                className="flex flex-col items-center text-center rounded-2xl border-2 border-[#C9A227] bg-white px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9A7414] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
+                className="flex flex-col items-center text-center rounded-2xl border-2 border-[#C9A227] bg-white px-6 py-8 sm:px-7 sm:py-9 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9A7414] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
               >
                 <Image
                   src={item.icon}
                   alt=""
-                  width={88}
-                  height={88}
-                  className="w-20 h-20 sm:w-[88px] sm:h-[88px] object-contain"
+                  width={112}
+                  height={112}
+                  className="w-24 h-24 sm:w-[112px] sm:h-[112px] object-contain"
                 />
-                <h3 className="font-display text-xl sm:text-[22px] font-bold text-[#061b47] leading-snug mt-5">
+                <h3 className="font-display text-2xl font-bold text-[#061b47] leading-snug mt-5">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-[15px] text-[#5A5346] leading-relaxed max-w-[34ch]">
+                <p className="mt-2.5 text-[15px] sm:text-base text-[#5A5346] leading-relaxed max-w-[36ch]">
                   {item.description}
                 </p>
               </article>
@@ -419,39 +419,8 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* 4-Chapter Timeline */}
-      <section className="py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#1E1B16] mb-10">
-            From a Headset on a Call Floor to a Global Platform
-          </h2>
-          <div className="space-y-6 border-l-2 border-[#C9A227] pl-6 sm:pl-8">
-            {FOUNDER_CHAPTERS.map((ch) => (
-              <div
-                key={ch.chapter}
-                className="bg-[#FAF8F2] border border-[#E8DFC5] rounded-2xl p-6"
-              >
-                <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-1">
-                  {ch.chapter} &bull; {ch.role}
-                </div>
-                <h3 className="font-display text-2xl font-bold text-[#1E1B16] mb-2">
-                  {ch.title}
-                </h3>
-                <p className="text-sm text-[#5A5346] leading-relaxed">{ch.story}</p>
-              </div>
-            ))}
-          </div>
-
-          <blockquote className="mt-10 bg-[#FBF6E6] border-2 border-[#C9A227] rounded-2xl p-7 text-center font-display text-xl sm:text-2xl italic text-[#1E1B16]">
-            &ldquo;I have already walked every road on this map. Let me save you
-            the detours — the right person at the right time turns years into
-            months.&rdquo;
-          </blockquote>
-        </div>
-      </section>
-
       {/* Recognitions */}
-      <section className="py-16 bg-white border-y border-[#E8DFC5]">
+      <section className="py-16 bg-white border-b border-[#E8DFC5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-bold text-[#1E1B16] mb-8">
             National Reach &amp; Recognitions

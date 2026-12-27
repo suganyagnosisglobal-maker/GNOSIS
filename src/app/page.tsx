@@ -203,10 +203,10 @@ export default function HomePage() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   href="/founder"
-                  className="inline-flex items-center gap-2 gold-gradient-bg text-white text-sm sm:text-base font-semibold px-6 py-3 rounded-lg shadow-sm hover:opacity-95 transition-opacity"
+                  className="clay-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
                 >
                   Discover About Us <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -214,7 +214,7 @@ export default function HomePage() {
                   href={SITE_CONFIG.brochurePdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white border-2 border-[#C9A227] text-[#7C5B0C] text-sm sm:text-base font-semibold px-5 py-2.5 rounded-lg hover:bg-[#FBF6E6] transition-colors"
+                  className="clay-btn-light inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
                 >
                   Company Brochure (PDF)
                 </a>

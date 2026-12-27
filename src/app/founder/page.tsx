@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, Check, HeartHandshake, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, Award, Check, HeartHandshake } from "lucide-react";
 import { SITE_CONFIG, FOUNDER_CHAPTERS, RECOGNITIONS } from "@/data/gnosis";
 
 const LEADERSHIP = [
@@ -37,12 +37,6 @@ const ADDITIONAL_LEADERS = [
       "Mr. SathishKumar Elangovan serves as Chief Business Officer at GNOSIS Global, working closely with schools, colleges and universities to understand their priorities and turn them into focused engagements. He helps institutional leaders see where strategic advisory and international partnerships can make the biggest difference for their students, faculty and campuses.",
       "His role connects institutional goals with the right GNOSIS Global programmes — from faculty development and innovation advisory to global immersion and university partnerships. By building long-term relationships and shaping proposals around each campus's context and budget, he helps partner institutions move from a first conversation to measurable outcomes.",
     ],
-    focus: [
-      "Institutional business development",
-      "School and college partnerships",
-      "Programme design and proposals",
-      "Long-term partner relationships",
-    ],
   },
   {
     id: "devandran",
@@ -55,12 +49,6 @@ const ADDITIONAL_LEADERS = [
     bio: [
       "Dr. Devandran is Chief Partnerships Officer at GNOSIS Global, leading the development of the organisation's international university and industry network. He works with partner institutions and campuses to identify collaborations that fit their academic goals, departments and students.",
       "His role covers partner outreach, relationship management and alliance building — supporting MoUs, student and faculty exchanges, global immersion programmes and overseas internships. By keeping academic fit and quality at the centre of every partnership, he helps GNOSIS Global give institutions a network they can rely on.",
-    ],
-    focus: [
-      "International university partnerships",
-      "Industry and ecosystem alliances",
-      "MoUs and collaboration frameworks",
-      "Partner outreach and relationship management",
     ],
   },
 ];
@@ -104,39 +92,6 @@ function LeaderProfile({
         </div>
 
         <div className="clear-both" />
-
-        <div className="mt-10 bg-white border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-4">
-              Focus Areas
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-base text-[#1E1B16]">
-              {leader.focus.map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <span className="shrink-0 mt-1 w-5 h-5 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
-                    <Check className="w-3 h-3" strokeWidth={3.5} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-wrap lg:flex-col gap-3">
-            <Link
-              href="/contact"
-              className="clay-btn inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
-            >
-              Connect With Our Team <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="clay-btn-light inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
-            >
-              <Mail className="w-4 h-4 shrink-0" />
-              Email GNOSIS Global
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -375,52 +330,6 @@ export default function FounderPage() {
           </div>
 
           <div className="clear-both" />
-
-          <div className="mt-10 bg-white border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-4">
-                At A Glance
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-base text-[#1E1B16]">
-                {[
-                  { strong: "13+ Years", rest: " in education & innovation" },
-                  { strong: "17,158", rest: " school students mentored" },
-                  { strong: "15,798", rest: " college students mentored" },
-                  { strong: "25 FDPs", rest: " & 274 speaking stages" },
-                  { strong: "ISRO Chairman", rest: " recognised IDEA initiative" },
-                  { strong: "4×", rest: " Smart India Hackathon National Jury" },
-                ].map((fact) => (
-                  <li key={fact.strong} className="flex items-start gap-2.5">
-                    <span className="shrink-0 mt-1 w-5 h-5 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
-                      <Check className="w-3 h-3" strokeWidth={3.5} />
-                    </span>
-                    <span>
-                      <strong className="text-[#061b47]">{fact.strong}</strong>
-                      {fact.rest}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-wrap lg:flex-col gap-3">
-              <a
-                href={SITE_CONFIG.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="clay-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Connect on LinkedIn
-              </a>
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="clay-btn-light inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
-              >
-                <Mail className="w-4 h-4" />
-                Email Suganya
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 

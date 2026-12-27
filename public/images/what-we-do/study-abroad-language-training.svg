@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <path d="M38 24v6.5c0 2.8 3.7 4.9 7.8 4.9s7.8-2.1 7.8-4.9V22.3" fill="#FBF6E6" stroke="#061b47" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M38.5 29.5c3 2.7 11.6 2.7 14.6 0" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
-  <path d="M29 20.5 45 13l14 5.5-16 8-14-6Z" fill="#FFFFFF" stroke="#061b47" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M59 18.5c1.5 3.7.5 7.8-.8 11.2" stroke="#C9A227" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="58" cy="32" r="2.3" fill="#E5C158" stroke="#9A7414" stroke-width="1.2"/>
-  <path d="M14 36h14c4.4 0 8 3.6 8 8v2c0 4.4-3.6 8-8 8h-6l-8 5.5V54c-4.4 0-8-3.6-8-8v-2c0-4.4 3.6-8 8-8Z" fill="#FFFFFF" stroke="#061b47" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="15.5" cy="45" r="2.2" fill="#C9A227"/>
-  <circle cx="21" cy="45" r="2.2" fill="#C9A227"/>
-  <circle cx="26.5" cy="45" r="2.2" fill="#C9A227"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M38.5 25v8c0 3.3 3.5 5.5 8.3 5.5s8.3-2.2 8.3-5.5v-8.5Z" fill="#061b47"/>
+  <path d="M29.5 21.5 46 13l14.5 5.3L45 27.5Z" fill="#061b47"/>
+  <path d="M60.5 18.3c1.5 4.5 0 8.9-1.5 12.7" fill="none" stroke="#E8B33C" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="58.6" cy="33.5" r="3.2" fill="#E8B33C"/>
+  <path d="M14 38h14c5.2 0 9.5 4.2 9.5 9.5v1c0 5.3-4.3 9.5-9.5 9.5h-7L13 63v-5.8C8.8 55.6 6 52 6 48v-1c0-5 3.6-9 8-9Z" fill="#1F63F0"/>
+  <circle cx="15.5" cy="46.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="22" cy="46.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="28.5" cy="46.5" r="2.4" fill="#FFFFFF"/>
 </svg>

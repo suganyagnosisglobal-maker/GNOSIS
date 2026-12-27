@@ -395,32 +395,22 @@ export default function FounderPage() {
           </div>
 
           <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {WHAT_WE_DO.map((item, index) => (
+            {WHAT_WE_DO.map((item) => (
               <article
                 key={item.title}
-                className="flex flex-col rounded-2xl border border-[#E8DFC5] bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
+                className="flex flex-col items-center text-center rounded-2xl border border-[#E8DFC5] bg-white px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#C9A227] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="clay-shadow shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-gradient-to-br from-white via-[#FBF6E6] to-[#EFE0C4] flex items-center justify-center">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="w-11 h-11 sm:w-12 sm:h-12"
-                    />
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-2xl font-bold text-[#C9A227]/35 leading-none"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={88}
+                  height={88}
+                  className="w-20 h-20 sm:w-[88px] sm:h-[88px] object-contain"
+                />
                 <h3 className="font-display text-xl sm:text-[22px] font-bold text-[#061b47] leading-snug mt-5">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-[15px] text-[#5A5346] leading-relaxed">
+                <p className="mt-2.5 text-sm sm:text-[15px] text-[#5A5346] leading-relaxed max-w-[34ch]">
                   {item.description}
                 </p>
               </article>

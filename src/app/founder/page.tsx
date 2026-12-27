@@ -7,17 +7,20 @@ const LEADERSHIP = [
   {
     name: "Suganya Gladies",
     role: "Founder and CEO",
-    photo: null,
+    photo: "/images/founder/suganya-gladies.webp",
+    photoClass: "object-[center_25%]",
   },
   {
     name: "Mr. SathishKumar Elangovan",
     role: "CBO - Chief Business Officer",
     photo: "/images/team/sathishkumar-elangovan.webp",
+    photoClass: "",
   },
   {
     name: "Dr. Devandran",
     role: "Chief Partnerships Officer (CPO)",
     photo: "/images/team/devandran.webp",
+    photoClass: "",
   },
 ];
 
@@ -93,7 +96,7 @@ export default function FounderPage() {
                       alt={`${member.name}, ${member.role}`}
                       fill
                       sizes="(min-width: 1280px) 160px, 160px"
-                      className="object-cover"
+                      className={`object-cover ${member.photoClass}`}
                     />
                   ) : (
                     <svg
@@ -124,17 +127,14 @@ export default function FounderPage() {
       <section id="founder" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="md:float-left md:mr-8 lg:mr-12 mb-7 md:mb-4 w-full md:w-[260px] lg:w-[300px] xl:w-[340px]">
-            <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)] flex items-center justify-center">
-              <svg
-                role="img"
-                aria-label="Suganya Gladies AX portrait placeholder"
-                viewBox="0 0 64 64"
-                fill="currentColor"
-                className="w-1/3 h-1/3 text-[#C9A227]"
-              >
-                <circle cx="32" cy="22" r="11" />
-                <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
-              </svg>
+            <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)]">
+              <Image
+                src="/images/founder/suganya-gladies.webp"
+                alt="Suganya Gladies AX, Founder and CEO of GNOSIS Global"
+                fill
+                sizes="(min-width: 1280px) 340px, (min-width: 1024px) 300px, (min-width: 768px) 260px, 300px"
+                className="object-cover"
+              />
             </div>
           </div>
 

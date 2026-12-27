@@ -18,6 +18,11 @@ const RESOURCE_LINKS = [
   { href: "/resources/case-studies", label: "Case Studies", desc: "Institutional outcomes & impact stories" },
 ];
 
+const ABOUT_LINKS = [
+  { href: "/founder#founder", label: "Founder", desc: "Suganya Gladies, Founder and CEO" },
+  { href: "/founder#leadership", label: "Leadership Behind GNOSIS", desc: "The team driving our strategy & partnerships" },
+];
+
 const TAGLINE = "STRATEGIC ADVISORY AND GLOBAL PARTNERSHIPS";
 
 function useTypewriter(text: string) {
@@ -61,6 +66,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -251,16 +257,43 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link
-            href="/founder"
-            className={`transition-colors whitespace-nowrap ${
-              isActive("/founder")
-                ? "text-[#9A7414] font-semibold"
-                : "text-[#1E1B16] hover:text-[#9A7414]"
-            }`}
+          <div
+            className="relative"
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
           >
-            About Us
-          </Link>
+            <button
+              type="button"
+              onClick={(e) => {
+                if (e.detail === 0) setAboutOpen((v) => !v);
+                else setAboutOpen(true);
+              }}
+              className={`flex items-center gap-1 py-2 transition-colors whitespace-nowrap ${
+                isActive("/founder")
+                  ? "text-[#9A7414] font-semibold"
+                  : "text-[#1E1B16] hover:text-[#9A7414]"
+              }`}
+            >
+              About Us
+              <ChevronDown className="w-4 h-4" />
+            </button>
+
+            {aboutOpen && (
+              <div className="absolute left-0 top-full w-72 bg-white border border-[#E8DFC5] rounded-xl shadow-lg p-2">
+                {ABOUT_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setAboutOpen(false)}
+                    className="block px-3.5 py-2.5 rounded-lg transition-colors hover:bg-[#FAF8F2] text-[#1E1B16]"
+                  >
+                    <div className="font-semibold text-base">{item.label}</div>
+                    <div className="text-sm text-[#5A5346]">{item.desc}</div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link
             href="/contact"
@@ -388,17 +421,39 @@ export default function Navbar() {
             )}
           </div>
 
-          <Link
-            href="/founder"
-            onClick={() => setMobileOpen(false)}
-            className={`block px-3.5 py-2.5 rounded-lg text-base font-semibold transition-colors ${
-              isActive("/founder")
-                ? "bg-[#FBF6E6] text-[#7C5B0C]"
-                : "text-[#1E1B16] hover:bg-[#FAF8F2]"
-            }`}
-          >
-            About Us
-          </Link>
+          <div className="border-b border-[#F2EBD9] pb-1">
+            <button
+              type="button"
+              onClick={() => setAboutOpen((v) => !v)}
+              aria-expanded={aboutOpen}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-base font-semibold text-[#1E1B16] hover:bg-[#FAF8F2] transition-colors"
+            >
+              <span>About Us</span>
+              <ChevronDown
+                className={`w-4 h-4 text-[#9A7414] transition-transform duration-200 ${
+                  aboutOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {aboutOpen && (
+              <div className="mt-1 pl-3 space-y-1 pb-2">
+                {ABOUT_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      setAboutOpen(false);
+                      setMobileOpen(false);
+                    }}
+                    className="block px-3.5 py-2 rounded-lg transition-colors text-[#1E1B16] hover:bg-[#FAF8F2]"
+                  >
+                    <div className="text-[15px] font-semibold">{item.label}</div>
+                    <div className="text-xs text-[#5A5346]">{item.desc}</div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           <Link
             href="/contact"

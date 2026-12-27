@@ -31,7 +31,7 @@ export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16]">
       {/* Leadership Team */}
-      <section className="bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16">
+      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
@@ -81,7 +81,7 @@ export default function FounderPage() {
       </section>
 
       {/* Hero */}
-      <section className="bg-white border-b border-[#E8DFC5] py-16">
+      <section id="founder" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8 space-y-4">
             <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414]">

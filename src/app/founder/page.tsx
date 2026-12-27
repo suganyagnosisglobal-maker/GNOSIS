@@ -1,6 +1,25 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, HeartHandshake, ExternalLink, Mail } from "lucide-react";
 import { SITE_CONFIG, FOUNDER_CHAPTERS, RECOGNITIONS } from "@/data/gnosis";
+
+const LEADERSHIP = [
+  {
+    name: "Suganya Gladies",
+    role: "Founder and CEO",
+    photo: null,
+  },
+  {
+    name: "Mr. SathishKumar Elangovan",
+    role: "CBO - Chief Business Officer",
+    photo: "/images/team/sathishkumar-elangovan.webp",
+  },
+  {
+    name: "Dr. Devandran",
+    role: "Chief Partnerships Officer (CPO)",
+    photo: "/images/team/devandran.webp",
+  },
+];
 
 export const metadata = {
   title: "Founder — Suganya Gladies AX | GNOSIS Global",
@@ -11,6 +30,56 @@ export const metadata = {
 export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16]">
+      {/* Leadership Team */}
+      <section className="bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
+              Our Leadership
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1B16]">
+              The Team Behind GNOSIS Global
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6">
+            {LEADERSHIP.map((member) => (
+              <div key={member.name} className="flex flex-col items-center text-center">
+                <div className="w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full border-2 border-[#C9A227] bg-white p-1 shadow-[8px_8px_18px_rgba(154,116,20,0.22),-6px_-6px_14px_rgba(255,255,255,0.95)]">
+                  <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] flex items-center justify-center">
+                    {member.photo ? (
+                      <Image
+                        src={member.photo}
+                        alt={`${member.name}, ${member.role}`}
+                        fill
+                        sizes="176px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <svg
+                        role="img"
+                        aria-label={`${member.name} portrait placeholder`}
+                        viewBox="0 0 64 64"
+                        fill="currentColor"
+                        className="w-1/2 h-1/2 text-[#C9A227]"
+                      >
+                        <circle cx="32" cy="22" r="11" />
+                        <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
+                      </svg>
+                    )}
+                  </div>
+                </div>
+                <h3 className="font-display text-xl lg:text-2xl font-bold text-[#1E1B16] mt-5 leading-snug">
+                  {member.name}
+                </h3>
+                <p className="text-sm text-[#7C5B0C] font-semibold mt-1">
+                  {member.role}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Hero */}
       <section className="bg-white border-b border-[#E8DFC5] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

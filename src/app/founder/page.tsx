@@ -389,8 +389,8 @@ export default function FounderPage() {
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
               Across our two pillars — Strategic Advisory and International
-              Partnerships — we help schools, colleges and universities turn
-              ambition into programmes that deliver.
+              Partnerships — we collaborate with schools, colleges and
+              universities to turn ambition into programmes that deliver.
             </p>
           </div>
 

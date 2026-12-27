@@ -24,6 +24,124 @@ const LEADERSHIP = [
   },
 ];
 
+const ADDITIONAL_LEADERS = [
+  {
+    id: "sathishkumar-elangovan",
+    eyebrow: "Our Chief Business Officer",
+    name: "Mr. SathishKumar Elangovan",
+    roleLine:
+      "Chief Business Officer, GNOSIS Global | Business Growth & Institutional Engagement",
+    photo: "/images/team/sathishkumar-elangovan.webp",
+    alt: "Mr. SathishKumar Elangovan, Chief Business Officer at GNOSIS Global",
+    bio: [
+      "Mr. SathishKumar Elangovan serves as Chief Business Officer at GNOSIS Global, working closely with schools, colleges and universities to understand their priorities and turn them into focused engagements. He helps institutional leaders see where strategic advisory and international partnerships can make the biggest difference for their students, faculty and campuses.",
+      "His role connects institutional goals with the right GNOSIS Global programmes — from faculty development and innovation advisory to global immersion and university partnerships. By building long-term relationships and shaping proposals around each campus's context and budget, he helps partner institutions move from a first conversation to measurable outcomes.",
+    ],
+    focus: [
+      "Institutional business development",
+      "School and college partnerships",
+      "Programme design and proposals",
+      "Long-term partner relationships",
+    ],
+  },
+  {
+    id: "devandran",
+    eyebrow: "Our Chief Partnerships Officer",
+    name: "Dr. Devandran",
+    roleLine:
+      "Chief Partnerships Officer (CPO), GNOSIS Global | Global Alliances & University Partnerships",
+    photo: "/images/team/devandran.webp",
+    alt: "Dr. Devandran, Chief Partnerships Officer at GNOSIS Global",
+    bio: [
+      "Dr. Devandran is Chief Partnerships Officer at GNOSIS Global, leading the development of the organisation's international university and industry network. He works with partner institutions and campuses to identify collaborations that fit their academic goals, departments and students.",
+      "His role covers partner outreach, relationship management and alliance building — supporting MoUs, student and faculty exchanges, global immersion programmes and overseas internships. By keeping academic fit and quality at the centre of every partnership, he helps GNOSIS Global give institutions a network they can rely on.",
+    ],
+    focus: [
+      "International university partnerships",
+      "Industry and ecosystem alliances",
+      "MoUs and collaboration frameworks",
+      "Partner outreach and relationship management",
+    ],
+  },
+];
+
+function LeaderProfile({
+  leader,
+}: {
+  leader: (typeof ADDITIONAL_LEADERS)[number];
+}) {
+  return (
+    <section
+      id={leader.id}
+      className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="md:float-left md:mr-8 lg:mr-12 mb-7 md:mb-4 w-full md:w-[260px] lg:w-[300px] xl:w-[340px]">
+          <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)]">
+            <Image
+              src={leader.photo}
+              alt={leader.alt}
+              fill
+              sizes="(min-width: 1280px) 340px, (min-width: 1024px) 300px, (min-width: 768px) 260px, 300px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
+          {leader.eyebrow}
+        </div>
+        <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16] leading-[1.1]">
+          {leader.name}
+        </h2>
+        <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E1B16]">
+          {leader.roleLine}
+        </p>
+        <div className="mt-5 space-y-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
+          {leader.bio.map((para) => (
+            <p key={para}>{para}</p>
+          ))}
+        </div>
+
+        <div className="clear-both" />
+
+        <div className="mt-10 bg-white border-2 border-[#C9A227] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-7 items-center">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-4">
+              Focus Areas
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm sm:text-base text-[#1E1B16]">
+              {leader.focus.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="shrink-0 mt-1 w-5 h-5 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
+                    <Check className="w-3 h-3" strokeWidth={3.5} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-wrap lg:flex-col gap-3">
+            <Link
+              href="/contact"
+              className="clay-btn inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+            >
+              Connect With Our Team <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="clay-btn-light inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+            >
+              <Mail className="w-4 h-4 shrink-0" />
+              Email GNOSIS Global
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export const metadata = {
   title: "Founder — Suganya Gladies AX | GNOSIS Global",
   description:
@@ -305,6 +423,11 @@ export default function FounderPage() {
           </div>
         </div>
       </section>
+
+      {/* Leadership Profiles */}
+      {ADDITIONAL_LEADERS.map((leader) => (
+        <LeaderProfile key={leader.id} leader={leader} />
+      ))}
 
       {/* 4-Chapter Timeline */}
       <section className="py-16 bg-white">

@@ -308,34 +308,73 @@ export const FOUNDER_CHAPTERS = [
 
 export const RECOGNITIONS = [
   {
+    icon: "/images/recognitions/recognitions-isro-idea.svg",
     badge: "ISRO Recognition",
     title: "The IDEA initiative, recognised at the top",
     detail:
       "Dr. V. Narayanan, Chairman of ISRO, appreciated the school-innovation programme conceptualised and scaled from first idea to working prototype and pitch.",
   },
   {
+    icon: "/images/recognitions/recognitions-sih-jury.svg",
     badge: "4× National Jury",
     title: "Smart India Hackathon",
-    detail: "Invited four times to the national jury of India's largest hackathon.",
+    detail:
+      "Invited four times to the national jury of India's largest hackathon, and honoured as chief guest and jury in 2024.",
   },
   {
+    icon: "/images/recognitions/recognitions-inspire-schools.svg",
     badge: "20+ Schools",
     title: "INSPIRE & Bharath Ideathon",
-    detail: "Young innovators guided across India — whole campuses at a time.",
+    detail:
+      "Young innovators guided across India — whole campuses at a time, from Nirmala Matha and Nehru International to Jawahar Navodaya Vidyalaya.",
   },
   {
+    icon: "/images/recognitions/recognitions-fdp-trainers.svg",
     badge: "40+ Trainers",
     title: "Flagship Train-the-Trainer FDP",
-    detail: "Faculty from NITs and leading institutions equipped to run innovation pipelines themselves.",
+    detail:
+      "Faculty from NITs and leading institutions equipped to run innovation pipelines themselves.",
   },
   {
+    icon: "/images/recognitions/recognitions-tnscst-ipr.svg",
     badge: "24 Institutes",
     title: "IPR Cell with TNSCST",
-    detail: "Patent culture and research-led entrepreneurship run across a full institutional group for the state council.",
+    detail:
+      "Patent culture, disclosures, patents, GI filings and research-led entrepreneurship run across a full institutional group for the state council.",
   },
   {
+    icon: "/images/recognitions/recognitions-dst-tbi.svg",
     badge: "DST-Supported TBI",
     title: "Mentors, industry and investors",
-    detail: "Student founders moved across Technology Readiness Levels and connected to funding and industry.",
+    detail:
+      "Student founders moved across Technology Readiness Levels and connected to funding and industry inside a DST-supported incubator.",
+  },
+  {
+    icon: "/images/recognitions/recognitions-conclave-speaker.svg",
+    badge: "National Stage",
+    title: "Speaker at national forums",
+    detail:
+      "Presented the IDEA initiative at the National Innovator's Conclave 2025, and spoke at the Bengaluru Tech Summit and Studentpreneur Hunt.",
+  },
+  {
+    icon: "/images/recognitions/recognitions-funding-schemes.svg",
+    badge: "Funding Pathways",
+    title: "IVP, SISFS, grants & CSR",
+    detail:
+      "Guided student founders through eligibility, application strategy and pitch readiness for government and institutional funding.",
+  },
+  {
+    icon: "/images/recognitions/recognitions-ecosystem-bodies.svg",
+    badge: "Ecosystem Bodies",
+    title: "Working within India's innovation ecosystem",
+    detail:
+      "Work runs through DST, NITI Aayog, DPIIT, Startup India, MSME, StartupTN, TNSCST, EDII and iTNT Hub.",
+  },
+  {
+    icon: "/images/recognitions/recognitions-years-journey.svg",
+    badge: "13+ Years",
+    title: "From classroom to national platform",
+    detail:
+      "BPO call floor to Assistant Professor and ICT Coordinator, then DST-supported incubation and TNSCST, then Vertical Head of RANK at Cumma.",
   },
 ];

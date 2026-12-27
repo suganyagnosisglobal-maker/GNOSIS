@@ -205,7 +205,7 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                  href="/founder"
+                  href="/about"
                   className="clay-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
                 >
                   Discover About Us <ArrowRight className="w-4 h-4" />
@@ -316,7 +316,7 @@ export default function HomePage() {
 
           <div className="mt-9 text-center">
             <Link
-              href="/services"
+              href="/services/students"
               className="inline-flex items-center gap-2 gold-gradient-bg text-white text-sm sm:text-base font-semibold px-7 py-3 rounded-md shadow-sm hover:opacity-95 transition-opacity"
             >
               <span>View All Services</span>

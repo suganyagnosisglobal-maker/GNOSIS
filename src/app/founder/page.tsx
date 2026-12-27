@@ -1,140 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, Check, HeartHandshake } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  HeartHandshake,
+  Sparkles,
+  GraduationCap,
+  FlaskConical,
+  BadgeCheck,
+  Quote,
+} from "lucide-react";
 import { SITE_CONFIG, RECOGNITIONS } from "@/data/gnosis";
-
-const LEADERSHIP = [
-  {
-    name: "Suganya Gladies",
-    role: "Founder and CEO",
-    photo: "/images/founder/suganya-gladies.webp",
-    photoClass: "object-[center_25%]",
-  },
-  {
-    name: "Mr. SathishKumar Elangovan",
-    role: "CBO - Chief Business Officer",
-    photo: "/images/team/sathishkumar-elangovan.webp",
-    photoClass: "",
-  },
-  {
-    name: "Dr. Devandran",
-    role: "Chief Partnerships Officer (CPO)",
-    photo: "/images/team/devandran.webp",
-    photoClass: "",
-  },
-];
-
-const ADDITIONAL_LEADERS = [
-  {
-    id: "sathishkumar-elangovan",
-    eyebrow: "Our Chief Business Officer",
-    name: "Mr. SathishKumar Elangovan",
-    roleLine:
-      "Chief Business Officer, GNOSIS Global | Business Growth & Institutional Engagement",
-    photo: "/images/team/sathishkumar-elangovan.webp",
-    alt: "Mr. SathishKumar Elangovan, Chief Business Officer at GNOSIS Global",
-    bio: [
-      "Mr. SathishKumar Elangovan serves as Chief Business Officer at GNOSIS Global, working closely with schools, colleges and universities to understand their priorities and turn them into focused engagements. He helps institutional leaders see where strategic advisory and international partnerships can make the biggest difference for their students, faculty and campuses.",
-      "His role connects institutional goals with the right GNOSIS Global programmes — from faculty development and innovation advisory to global immersion and university partnerships. By building long-term relationships and shaping proposals around each campus's context and budget, he helps partner institutions move from a first conversation to measurable outcomes.",
-    ],
-  },
-  {
-    id: "devandran",
-    eyebrow: "Our Chief Partnerships Officer",
-    name: "Dr. Devandran",
-    roleLine:
-      "Chief Partnerships Officer (CPO), GNOSIS Global | Global Alliances & University Partnerships",
-    photo: "/images/team/devandran.webp",
-    alt: "Dr. Devandran, Chief Partnerships Officer at GNOSIS Global",
-    bio: [
-      "Dr. Devandran is Chief Partnerships Officer at GNOSIS Global, leading the development of the organisation's international university and industry network. He works with partner institutions and campuses to identify collaborations that fit their academic goals, departments and students.",
-      "His role covers partner outreach, relationship management and alliance building — supporting MoUs, student and faculty exchanges, global immersion programmes and overseas internships. By keeping academic fit and quality at the centre of every partnership, he helps GNOSIS Global give institutions a network they can rely on.",
-    ],
-  },
-];
-
-const WHAT_WE_DO = [
-  {
-    icon: "/images/what-we-do/strategic-advisory.svg",
-    title: "Strategic Institutional Advisory",
-    description:
-      "Institutional strategy, innovation and incubation, R&D and IPR cells, and funding pathways shaped around your campus priorities.",
-  },
-  {
-    icon: "/images/what-we-do/global-university-partnerships.svg",
-    title: "Global University Partnerships",
-    description:
-      "Vetted university partners across 7 countries — from the first conversation and MoU to joint programmes and transnational education.",
-  },
-  {
-    icon: "/images/what-we-do/global-immersion-exchange.svg",
-    title: "Global Immersion & Exchange",
-    description:
-      "Short-term global immersion, student and faculty exchange, and international conferences that broaden academic perspective.",
-  },
-  {
-    icon: "/images/what-we-do/overseas-internships-placements.svg",
-    title: "Overseas Internships & Placements",
-    description:
-      "Industry-linked internships and placement pathways abroad for final-year students and placement cells.",
-  },
-  {
-    icon: "/images/what-we-do/faculty-development-programmes.svg",
-    title: "Faculty Development Programmes",
-    description:
-      "Hands-on FDPs in innovation pedagogy, research and IPR literacy, student startup mentoring and funding pathways.",
-  },
-  {
-    icon: "/images/what-we-do/study-abroad-language-training.svg",
-    title: "Study Abroad & Language Training",
-    description:
-      "Course and university guidance, admissions support and German language training linked to study pathways in Germany.",
-  },
-];
-
-function LeaderProfile({
-  leader,
-}: {
-  leader: (typeof ADDITIONAL_LEADERS)[number];
-}) {
-  return (
-    <section
-      id={leader.id}
-      className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="md:float-left md:mr-8 lg:mr-12 mb-7 md:mb-4 w-full md:w-[260px] lg:w-[300px] xl:w-[340px]">
-          <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)]">
-            <Image
-              src={leader.photo}
-              alt={leader.alt}
-              fill
-              sizes="(min-width: 1280px) 340px, (min-width: 1024px) 300px, (min-width: 768px) 260px, 300px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
-          {leader.eyebrow}
-        </div>
-        <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16] leading-[1.1]">
-          {leader.name}
-        </h2>
-        <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E1B16]">
-          {leader.roleLine}
-        </p>
-        <div className="mt-5 space-y-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
-          {leader.bio.map((para) => (
-            <p key={para}>{para}</p>
-          ))}
-        </div>
-
-        <div className="clear-both" />
-      </div>
-    </section>
-  );
-}
 
 export const metadata = {
   title: "Founder — Suganya Gladies AX | GNOSIS Global",
@@ -142,300 +18,366 @@ export const metadata = {
     "Meet Suganya Gladies AX, Founder & Institutional Strategist at GNOSIS Global — 13+ years across education, DST-supported incubation, TNSCST IPR Cell, and international alliances.",
 };
 
+const JOURNEY = [
+  {
+    icon: GraduationCap,
+    title: "Classroom to Campus",
+    text: "Assistant Professor and ICT Coordinator, then DST-supported incubation and the TNSCST IPR Cell across 24 institutes.",
+  },
+  {
+    icon: Sparkles,
+    title: "National Innovation",
+    text: "Conceptualised and scaled the IDEA initiative, recognised by the Chairman of ISRO, and judged the Smart India Hackathon 4 times.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Research to Startup",
+    text: "Mentored student founders across Technology Readiness Levels and guided them to funding, industry and investors.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Global Partnerships",
+    text: "Built a vetted university and industry network across 7 countries, from first conversation to signed MoU and delivery.",
+  },
+];
+
 export default function FounderPage() {
   return (
-    <div className="bg-white text-[#1E1B16]">
-      {/* Page Header */}
-      <section className="bg-white">
-        <Image
-          src="/images/hero/gnosis-global-about-header.webp"
-          alt="GNOSIS Global — Your Trusted Educational Partner, with students walking through a university campus"
-          width={1920}
-          height={1080}
-          priority
-          sizes="100vw"
-          className="block w-full h-auto"
-        />
-      </section>
+    <div className="bg-white text-[#1E1B16] overflow-x-clip">
+      {/* Hero with centred logo */}
+      <section className="relative isolate overflow-hidden border-b border-[#E8DFC5] bg-gradient-to-b from-[#FBF6E6] via-white to-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+        >
+          <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#E5C158]/30 blur-3xl" />
+          <div className="absolute -right-24 top-32 h-80 w-80 rounded-full bg-[#061b47]/10 blur-3xl" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
+        </div>
 
-      {/* Global Journey */}
-      <section id="global-journey" className="bg-white border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-12 xl:gap-16 items-start">
-            <div className="grid grid-cols-[0.92fr_1fr] gap-3 sm:gap-4 lg:gap-5 items-center w-full max-w-[540px] mx-auto lg:max-w-none">
-              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
-                <Image
-                  src="/images/founder/gnosis-global-institutional-planning.webp"
-                  alt="A young woman at a sunlit desk, resting her chin on her hand beside an open notebook and laptop"
-                  fill
-                  sizes="(min-width: 1024px) 245px, (min-width: 640px) 230px, 45vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="flex flex-col gap-3 sm:gap-4">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
-                  <Image
-                    src="/images/founder/gnosis-global-students-global-pathways.webp"
-                    alt="Two students smiling together while working on a laptop and notebook at a wooden table"
-                    fill
-                    sizes="(min-width: 1024px) 265px, (min-width: 640px) 250px, 49vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="bg-[#061b47] text-white rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 flex items-center gap-2.5 sm:gap-4">
-                  <span className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold leading-none whitespace-nowrap">
-                    13+
-                  </span>
-                  <span className="w-px self-stretch bg-white/20" aria-hidden="true" />
-                  <span className="text-[10px] sm:text-xs lg:text-sm leading-snug font-medium text-white/85">
-                    <span className="block">Years of</span>
-                    <span className="block">Experience</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-display text-2xl sm:text-[26px] lg:text-[26px] xl:text-[28px] font-bold text-[#061b47] leading-[1.3]">
-                Every global journey begins with one simple thought:
-                &ldquo;Where do I even start?&rdquo;
-              </h2>
-              <div className="mt-5 space-y-4 text-sm sm:text-base text-[#5A5346] leading-relaxed">
-                <p>
-                  That&rsquo;s where GNOSIS Global comes in. Built on 13+ years
-                  across classrooms, incubators and international partnerships,
-                  we help institutions and students move from uncertainty to
-                  clear direction &mdash; and from plans on paper to real global
-                  outcomes.
-                </p>
-                <p>
-                  What makes GNOSIS Global different is our focus on
-                  preparation, not just processing. As institutional
-                  strategists and international partnership facilitators, we
-                  work closely with leadership, faculty and students to
-                  understand their goals, map the right opportunities and build
-                  partnerships that fit their context and budget. Our team
-                  researches every option against your exact requirements and
-                  structures a clear pathway that gives you a complete
-                  360&deg; view of each programme.
-                </p>
-              </div>
-
-              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                {[
-                  "Strategic Institutional Advisory",
-                  "Vetted Global University Network",
-                  "End-to-End MoU Facilitation",
-                  "Global Immersion & Exchange",
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check
-                      className="w-5 h-5 text-[#C9A227] shrink-0 mt-0.5"
-                      strokeWidth={2.75}
-                    />
-                    <span className="text-sm sm:text-[15px] font-semibold text-[#1E1B16] leading-snug">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
+          <div className="flex justify-center mb-6">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white border-2 border-[#C9A227] p-3 flex items-center justify-center shadow-[inset_3px_3px_7px_rgba(255,255,255,0.95),inset_-3px_-3px_7px_rgba(176,144,92,0.3),0_14px_30px_rgba(154,116,20,0.28)]">
+              <Image
+                src={SITE_CONFIG.logo}
+                alt="GNOSIS Global logo"
+                width={112}
+                height={112}
+                priority
+                className="w-full h-full object-contain"
+              />
             </div>
           </div>
 
-          <p className="mt-12 pt-8 border-t border-[#E8DFC5] font-display text-lg sm:text-xl lg:text-2xl font-bold text-[#061b47] max-w-4xl">
-            At GNOSIS Global, your global journey doesn&rsquo;t start with
-            forms. It starts with a conversation.
-          </p>
-        </div>
-      </section>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#9A7414] bg-white/80 border border-[#E8DFC5] rounded-full px-4 py-1.5 mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#C9A227]" />
+            Our Founder
+          </div>
 
-      {/* Leadership Team */}
-      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-3">
-              Our Leadership
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#061b47] leading-[1.1]">
-              Leaders Behind GNOSIS
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
-              Guiding our journey with vision and deep institutional experience.
-            </p>
-            <ul className="mt-6 space-y-4">
-              {[
-                "Our leadership team brings together seasoned pioneers and strategic thinkers from education, innovation and industry.",
-                "They are the driving force behind our commitment to innovation, growth, and excellence in global partnerships.",
-              ].map((line) => (
-                <li key={line} className="flex items-start gap-3">
-                  <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
-                    <Check className="w-4 h-4" strokeWidth={3} />
-                  </span>
-                  <span className="text-sm sm:text-base font-semibold text-[#1E1B16] leading-snug">
-                    {line}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1E1B16] leading-[1.05]">
+            Suganya Gladies AX
+          </h1>
+          <p className="mt-3 font-display text-lg sm:text-2xl font-semibold text-[#7C5B0C]">
+            Founder and CEO, GNOSIS Global | Institutional Strategist
+          </p>
+          <p className="mt-5 text-base sm:text-lg text-[#5A5346] max-w-2xl mx-auto leading-relaxed">
+            She has worked on both sides of the table: teaching inside an
+            institution and building the ecosystems that support it. Today she
+            connects campuses with strategy and international partnerships that
+            deliver measurable outcomes.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#recognitions"
+              className="clay-btn inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+            >
+              Explore Recognition <ArrowRight className="w-4 h-4" />
+            </a>
             <Link
               href="/contact"
-              className="clay-btn mt-8 inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 gold-gradient-bg text-white font-semibold px-6 py-3 rounded-xl hover:opacity-95 transition-opacity"
             >
-              Connect With Our Team <ArrowRight className="w-4 h-4" />
+              Connect With Suganya <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-9 sm:gap-5 lg:gap-4 xl:gap-6">
-            {LEADERSHIP.map((member) => (
-              <div key={member.name} className="flex flex-col items-center text-center">
-                <div
-                  className={`relative w-36 h-36 sm:w-40 sm:h-40 lg:w-32 lg:h-32 xl:w-40 xl:h-40 rounded-full overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] shadow-[0_8px_20px_rgba(6,27,71,0.12)] flex items-center justify-center shrink-0 ${
-                    member.photo ? "" : "border-2 border-[#C9A227]/70"
-                  }`}
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5 text-xs font-semibold text-[#1E1B16]">
+            {["13+ Years Experience", "4× National Jury", "ISRO Recognised"].map(
+              (chip) => (
+                <span
+                  key={chip}
+                  className="clay-shadow inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border-2 border-[#C9A227]/60"
                 >
-                  {member.photo ? (
-                    <Image
-                      src={member.photo}
-                      alt={`${member.name}, ${member.role}`}
-                      fill
-                      sizes="(min-width: 1280px) 160px, 160px"
-                      className={`object-cover ${member.photoClass}`}
-                    />
-                  ) : (
-                    <svg
-                      role="img"
-                      aria-label={`${member.name} portrait placeholder`}
-                      viewBox="0 0 64 64"
-                      fill="currentColor"
-                      className="w-1/2 h-1/2 text-[#C9A227]"
-                    >
-                      <circle cx="32" cy="22" r="11" />
-                      <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
-                    </svg>
-                  )}
-                </div>
-                <h3 className="font-display text-lg sm:text-xl lg:text-[17px] xl:text-xl font-bold text-[#1E1B16] mt-4 leading-snug">
-                  {member.name}
-                </h3>
-                <p className="text-sm sm:text-[15px] lg:text-[13px] xl:text-[15px] text-[#5A5346] mt-1 leading-snug">
-                  {member.role}
-                </p>
-              </div>
-            ))}
+                  <Award className="w-3.5 h-3.5 text-[#C9A227]" />
+                  {chip}
+                </span>
+              ),
+            )}
           </div>
         </div>
       </section>
 
       {/* Founder Profile */}
-      <section id="founder" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="md:float-left md:mr-8 lg:mr-12 mb-7 md:mb-4 w-full md:w-[260px] lg:w-[300px] xl:w-[340px]">
-            <div className="relative w-full max-w-[300px] md:max-w-none mx-auto aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border border-[#E8DFC5] shadow-[0_12px_30px_rgba(6,27,71,0.12)]">
-              <Image
-                src="/images/founder/suganya-gladies.webp"
-                alt="Suganya Gladies AX, Founder and CEO of GNOSIS Global"
-                fill
-                sizes="(min-width: 1280px) 340px, (min-width: 1024px) 300px, (min-width: 768px) 260px, 300px"
-                className="object-cover"
-              />
+      <section
+        id="founder"
+        className="scroll-mt-28 lg:scroll-mt-32 py-16 sm:py-20 bg-white"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] gap-10 lg:gap-14 items-start">
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-none md:sticky md:top-32">
+            <div className="clay-shadow relative aspect-[5/6] rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border-2 border-[#E8DFC5] p-2">
+              <div className="relative w-full h-full rounded-[1.6rem] overflow-hidden">
+                <Image
+                  src="/images/founder/suganya-gladies.webp"
+                  alt="Suganya Gladies AX, Founder and CEO of GNOSIS Global"
+                  fill
+                  sizes="(min-width: 1024px) 320px, (min-width: 768px) 280px, 300px"
+                  className="object-cover object-[center_20%]"
+                />
+              </div>
+            </div>
+            <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-[#061b47] text-white rounded-2xl px-5 py-2.5 flex items-center gap-3 border-2 border-[#C9A227] shadow-[0_10px_24px_rgba(6,27,71,0.3)] whitespace-nowrap">
+              <span className="font-display text-2xl sm:text-3xl font-bold text-[#E5C158] leading-none">
+                13+
+              </span>
+              <span className="text-[11px] font-medium text-white/90 leading-tight">
+                Years across education,
+                <br />
+                incubation &amp; innovation
+              </span>
             </div>
           </div>
 
-          <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
-            Our Founder
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1E1B16] leading-[1.1]">
-            {SITE_CONFIG.founder}
-          </h1>
-          <p className="mt-2 font-display text-xl sm:text-2xl font-semibold text-[#1E1B16]">
-            Founder and CEO, GNOSIS Global | Institutional Strategist
-          </p>
-          <div className="mt-5 space-y-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
-            <p>
-              Suganya Gladies AX has worked on both sides of the table: teaching
-              inside an institution and building the ecosystems that support it.
-              With 13+ years across education, incubation, and innovation, she
-              founded GNOSIS Global to connect campuses with strategy and
-              international partnerships that deliver measurable outcomes.
-            </p>
-            <p>
-              Her journey spans the BPO call floor, the classroom, a
-              DST-supported incubator and the TNSCST IPR Cell across 24
-              institutes. Her work has been recognised by the ISRO Chairman for
-              the IDEA initiative, and she has served four times on the Smart
-              India Hackathon national jury.
-            </p>
-          </div>
+          <div>
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              The Journey
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#061b47] leading-tight mb-5">
+              From a call floor to a national platform.
+            </h2>
+            <div className="space-y-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
+              <p>
+                Suganya Gladies AX started as a BPO agent, then moved into
+                education as an Assistant Professor and ICT Coordinator. From
+                there she stepped into the innovation ecosystem: a DST-supported
+                incubator, and the TNSCST IPR Cell across 24 institutes.
+              </p>
+              <p>
+                Her work has been recognised by the ISRO Chairman for the IDEA
+                initiative. She has served four times on the Smart India
+                Hackathon national jury. She founded GNOSIS Global to bring
+                that experience to schools, colleges and universities.
+              </p>
+            </div>
 
-          <div className="clear-both" />
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {JOURNEY.map((item) => (
+                <div
+                  key={item.title}
+                  className="clay-shadow flex items-start gap-3.5 bg-white border-2 border-[#C9A227]/60 rounded-2xl p-4 sm:p-5"
+                >
+                  <span className="shrink-0 w-11 h-11 rounded-xl bg-[#FBF6E6] border border-[#E8DFC5] flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-[#9A7414]" />
+                  </span>
+                  <div>
+                    <div className="font-display text-base sm:text-lg font-bold text-[#1E1B16] leading-snug">
+                      {item.title}
+                    </div>
+                    <p className="mt-1 text-xs sm:text-sm text-[#5A5346] leading-relaxed">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Leadership Profiles */}
-      {ADDITIONAL_LEADERS.map((leader) => (
-        <LeaderProfile key={leader.id} leader={leader} />
-      ))}
-
-      {/* What We Do */}
-      <section id="what-we-do" className="scroll-mt-28 lg:scroll-mt-32 bg-white border-b border-[#E8DFC5] py-16">
+      {/* Founder & CEO Message */}
+      <section
+        id="message"
+        className="scroll-mt-28 lg:scroll-mt-32 py-16 sm:py-20 bg-white"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-3">
-              What We Do
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#061b47] leading-[1.1]">
-              Where Institutional Strategy Meets Global Opportunity
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
-              Across our two pillars — Strategic Advisory and International
-              Partnerships — we collaborate with schools, colleges and
-              universities to turn ambition into programmes that deliver.
-            </p>
-          </div>
+          <div className="clay-shadow relative overflow-hidden rounded-[2rem] border-2 border-[#C9A227] bg-white p-6 sm:p-10 lg:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#C9A227] via-[#E5C158] to-[#C9A227]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#FBF6E6] blur-2xl" />
 
-          <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {WHAT_WE_DO.map((item) => (
-              <article
-                key={item.title}
-                className="flex flex-col items-center text-center rounded-2xl border-2 border-[#C9A227] bg-white px-6 py-8 sm:px-7 sm:py-9 shadow-[0_8px_24px_rgba(6,27,71,0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9A7414] hover:shadow-[0_14px_32px_rgba(6,27,71,0.10)]"
-              >
-                <Image
-                  src={item.icon}
-                  alt=""
-                  width={112}
-                  height={112}
-                  className="w-24 h-24 sm:w-[112px] sm:h-[112px] object-contain"
-                />
-                <h3 className="font-display text-2xl font-bold text-[#061b47] leading-snug mt-5">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-[15px] sm:text-base text-[#5A5346] leading-relaxed max-w-[36ch]">
-                  {item.description}
-                </p>
-              </article>
-            ))}
+            <div className="relative grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-8 lg:gap-12 items-start">
+              <div className="mx-auto w-full max-w-[220px] lg:sticky lg:top-32">
+                <div className="relative aspect-[5/6] rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] border-2 border-[#E8DFC5] p-1.5">
+                  <div className="relative w-full h-full rounded-[1.15rem] overflow-hidden">
+                    <Image
+                      src="/images/founder/suganya-gladies.webp"
+                      alt="Suganya Gladies AX, Founder and CEO of GNOSIS Global"
+                      fill
+                      sizes="(min-width: 1024px) 220px, 220px, 50vw"
+                      className="object-cover object-[center_20%]"
+                    />
+                  </div>
+                </div>
+                <div className="mt-4 text-center">
+                  <div className="font-display text-lg font-bold text-[#1E1B16]">
+                    Suganya Gladies AX
+                  </div>
+                  <div className="text-xs sm:text-sm text-[#7C5B0C] font-semibold">
+                    Founder &amp; CEO, Gnosis Global
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+                  Message from the Founder &amp; CEO
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#061b47] leading-tight italic">
+                  Your institution can grow. Let us show you how.
+                </h2>
+
+                <div className="mt-6 space-y-4 text-sm sm:text-base text-[#5A5346] leading-relaxed">
+                  <p>
+                    Every institution has more in it than its results show. I
+                    have seen this from the inside, and it is the reason I
+                    started Gnosis Global.
+                  </p>
+                  <p>
+                    For more than 13 years I have worked across education,
+                    incubation and innovation. I have worked with government
+                    forums, including running the IPR Cell for the Tamil Nadu
+                    State Council for Science and Technology. I have supported
+                    many institutions and worked closely with the people who
+                    carry them: managements, secretaries and institution
+                    owners. I have been invited four times to the national jury
+                    of the Smart India Hackathon, where I see what young people
+                    can do when someone believes in their ideas.
+                  </p>
+
+                  <div className="clay-shadow relative my-6 rounded-2xl border-2 border-[#C9A227] bg-[#FBF6E6] px-6 py-6 sm:px-8 sm:py-7">
+                    <Quote
+                      aria-hidden="true"
+                      className="absolute -top-4 left-5 w-9 h-9 text-[#C9A227] fill-[#FBF6E6]"
+                    />
+                    <p className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-[#061b47] leading-snug">
+                      I can tell you what is missing, and I can show you how to
+                      grow.
+                    </p>
+                    <div className="mt-3 text-xs sm:text-sm font-semibold text-[#7C5B0C]">
+                      Suganya Gladies AX &mdash; Founder &amp; CEO, Gnosis
+                      Global
+                    </div>
+                  </div>
+
+                  <p>
+                    I have taught in the classroom, coordinated technology,
+                    built innovation programmes and worked side by side with
+                    leadership. Because I have worked in all these areas, I can
+                    see how they connect. I can tell you what is missing, and I
+                    can show you how to grow.
+                  </p>
+                  <p>
+                    That is what we bring to you. We turn NAAC and NIRF from a
+                    yearly worry into a reason to improve. We build innovation
+                    and entrepreneurship that students are proud of. We energise
+                    faculty through seminars, workshops and FDPs. We take the
+                    same drive into schools, where a school innovation
+                    programme I conceptualised was appreciated by Dr. V.
+                    Narayanan, Chairman of ISRO. And through global consulting,
+                    we help you look beyond your own borders.
+                  </p>
+                  <p>
+                    To every management, secretary, principal and teacher
+                    reading this: do not settle for keeping up. Your next big
+                    idea may already be sitting in one of your classrooms. Your
+                    strongest years can still be ahead of you.
+                  </p>
+
+                  <div className="clay-shadow mt-6 rounded-2xl border-2 border-[#061b47]/15 bg-[#FAF8F2] px-5 py-5 sm:px-6">
+                    <p className="font-display text-base sm:text-lg font-bold text-[#061b47] leading-snug">
+                      Bring us your ambition. We will bring the experience, the
+                      plan and the energy to make it happen. Let us grow
+                      together.
+                    </p>
+                  </div>
+
+                  <p className="pt-2 text-sm sm:text-base font-semibold text-[#1E1B16]">
+                    Suganya Gladies AX
+                    <span className="block text-xs sm:text-sm font-normal text-[#7C5B0C]">
+                      Founder &amp; CEO, Gnosis Global
+                    </span>
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Recognitions */}
-      <section className="py-16 bg-white border-b border-[#E8DFC5]">
+      <section
+        id="recognitions"
+        className="scroll-mt-28 lg:scroll-mt-32 py-16 sm:py-20 bg-[#FAF8F2] border-y border-[#E8DFC5]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#1E1B16] mb-8">
-            National Reach &amp; Recognitions
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {RECOGNITIONS.map((r) => (
-              <div key={r.title} className="bg-white border border-[#E8DFC5] rounded-2xl p-6">
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FBF6E6] text-[#7C5B0C] border border-[#DFD1A7] mb-3">
-                  <Award className="w-3.5 h-3.5 text-[#C9A227]" />
-                  {r.badge}
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              Impact &amp; Recognition
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#061b47] leading-tight mb-3">
+              National Reach &amp; Recognitions
+            </h2>
+            <p className="text-sm sm:text-base text-[#5A5346] leading-relaxed">
+              National reach, state-wide depth. Work that ran through government
+              bodies, ecosystem enablers and leading institutions — and the
+              outcomes it produced for students, faculty and campuses.
+            </p>
+          </div>
+
+          <div className="clay-shadow mb-10 rounded-3xl border-2 border-[#C9A227] bg-[#FBF6E6] px-5 py-6 sm:px-8">
+            <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 text-center">
+              {[
+                ["13+", "Years across education, incubation and innovation"],
+                ["17,158+", "School students taken from idea to prototype"],
+                ["20+", "Schools and campuses reached across India"],
+                ["40+", "Faculty trainers equipped through FDPs"],
+                ["24", "Institutes in the TNSCST IPR Cell"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="font-display text-3xl font-bold text-[#7C5B0C]">
+                    {value}
+                  </dt>
+                  <dd className="mt-1 text-xs sm:text-sm text-[#5A5346] leading-snug">
+                    {label}
+                  </dd>
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#1E1B16] mb-2">
+              ))}
+            </dl>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:gap-6 xl:grid-cols-3">
+            {RECOGNITIONS.map((r) => (
+              <div
+                key={r.title}
+                className="clay-shadow bg-white border-2 border-[#C9A227] rounded-2xl p-3.5 sm:p-6 flex flex-col"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <div className="w-14 h-14 sm:w-[76px] sm:h-[76px] rounded-2xl bg-white border-2 border-[#E8DFC5] flex items-center justify-center shrink-0 shadow-[0_6px_14px_rgba(6,27,71,0.10)]">
+                    <Image
+                      src={r.icon}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="w-10 h-10 sm:w-14 sm:h-14 object-contain"
+                    />
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 sm:px-2.5 py-1 rounded-full bg-[#FBF6E6] text-[#7C5B0C] border border-[#DFD1A7]">
+                    <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C9A227] shrink-0" />
+                    {r.badge}
+                  </div>
+                </div>
+                <h3 className="font-display text-base sm:text-xl font-bold text-[#1E1B16] leading-snug">
                   {r.title}
                 </h3>
-                <p className="text-sm text-[#5A5346] leading-relaxed">{r.detail}</p>
               </div>
             ))}
           </div>
@@ -443,27 +385,41 @@ export default function FounderPage() {
       </section>
 
       {/* Social Impact */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <HeartHandshake className="w-8 h-8 text-[#C9A227] mx-auto" />
-          <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414]">
-            A Noble Cause
-          </div>
-          <h2 className="font-display text-3xl font-bold text-[#1E1B16]">
-            Let Every Child Dream Out Loud — Without Any Fear of the Crowd.
-          </h2>
-          <p className="text-sm sm:text-base text-[#5A5346] leading-relaxed">
-            Before the strategy decks, Suganya is a social activist and
-            educationist supporting two NGOs working on girl-child education and
-            leading campaigns for girls&apos; access to schooling.
-          </p>
-          <div className="pt-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 gold-gradient-bg text-white font-semibold px-6 py-3 rounded-xl hover:opacity-95"
-            >
-              Connect With Suganya <ArrowRight className="w-4 h-4" />
-            </Link>
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="clay-shadow relative overflow-hidden rounded-[2rem] bg-[#061b47] text-white border-2 border-[#C9A227] px-6 py-12 sm:px-12 sm:py-16 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#C9A227]/25 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-16 -bottom-16 h-56 w-56 rounded-full bg-[#2F6BFF]/20 blur-3xl"
+            />
+            <div className="relative space-y-4">
+              <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 border border-[#E5C158]/60">
+                <HeartHandshake className="w-7 h-7 text-[#E5C158]" />
+              </span>
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#E5C158]">
+                A Noble Cause
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight max-w-3xl mx-auto">
+                Let Every Child Dream Out Loud — Without Any Fear of the Crowd.
+              </h2>
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl mx-auto">
+                Before the strategy decks, Suganya is a social activist and
+                educationist supporting two NGOs working on girl-child education
+                and leading campaigns for girls&apos; access to schooling.
+              </p>
+              <div className="pt-4">
+                <Link
+                  href="/contact"
+                  className="clay-btn inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                >
+                  Connect With Suganya <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

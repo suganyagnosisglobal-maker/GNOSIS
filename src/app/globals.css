@@ -250,3 +250,200 @@ body {
     transparent 100%
   );
 }
+
+/* Global Journey backdrop */
+@keyframes journey-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes journey-spin-rev {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes journey-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes journey-float-alt {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes journey-rise {
+  0% { transform: translateY(14px) scale(0.5) rotate(45deg); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-96px) scale(1.15) rotate(45deg); opacity: 0; }
+}
+
+@keyframes journey-sheen {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  55%, 100% { transform: translateX(320%) skewX(-18deg); }
+}
+
+.journey-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.journey-backdrop {
+  position: absolute;
+  inset: -1.5rem -1rem;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.journey-float {
+  animation: journey-float 6.5s ease-in-out infinite;
+}
+
+.journey-float-alt {
+  animation: journey-float-alt 7.5s ease-in-out infinite;
+}
+
+.journey-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #e5c158, #9a7414);
+  opacity: 0;
+  animation: journey-rise 6s ease-in-out infinite;
+}
+
+.journey-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.journey-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: journey-sheen 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-float,
+  .journey-float-alt,
+  .journey-spark,
+  .journey-sheen::after {
+    animation: none;
+  }
+
+  .journey-sheen::after {
+    display: none;
+  }
+}
+
+/* Spinning Earth with orbiting education icons */
+.journey-earth {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.journey-orbit {
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px dashed rgba(201, 162, 39, 0.5);
+  pointer-events: none;
+}
+
+.journey-orbit-spin {
+  animation: journey-spin 26s linear infinite;
+}
+
+.journey-orbit-spin-rev {
+  animation: journey-spin-rev 34s linear infinite;
+}
+
+.journey-orbit-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 0 -1.25rem;
+  border-radius: 9999px;
+  color: #7c5b0c;
+  background: linear-gradient(145deg, #f8e39b 0%, #e7c04c 55%, #cfa327 100%);
+  border: 2px solid #fff;
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 5px rgba(124, 91, 12, 0.35),
+    0 6px 14px rgba(154, 116, 20, 0.32);
+}
+
+.journey-orbit-counter {
+  animation: journey-spin 26s linear infinite reverse;
+}
+
+.journey-orbit-spin-rev .journey-orbit-counter {
+  animation: journey-spin-rev 34s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-orbit-spin,
+  .journey-orbit-spin-rev,
+  .journey-orbit-counter {
+    animation: none;
+  }
+}
+
+/* Global Partnerships hero */
+@keyframes gp-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gp-drift {
+  0%, 100% { transform: scale(1.03) translateY(0); }
+  50% { transform: scale(1.07) translateY(-8px); }
+}
+
+@keyframes gp-sheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.gp-hero-rise {
+  opacity: 0;
+  animation: gp-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.gp-hero-image {
+  animation: gp-drift 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gp-hero-shine {
+  background: linear-gradient(100deg, #D6A640 0%, #F7E3A8 35%, #D6A640 55%, #F7E3A8 80%, #D6A640 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gp-sheen 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .gp-hero-image,
+  .gp-hero-shine {
+    animation: none;
+  }
+}

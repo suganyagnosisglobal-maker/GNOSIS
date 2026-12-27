@@ -8,6 +8,7 @@ import { ChevronDown, Menu, X, Phone, Mail, ArrowRight, FileDown, ExternalLink }
 import { SITE_CONFIG } from "@/data/gnosis";
 
 const SERVICE_LINKS = [
+  { href: "/services/students", label: "Student Services", desc: "Exchange, study abroad, internships & career guidance" },
   { href: "/services/schools", label: "Schools", desc: "K–12 Strategy, IDEA & Faculty Development" },
   { href: "/services/colleges", label: "Colleges and Universities", desc: "Advisory, IPR & Faculty Development" },
   { href: "/services/international", label: "Global Partnerships", desc: "7 Countries, MoUs & Immersions" },
@@ -19,8 +20,8 @@ const RESOURCE_LINKS = [
 ];
 
 const ABOUT_LINKS = [
-  { href: "/founder#founder", label: "Founder", desc: "Suganya Gladies, Founder and CEO" },
-  { href: "/founder#leadership", label: "Leadership Behind GNOSIS", desc: "The team driving our strategy & partnerships" },
+  { href: "/founder", label: "Founder", desc: "Suganya Gladies, Founder and CEO" },
+  { href: "/about#leadership", label: "Leadership Behind GNOSIS", desc: "The team driving our strategy & partnerships" },
 ];
 
 const TAGLINE = "STRATEGIC ADVISORY AND GLOBAL PARTNERSHIPS";
@@ -78,6 +79,7 @@ export default function Navbar() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isAboutActive = isActive("/about") || isActive("/founder");
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -269,7 +271,7 @@ export default function Navbar() {
                 else setAboutOpen(true);
               }}
               className={`flex items-center gap-1 py-2 transition-colors whitespace-nowrap ${
-                isActive("/founder")
+                isAboutActive
                   ? "text-[#9A7414] font-semibold"
                   : "text-[#1E1B16] hover:text-[#9A7414]"
               }`}

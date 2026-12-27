@@ -46,6 +46,98 @@ export default function FounderPage() {
         />
       </section>
 
+      {/* Global Journey */}
+      <section id="global-journey" className="bg-white border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-12 xl:gap-16 items-start">
+            <div className="grid grid-cols-[0.92fr_1fr] gap-3 sm:gap-4 lg:gap-5 items-center w-full max-w-[540px] mx-auto lg:max-w-none">
+              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
+                <Image
+                  src="/images/founder/gnosis-global-institutional-planning.webp"
+                  alt="A young woman at a sunlit desk, resting her chin on her hand beside an open notebook and laptop"
+                  fill
+                  sizes="(min-width: 1024px) 245px, (min-width: 640px) 230px, 45vw"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="flex flex-col gap-3 sm:gap-4">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
+                  <Image
+                    src="/images/founder/gnosis-global-students-global-pathways.webp"
+                    alt="Two students smiling together while working on a laptop and notebook at a wooden table"
+                    fill
+                    sizes="(min-width: 1024px) 265px, (min-width: 640px) 250px, 49vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="bg-[#061b47] text-white rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 flex items-center gap-2.5 sm:gap-4">
+                  <span className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold leading-none whitespace-nowrap">
+                    13+
+                  </span>
+                  <span className="w-px self-stretch bg-white/20" aria-hidden="true" />
+                  <span className="text-[10px] sm:text-xs lg:text-sm leading-snug font-medium text-white/85">
+                    <span className="block">Years of</span>
+                    <span className="block">Experience</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-2xl sm:text-[26px] lg:text-[26px] xl:text-[28px] font-bold text-[#061b47] leading-[1.3]">
+                Every global journey begins with one simple thought:
+                &ldquo;Where do I even start?&rdquo;
+              </h2>
+              <div className="mt-5 space-y-4 text-sm sm:text-base text-[#5A5346] leading-relaxed">
+                <p>
+                  That&rsquo;s where GNOSIS Global comes in. Built on 13+ years
+                  across classrooms, incubators and international partnerships,
+                  we help institutions and students move from uncertainty to
+                  clear direction &mdash; and from plans on paper to real global
+                  outcomes.
+                </p>
+                <p>
+                  What makes GNOSIS Global different is our focus on
+                  preparation, not just processing. As institutional
+                  strategists and international partnership facilitators, we
+                  work closely with leadership, faculty and students to
+                  understand their goals, map the right opportunities and build
+                  partnerships that fit their context and budget. Our team
+                  researches every option against your exact requirements and
+                  structures a clear pathway that gives you a complete
+                  360&deg; view of each programme.
+                </p>
+              </div>
+
+              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                {[
+                  "Strategic Institutional Advisory",
+                  "Vetted Global University Network",
+                  "End-to-End MoU Facilitation",
+                  "Global Immersion & Exchange",
+                ].map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <Check
+                      className="w-5 h-5 text-[#C9A227] shrink-0 mt-0.5"
+                      strokeWidth={2.75}
+                    />
+                    <span className="text-sm sm:text-[15px] font-semibold text-[#1E1B16] leading-snug">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-12 pt-8 border-t border-[#E8DFC5] font-display text-lg sm:text-xl lg:text-2xl font-bold text-[#061b47] max-w-4xl">
+            At GNOSIS Global, your global journey doesn&rsquo;t start with
+            forms. It starts with a conversation.
+          </p>
+        </div>
+      </section>
+
       {/* Leadership Team */}
       <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -211,98 +303,6 @@ export default function FounderPage() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Global Journey */}
-      <section id="global-journey" className="bg-white border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-12 xl:gap-16 items-start">
-            <div className="grid grid-cols-[0.92fr_1fr] gap-3 sm:gap-4 lg:gap-5 items-center w-full max-w-[540px] mx-auto lg:max-w-none">
-              <div className="relative aspect-[2/3] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
-                <Image
-                  src="/images/founder/gnosis-global-institutional-planning.webp"
-                  alt="A young woman at a sunlit desk, resting her chin on her hand beside an open notebook and laptop"
-                  fill
-                  sizes="(min-width: 1024px) 245px, (min-width: 640px) 230px, 45vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="flex flex-col gap-3 sm:gap-4">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F3EBDD] shadow-[0_10px_28px_rgba(6,27,71,0.10)]">
-                  <Image
-                    src="/images/founder/gnosis-global-students-global-pathways.webp"
-                    alt="Two students smiling together while working on a laptop and notebook at a wooden table"
-                    fill
-                    sizes="(min-width: 1024px) 265px, (min-width: 640px) 250px, 49vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="bg-[#061b47] text-white rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 flex items-center gap-2.5 sm:gap-4">
-                  <span className="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold leading-none whitespace-nowrap">
-                    13+
-                  </span>
-                  <span className="w-px self-stretch bg-white/20" aria-hidden="true" />
-                  <span className="text-[10px] sm:text-xs lg:text-sm leading-snug font-medium text-white/85">
-                    <span className="block">Years of</span>
-                    <span className="block">Experience</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-display text-2xl sm:text-[26px] lg:text-[26px] xl:text-[28px] font-bold text-[#061b47] leading-[1.3]">
-                Every global journey begins with one simple thought:
-                &ldquo;Where do I even start?&rdquo;
-              </h2>
-              <div className="mt-5 space-y-4 text-sm sm:text-base text-[#5A5346] leading-relaxed">
-                <p>
-                  That&rsquo;s where GNOSIS Global comes in. Built on 13+ years
-                  across classrooms, incubators and international partnerships,
-                  we help institutions and students move from uncertainty to
-                  clear direction &mdash; and from plans on paper to real global
-                  outcomes.
-                </p>
-                <p>
-                  What makes GNOSIS Global different is our focus on
-                  preparation, not just processing. As institutional
-                  strategists and international partnership facilitators, we
-                  work closely with leadership, faculty and students to
-                  understand their goals, map the right opportunities and build
-                  partnerships that fit their context and budget. Our team
-                  researches every option against your exact requirements and
-                  structures a clear pathway that gives you a complete
-                  360&deg; view of each programme.
-                </p>
-              </div>
-
-              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                {[
-                  "Strategic Institutional Advisory",
-                  "Vetted Global University Network",
-                  "End-to-End MoU Facilitation",
-                  "Global Immersion & Exchange",
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check
-                      className="w-5 h-5 text-[#C9A227] shrink-0 mt-0.5"
-                      strokeWidth={2.75}
-                    />
-                    <span className="text-sm sm:text-[15px] font-semibold text-[#1E1B16] leading-snug">
-                      {point}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <p className="mt-12 pt-8 border-t border-[#E8DFC5] font-display text-lg sm:text-xl lg:text-2xl font-bold text-[#061b47] max-w-4xl">
-            At GNOSIS Global, your global journey doesn&rsquo;t start with
-            forms. It starts with a conversation.
-          </p>
         </div>
       </section>
 

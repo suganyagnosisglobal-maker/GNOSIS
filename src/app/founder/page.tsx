@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, HeartHandshake, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, Award, Check, HeartHandshake, ExternalLink, Mail } from "lucide-react";
 import { SITE_CONFIG, FOUNDER_CHAPTERS, RECOGNITIONS } from "@/data/gnosis";
 
 const LEADERSHIP = [
@@ -31,47 +31,74 @@ export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16]">
       {/* Leadership Team */}
-      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-2">
+      <section id="leadership" className="scroll-mt-28 lg:scroll-mt-32 bg-[#FAF8F2] border-b border-[#E8DFC5] py-14 sm:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-5">
+            <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-3">
               Our Leadership
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1E1B16]">
-              The Team Behind GNOSIS Global
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#061b47] leading-[1.1]">
+              Leaders Behind GNOSIS
             </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#5A5346] leading-relaxed">
+              Guiding our journey with vision and deep institutional experience.
+            </p>
+            <ul className="mt-6 space-y-4">
+              {[
+                "Our leadership team brings together seasoned pioneers and strategic thinkers from education, innovation and industry.",
+                "They are the driving force behind our commitment to innovation, growth, and excellence in global partnerships.",
+              ].map((line) => (
+                <li key={line} className="flex items-start gap-3">
+                  <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-[#C9A227] text-white flex items-center justify-center">
+                    <Check className="w-4 h-4" strokeWidth={3} />
+                  </span>
+                  <span className="text-sm sm:text-base font-semibold text-[#1E1B16] leading-snug">
+                    {line}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/contact"
+              className="clay-btn mt-8 inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+            >
+              Connect With Our Team <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6">
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-9 sm:gap-5 lg:gap-4 xl:gap-6">
             {LEADERSHIP.map((member) => (
               <div key={member.name} className="flex flex-col items-center text-center">
-                <div className="w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full border-2 border-[#C9A227] bg-white p-1 shadow-[8px_8px_18px_rgba(154,116,20,0.22),-6px_-6px_14px_rgba(255,255,255,0.95)]">
-                  <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] flex items-center justify-center">
-                    {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={`${member.name}, ${member.role}`}
-                        fill
-                        sizes="176px"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <svg
-                        role="img"
-                        aria-label={`${member.name} portrait placeholder`}
-                        viewBox="0 0 64 64"
-                        fill="currentColor"
-                        className="w-1/2 h-1/2 text-[#C9A227]"
-                      >
-                        <circle cx="32" cy="22" r="11" />
-                        <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
-                      </svg>
-                    )}
-                  </div>
+                <div
+                  className={`relative w-36 h-36 sm:w-40 sm:h-40 lg:w-32 lg:h-32 xl:w-40 xl:h-40 rounded-full overflow-hidden bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] shadow-[0_8px_20px_rgba(6,27,71,0.12)] flex items-center justify-center shrink-0 ${
+                    member.photo ? "" : "border-2 border-[#C9A227]/70"
+                  }`}
+                >
+                  {member.photo ? (
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role}`}
+                      fill
+                      sizes="(min-width: 1280px) 160px, 160px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <svg
+                      role="img"
+                      aria-label={`${member.name} portrait placeholder`}
+                      viewBox="0 0 64 64"
+                      fill="currentColor"
+                      className="w-1/2 h-1/2 text-[#C9A227]"
+                    >
+                      <circle cx="32" cy="22" r="11" />
+                      <path d="M12 57c0-11.6 8.9-20 20-20s20 8.4 20 20v2H12v-2Z" />
+                    </svg>
+                  )}
                 </div>
-                <h3 className="font-display text-xl lg:text-2xl font-bold text-[#1E1B16] mt-5 leading-snug">
+                <h3 className="font-display text-lg sm:text-xl lg:text-[17px] xl:text-xl font-bold text-[#1E1B16] mt-4 leading-snug">
                   {member.name}
                 </h3>
-                <p className="text-sm text-[#7C5B0C] font-semibold mt-1">
+                <p className="text-sm sm:text-[15px] lg:text-[13px] xl:text-[15px] text-[#5A5346] mt-1 leading-snug">
                   {member.role}
                 </p>
               </div>

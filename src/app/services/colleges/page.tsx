@@ -50,16 +50,79 @@ const FDP_MODULES = [
 
 const GALLERY = [
   {
-    src: "/images/about/gnosis-global-faculty-development-workshop.jpg",
-    caption: "Faculty Development Workshop",
+    src: "/images/colleges/gallery/college-gallery-01.jpg",
+    caption: "Launch of the innovation programme at NGI TBI",
+    alt: "A group of dignitaries at the launch of an innovation programme at NGI TBI, holding the programme booklet",
   },
   {
-    src: "/images/about/gnosis-global-campus-innovation-lab.jpg",
-    caption: "Campus Innovation Lab",
+    src: "/images/colleges/gallery/college-gallery-02.jpg",
+    caption: "Felicitation at NGI TBI",
+    alt: "Four team members at NGI TBI with a wrapped gift being presented in front of the NGI TBI and NSTEDB logos",
   },
   {
-    src: "/images/about/gnosis-global-advisory-boardroom.jpg",
-    caption: "Institutional Advisory Session",
+    src: "/images/colleges/gallery/college-gallery-03.jpg",
+    caption: "With the team at Nehru Group of Institutions TBI",
+    alt: "Five team members standing in front of the Nehru Group of Institutions Technology Business Incubator wall",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-04.jpg",
+    caption: "Workshop session in progress",
+    alt: "Students seated in a college hall during a workshop, with speakers at the front",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-05.jpg",
+    caption: "Students and faculty at a campus session",
+    alt: "A large group of students and faculty seated together in a red-brick college hall",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-06.jpg",
+    caption: "At SSN Incubation Foundation",
+    alt: "Seven team members standing in front of the SSN Incubation Foundation banner",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-07.jpg",
+    caption: "Students collaborating on an idea",
+    alt: "A group of students sitting in a circle on the floor, working together on an idea",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-08.jpg",
+    caption: "Hands-on prototyping session",
+    alt: "Students gathered around a desktop computer while a mentor guides them through a session",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-09.jpg",
+    caption: "At PSGCAS Centre for Innovation & Entrepreneurship",
+    alt: "Three team members standing beneath the PSGCAS Centre for Innovation, Incubation & Entrepreneurship sign",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-10.jpg",
+    caption: "At Amrita Vishwa Vidyapeetham",
+    alt: "Three team members standing in front of the Amrita Vishwa Vidyapeetham rankings banner",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-11.jpg",
+    caption: "With the team at VELS",
+    alt: "Four team members standing in front of the VELS sign",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-12.jpg",
+    caption: "With the team at MSAJCE",
+    alt: "Three team members standing beside the MSAJCE intake board in an office",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-13.jpg",
+    caption: "Mentoring students at the incubator",
+    alt: "A mentor speaking with a group of students during a session in an incubation space",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-14.jpg",
+    caption: "Students exploring a project demo",
+    alt: "Students gathered around a desk watching a project demonstration",
+  },
+  {
+    src: "/images/colleges/gallery/college-gallery-15.jpg",
+    caption: "Innovation session at Erode Sengunthar Engineering College",
+    alt: "A speaker addressing students and faculty in a packed college auditorium in Erode",
   },
 ];
 
@@ -378,59 +441,73 @@ export default function CollegesPage() {
                 19+ partner colleges &amp; groups engaged through FDPs, incubation, IPR cells &amp; global programmes
               </p>
             </div>
-            <div className="marquee-viewport marquee-fade relative w-full overflow-hidden py-1">
-              <div className="marquee-track-slow items-stretch gap-4">
+            <div className="marquee-viewport marquee-fade relative w-full overflow-hidden">
+              <div className="marquee-track-slow items-center">
                 {[...PARTNER_COLLEGES, ...PARTNER_COLLEGES].map((college, idx) => (
                   <Link
                     key={`${college}-${idx}`}
                     href="/contact?type=college"
-                    className="clay-shadow group shrink-0 w-64 sm:w-72 bg-white border-2 border-[#C9A227] rounded-2xl p-5 flex flex-col justify-between select-none"
+                    className="flex items-center shrink-0 group select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] focus-visible:ring-offset-2"
                   >
-                    <div className="mb-3">
-                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-1">
-                        Partner Institution
-                      </div>
-                      <div className="text-base font-bold text-[#1E1B16] leading-snug group-hover:text-[#7C5B0C] transition-colors">
+                    <div className="text-center px-8 sm:px-12">
+                      <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B16]/80 group-hover:text-[#9A7414] transition-colors whitespace-nowrap">
                         {college}
                       </div>
+                      <div className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5A5346]/75 whitespace-nowrap">
+                        Partner Institution
+                      </div>
                     </div>
-                    <div className="pt-2.5 border-t border-[#E8DFC5] flex items-center justify-between text-xs font-semibold text-[#7C5B0C]">
-                      <span>Advisory &amp; FDPs</span>
-                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Enquire <ArrowRight className="w-3.5 h-3.5 text-[#C9A227]" />
-                      </span>
-                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#C9A227] shrink-0"
+                    />
                   </Link>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Photo Gallery */}
+          {/* College Gallery */}
           <div className="mb-16">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
-              Photo Gallery
+            <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+                  College gallery
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16]">
+                  Programmes, Events &amp; MoU Signings
+                </h3>
+              </div>
+              <p className="max-w-md text-sm text-[#5A5346]">
+                FDPs, campus sessions and incubation visits from the work behind
+                Gnosis Global.
+              </p>
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#1E1B16] mb-6">
-              Programmes, Events &amp; MoU Signings
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {GALLERY.map((photo) => (
-                <div
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {GALLERY.map((photo, i) => (
+                <figure
                   key={photo.src}
-                  className="clay-shadow relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-[#C9A227] bg-[#FAF8F2]"
+                  className={`group relative overflow-hidden rounded-2xl bg-[#F1EBDD] shadow-[0_8px_20px_rgba(6,27,71,0.08)] ${
+                    i === 0
+                      ? "h-64 sm:col-span-2 sm:row-span-2 sm:h-auto"
+                      : "h-56 lg:h-[212px]"
+                  }`}
                 >
                   <Image
                     src={photo.src}
-                    alt={photo.caption}
+                    alt={photo.alt}
                     fill
-                    className="object-cover"
-                    sizes="(min-width: 640px) 33vw, 100vw"
+                    sizes={
+                      i === 0
+                        ? "(min-width: 1024px) 50vw, (min-width: 640px) 100vw, 100vw"
+                        : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    }
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 py-3">
-                    <span className="text-xs font-semibold text-white">{photo.caption}</span>
-                  </div>
-                </div>
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041635]/90 via-[#041635]/40 to-transparent px-4 pb-3 pt-10 text-[13px] font-semibold leading-snug text-white">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

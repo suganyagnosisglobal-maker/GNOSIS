@@ -210,6 +210,15 @@ export default function GlobalMapCarousel() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Image
+          src="/images/gnosis-global-partnership-map.png"
+          alt="World map with GNOSIS Global partner countries: India, Germany, South Korea, Taiwan, Vietnam, Malaysia, Singapore and Thailand"
+          width={1246}
+          height={501}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          className="mx-auto mb-8 h-auto w-full max-w-5xl"
+        />
+
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1A1D24]">
             Your Global Partnership Map Starts Here

@@ -115,9 +115,18 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white" aria-labelledby="school-services">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-16">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+              What we offer
+            </div>
+            <h2 id="school-services" className="font-display text-3xl sm:text-4xl font-bold text-[#1E1B16]">
+              Our Services for Schools
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:gap-7 mb-16">
             {[
               {
                 icon: "/images/services/icons/school-strategy-setup.svg",
@@ -139,18 +148,18 @@ export default function SchoolsPage() {
               return (
                 <div
                   key={item.title}
-                  className="clay-shadow bg-white border-2 border-[#C9A227] rounded-2xl p-7 flex flex-col items-center justify-center text-center"
+                  className="clay-shadow bg-white border-2 border-[#C9A227] rounded-2xl p-3 sm:p-6 md:p-7 aspect-square md:aspect-auto flex flex-col items-center justify-center text-center"
                 >
                   <Image
                     src={item.icon}
                     alt=""
                     width={80}
                     height={80}
-                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain mb-3"
+                    className="w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 object-contain mb-2 sm:mb-3 shrink-0"
                   />
-                  <h2 className="font-display text-2xl font-bold text-[#1E1B16]">
+                  <h3 className="font-display text-sm sm:text-xl md:text-2xl font-bold leading-snug text-[#1E1B16]">
                     {item.title}
-                  </h2>
+                  </h3>
                 </div>
               );
             })}
@@ -338,12 +347,6 @@ export default function SchoolsPage() {
                       <div className="text-base font-bold text-[#1E1B16] leading-snug group-hover:text-[#7C5B0C] transition-colors">
                         {school}
                       </div>
-                    </div>
-                    <div className="pt-2.5 border-t border-[#E8DFC5] flex items-center justify-between text-xs font-semibold text-[#7C5B0C]">
-                      <span>K–12 Programmes</span>
-                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Enquire <ArrowRight className="w-3.5 h-3.5 text-[#C9A227]" />
-                      </span>
                     </div>
                   </Link>
                 ))}

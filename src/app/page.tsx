@@ -92,6 +92,53 @@ const DIFFERENTIATOR_ICONS = [
   </svg>,
 ];
 
+const CAMPUS_SHOWCASES = [
+  {
+    key: "schools",
+    eyebrow: "Schools · K–12",
+    title: "Schools That Hosted Our Programmes",
+    stat: "17+",
+    statLabel:
+      "partner schools reached through K–12 innovation, IDEA labs & career programmes",
+    highlights: [
+      "K–12 Innovation & IDEA Labs",
+      "Career Awareness & Counselling",
+      "Keynotes, Workshops & Teacher Upskilling",
+      "Innovation Pipelines & Student Prototypes",
+    ],
+    image: "/images/services/gnosis-global-schools-k12-innovation.png",
+    imageAlt: "Illustration of a school building with a flag and clock",
+    walkingVariant: "school" as const,
+    ctaHref: "/services/schools",
+    ctaLabel: "Explore School Programmes",
+    partnerLabel: "Partner School",
+    partnerHref: "/services/schools",
+    partners: PARTNER_SCHOOLS,
+  },
+  {
+    key: "colleges",
+    eyebrow: "Colleges & Universities",
+    title: "Colleges & Universities Engaged",
+    stat: "19+",
+    statLabel:
+      "partner colleges & groups engaged through FDPs, incubation, IPR cells & global programmes",
+    highlights: [
+      "Faculty Development Programmes (FDPs)",
+      "Incubation, R&D & IPR Cells",
+      "Startup Funding Pathways & Grants",
+      "Global Alliances & Immersions",
+    ],
+    image: "/images/services/gnosis-global-colleges-faculty-development.png",
+    imageAlt: "Illustration of a college building with a graduation cap",
+    walkingVariant: "college" as const,
+    ctaHref: "/services/colleges",
+    ctaLabel: "Explore College Programmes",
+    partnerLabel: "Partner Institution",
+    partnerHref: "/services/colleges",
+    partners: PARTNER_COLLEGES,
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="bg-white text-[#1E1B16]">
@@ -362,145 +409,97 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Luxury Gold Boxy Marquee Section for Schools */}
-        <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12"
-          style={{ fontFamily: "var(--font-marquee), system-ui, sans-serif" }}
-        >
-          <div className="bg-white py-4 overflow-hidden">
-            <div className="flex flex-col items-center text-center mb-8">
-              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 rounded-3xl bg-gradient-to-b from-[#FAF8F2] via-[#FBF6E6]/70 to-white border border-[#E8DFC5] mb-3 overflow-hidden">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 600 220"
-                  className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
-                  fill="none"
-                  stroke="#9A7414"
-                  strokeWidth="1.5"
-                >
-                  <circle cx="80" cy="60" r="24" strokeDasharray="4 4" />
-                  <path d="M510 45 l24 10 -24 10 -24-10 z" />
-                  <path d="M495 58 v14 c0 5 30 5 30 0 v-14" />
-                  <rect x="65" y="145" width="34" height="26" rx="3" />
-                  <line x1="82" y1="145" x2="82" y2="171" />
-                  <circle cx="520" cy="155" r="18" />
-                </svg>
-                <Image
-                  src="/images/services/gnosis-global-schools-k12-innovation.png"
-                  alt="Schools"
-                  width={680}
-                  height={460}
-                  className="relative z-10 w-80 sm:w-[480px] md:w-[580px] h-auto object-contain mix-blend-multiply"
-                />
-              </div>
-              <WalkingStudents variant="school" />
-              <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#7C5B0C]">
-                Schools That Hosted Our Programmes
-              </div>
-              <p className="text-xs sm:text-sm text-[#5A5346] mt-1.5 max-w-xl">
-                17+ partner schools reached through K–12 innovation, IDEA labs &amp; career programmes
-              </p>
-            </div>
+        {/* Schools & Colleges Showcase */}
+        {CAMPUS_SHOWCASES.map((showcase, index) => (
+          <div
+            key={showcase.key}
+            className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${
+              index > 0 ? "mt-14" : ""
+            }`}
+            style={{ fontFamily: "var(--font-marquee), system-ui, sans-serif" }}
+          >
+            <div className="bg-white py-4 overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] items-center gap-8 lg:gap-14 mb-10">
+                {/* Illustration on transparent background, moved left */}
+                <div className="flex flex-col items-center lg:items-start">
+                  <Image
+                    src={showcase.image}
+                    alt={showcase.imageAlt}
+                    width={680}
+                    height={460}
+                    className="w-full max-w-[360px] sm:max-w-[480px] lg:max-w-[560px] h-auto object-contain"
+                  />
+                  <WalkingStudents variant={showcase.walkingVariant} />
+                </div>
 
-            <div className="marquee-viewport marquee-fade relative w-full overflow-hidden py-1">
-              <div className="marquee-track-slow items-stretch gap-4">
-                {[...PARTNER_SCHOOLS, ...PARTNER_SCHOOLS].map((school, idx) => (
-                  <Link
-                    key={`${school}-${idx}`}
-                    href="/services/schools"
-                    className="group shrink-0 w-64 sm:w-72 bg-[#FAF8F2] border border-[#DFD1A7] hover:border-[#C9A227] hover:bg-[#FBF6E6] rounded-xl p-5 shadow-2xs transition-all flex flex-col justify-between select-none"
-                  >
-                    <div className="mb-3">
-                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-1">
-                        Partner School
+                {/* Content on the right */}
+                <div className="text-center lg:text-left">
+                  <div className="inline-flex items-center rounded-full border border-[#E8DFC5] bg-[#FBF6E6] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#7C5B0C]">
+                    {showcase.eyebrow}
+                  </div>
+                  <h2 className="mt-4 font-display text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#061b47] leading-tight">
+                    {showcase.title}
+                  </h2>
+                  <div className="mt-3 flex flex-col items-center gap-1.5 sm:flex-row sm:items-baseline sm:justify-center sm:gap-3 lg:justify-start">
+                    <span className="font-display text-4xl sm:text-5xl font-bold text-[#9A7414] leading-none">
+                      {showcase.stat}
+                    </span>
+                    <span className="text-xs sm:text-sm text-[#5A5346] leading-snug max-w-sm">
+                      {showcase.statLabel}
+                    </span>
+                  </div>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2 text-left">
+                    {showcase.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="clay-chip flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#1E1B16]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A227]" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    <Link
+                      href={showcase.ctaHref}
+                      className="clay-btn inline-flex items-center justify-center gap-2 px-6 py-3 text-sm sm:text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7414] focus-visible:ring-offset-2"
+                    >
+                      {showcase.ctaLabel} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="marquee-viewport marquee-fade relative w-full overflow-hidden">
+                <div className="marquee-track-slow items-center">
+                  {[
+                    ...showcase.partners,
+                    ...showcase.partners,
+                  ].map((partner, idx) => (
+                    <Link
+                      key={`${partner}-${idx}`}
+                      href={showcase.partnerHref}
+                      className="flex items-center shrink-0 group select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227] focus-visible:ring-offset-2"
+                    >
+                      <div className="text-center px-8 sm:px-12">
+                        <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B16]/80 group-hover:text-[#9A7414] transition-colors whitespace-nowrap">
+                          {partner}
+                        </div>
+                        <div className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5A5346]/75 whitespace-nowrap">
+                          {showcase.partnerLabel}
+                        </div>
                       </div>
-                      <div className="text-base font-bold text-[#1E1B16] leading-snug group-hover:text-[#7C5B0C] transition-colors">
-                        {school}
-                      </div>
-                    </div>
-                    <div className="pt-2.5 border-t border-[#E8DFC5] flex items-center justify-between text-xs font-semibold text-[#7C5B0C]">
-                      <span>K–12 Programmes</span>
-                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Know More <ArrowRight className="w-3.5 h-3.5 text-[#C9A227]" />
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[#C9A227] shrink-0"
+                      />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Luxury Gold Boxy Marquee Section for Colleges */}
-        <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14"
-          style={{ fontFamily: "var(--font-marquee), system-ui, sans-serif" }}
-        >
-          <div className="bg-white py-4 overflow-hidden">
-            <div className="flex flex-col items-center text-center mb-8">
-              <div className="relative w-full max-w-2xl flex items-center justify-center py-6 px-4 rounded-3xl bg-gradient-to-b from-[#FAF8F2] via-[#FBF6E6]/70 to-white border border-[#E8DFC5] mb-3 overflow-hidden">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 600 220"
-                  className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
-                  fill="none"
-                  stroke="#061b47"
-                  strokeWidth="1.5"
-                >
-                  <path d="M75 45 l26 10 -26 10 -26-10 z" />
-                  <path d="M58 58 v14 c0 5 34 5 34 0 v-14" />
-                  <circle cx="520" cy="65" r="24" />
-                  <ellipse cx="520" cy="65" rx="10" ry="24" />
-                  <line x1="496" y1="65" x2="544" y2="65" />
-                  <rect x="65" y="145" width="36" height="28" rx="3" />
-                  <line x1="83" y1="145" x2="83" y2="173" />
-                  <circle cx="515" cy="160" r="18" strokeDasharray="4 4" />
-                </svg>
-                <Image
-                  src="/images/services/gnosis-global-colleges-faculty-development.png"
-                  alt="Colleges & Universities"
-                  width={680}
-                  height={460}
-                  className="relative z-10 w-80 sm:w-[480px] md:w-[580px] h-auto object-contain mix-blend-multiply"
-                />
-              </div>
-              <WalkingStudents variant="college" />
-              <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#7C5B0C]">
-                Colleges &amp; Universities Engaged
-              </div>
-              <p className="text-xs sm:text-sm text-[#5A5346] mt-1.5 max-w-xl">
-                19+ partner colleges &amp; groups engaged through FDPs, incubation, IPR cells &amp; global programmes
-              </p>
-            </div>
-
-            <div className="marquee-viewport marquee-fade relative w-full overflow-hidden py-1">
-              <div className="marquee-track-slow items-stretch gap-4">
-                {[...PARTNER_COLLEGES, ...PARTNER_COLLEGES].map((college, idx) => (
-                  <Link
-                    key={`${college}-${idx}`}
-                    href="/services/colleges"
-                    className="group shrink-0 w-64 sm:w-72 bg-[#FAF8F2] border border-[#DFD1A7] hover:border-[#C9A227] hover:bg-[#FBF6E6] rounded-xl p-5 shadow-2xs transition-all flex flex-col justify-between select-none"
-                  >
-                    <div className="mb-3">
-                      <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7414] mb-1">
-                        Partner Institution
-                      </div>
-                      <div className="text-base font-bold text-[#1E1B16] leading-snug group-hover:text-[#7C5B0C] transition-colors">
-                        {college}
-                      </div>
-                    </div>
-                    <div className="pt-2.5 border-t border-[#E8DFC5] flex items-center justify-between text-xs font-semibold text-[#7C5B0C]">
-                      <span>Advisory &amp; FDPs</span>
-                      <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        Know More <ArrowRight className="w-3.5 h-3.5 text-[#C9A227]" />
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </section>
 
       {/* 7. How We Work (5 Steps) */}
@@ -588,16 +587,31 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-5 bg-white border-2 border-[#C9A227] rounded-2xl p-7 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
-              <Award className="w-4 h-4 text-[#C9A227]" />
-              Meet The Founder
+            <div className="flex flex-col sm:flex-row sm:items-start gap-5 mb-4">
+              <div className="relative mx-auto sm:mx-0 w-28 h-36 shrink-0 rounded-[1.4rem] overflow-hidden border-2 border-[#C9A227] bg-gradient-to-br from-[#FBF6E6] via-white to-[#EFE0C4] p-1.5 shadow-[0_10px_24px_rgba(154,116,20,0.2)]">
+                <div className="relative w-full h-full rounded-[1.05rem] overflow-hidden">
+                  <Image
+                    src="/images/founder/suganya-gladies.webp"
+                    alt="Suganya Gladies AX, Founder and Institutional Strategist at GNOSIS Global"
+                    fill
+                    sizes="112px"
+                    className="object-cover object-[center_18%]"
+                  />
+                </div>
+              </div>
+              <div className="min-w-0 text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+                  <Award className="w-4 h-4 text-[#C9A227]" />
+                  Meet The Founder
+                </div>
+                <h3 className="font-display text-2xl font-bold text-[#1E1B16]">
+                  {SITE_CONFIG.founder}
+                </h3>
+                <p className="text-xs font-medium text-[#7C5B0C]">
+                  {SITE_CONFIG.founderTitle} &bull; 13+ Years Experience
+                </p>
+              </div>
             </div>
-            <h3 className="font-display text-2xl font-bold text-[#1E1B16]">
-              {SITE_CONFIG.founder}
-            </h3>
-            <p className="text-xs font-medium text-[#7C5B0C] mb-4">
-              {SITE_CONFIG.founderTitle} &bull; 13+ Years Experience
-            </p>
             <blockquote className="text-sm italic text-[#5A5346] border-l-2 border-[#C9A227] pl-4 mb-5">
               &ldquo;I have already walked every road on this map. Let me save
               you the detours — the right person at the right time turns years

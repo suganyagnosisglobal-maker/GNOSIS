@@ -42,6 +42,59 @@ const JOURNEY = [
   },
 ];
 
+const GALLERY = [
+  {
+    src: "/images/founder/gallery/founder-gallery-02.jpg",
+    caption: "Representing IDEA at the National Innovator's Conclave 2025",
+    alt: "Collage of Suganya presenting IDEA to a panel at the National Innovator's Conclave 2025",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-01.jpg",
+    caption: "Welcoming the chief guest at NGI TBI",
+    alt: "Suganya presenting a bouquet to a chief guest at NGI TBI, with a floral painting behind them",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-03.jpg",
+    caption: "Speaking at the National Innovator's Conclave 2025",
+    alt: "Collage of Suganya speaking at a podium, the inaugural ceremony and the audience at the conclave",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-04.jpg",
+    caption: "Wall of Fame at the National Innovator's Conclave 2025",
+    alt: "Group photo on stage under the Wall of Fame banner at the National Innovator's Conclave 2025",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-05.jpg",
+    caption: "Product showcase at the conclave",
+    alt: "Collage of guests and students looking at student projects and a drone at the product showcase",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-06.jpg",
+    caption: "With the chief guest and student teams",
+    alt: "Collage of the chief guest speaking, Suganya at the podium and a group of students at the conclave",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-07.jpg",
+    caption: "With the NGI TBI team",
+    alt: "Suganya with four team members in front of the NGI TBI wall",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-08.jpg",
+    caption: "Speaking at a school prize distribution",
+    alt: "Suganya speaking into a microphone at a school prize distribution, with guests seated behind her",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-09.jpg",
+    caption: "Students showing their robot to the chief guest",
+    alt: "A chief guest speaking with school students beside their robot on a table",
+  },
+  {
+    src: "/images/founder/gallery/founder-gallery-10.jpg",
+    caption: "Presenting IDEA at a review meeting",
+    alt: "Suganya standing at the end of a meeting table and presenting a file to a panel",
+  },
+];
+
 export default function FounderPage() {
   return (
     <div className="bg-white text-[#1E1B16] overflow-x-clip">
@@ -373,6 +426,58 @@ export default function FounderPage() {
                   {r.title}
                 </h3>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Gallery */}
+      <section
+        id="gallery"
+        className="scroll-mt-28 lg:scroll-mt-32 py-16 sm:py-20 bg-white"
+        aria-labelledby="founder-gallery"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-widest text-[#9A7414] mb-2">
+                Founder gallery
+              </div>
+              <h2 id="founder-gallery" className="font-display text-3xl sm:text-4xl font-bold text-[#061b47] leading-tight">
+                Moments from the journey
+              </h2>
+            </div>
+            <p className="max-w-md text-sm sm:text-base text-[#5A5346]">
+              Conclaves, campus visits and student showcases from the work behind
+              Gnosis Global.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {GALLERY.map((photo, i) => (
+              <figure
+                key={photo.src}
+                className={`group relative overflow-hidden rounded-2xl bg-[#F1EBDD] shadow-[0_8px_20px_rgba(6,27,71,0.08)] ${
+                  i === 0
+                    ? "h-64 sm:col-span-2 sm:row-span-2 sm:h-auto"
+                    : "h-56 lg:h-[212px]"
+                }`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={
+                    i === 0
+                      ? "(min-width: 1024px) 50vw, (min-width: 640px) 100vw, 100vw"
+                      : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  }
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041635]/90 via-[#041635]/40 to-transparent px-4 pb-3 pt-10 text-[13px] font-semibold leading-snug text-white">
+                  {photo.caption}
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>

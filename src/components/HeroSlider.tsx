@@ -79,7 +79,7 @@ export default function HeroSlider() {
       aria-label="GNOSIS Global Highlights"
     >
       {/* True Full-Width Edge-to-Edge Widescreen Hero Stage */}
-      <div className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden bg-[#061b47]">
+      <div className="relative w-full min-h-[500px] sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[600px] overflow-hidden bg-[#061b47]">
         {SLIDES.map((slide, i) => (
           <div
             key={slide.src}
@@ -87,19 +87,25 @@ export default function HeroSlider() {
               i === index ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
             }`}
           >
-            {/* Crisp Full-Bleed 16:9 Background Photo (no blue blur overlay) */}
+            {/* Crisp Full-Bleed 16:9 Background Photo */}
             <Image
               src={slide.src}
               alt={slide.alt}
               fill
               sizes="100vw"
-              className="object-cover object-[72%_center] sm:object-right"
+              className="object-cover object-[82%_center] xl:object-center"
               priority={i === 0}
             />
 
-            {/* Left Editorial Headline + Accent Bar + Pill Subtitle */}
-            <div className="relative z-10 max-w-7xl mx-auto px-14 sm:px-16 lg:px-20 h-full flex items-center pb-14 sm:pb-16">
-              <div className="max-w-xl sm:max-w-2xl space-y-4 drop-shadow-[0_2px_12px_rgba(4,22,59,0.55)]">
+            {/* Bottom scrim keeps the caption readable below the subject on mobile and tablet */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,#03102B_0%,rgba(3,16,43,0.97)_28%,rgba(3,16,43,0.88)_46%,rgba(3,16,43,0.7)_56%,rgba(3,16,43,0.35)_66%,rgba(3,16,43,0.1)_78%,rgba(3,16,43,0)_100%)] xl:hidden"
+            />
+
+            {/* Editorial Headline + Accent Bar + Pill Subtitle */}
+            <div className="relative z-10 max-w-7xl mx-auto px-14 sm:px-20 h-full flex items-end xl:items-center pb-20 sm:pb-24 xl:pb-16">
+              <div className="max-w-xl sm:max-w-2xl space-y-4 drop-shadow-[0_2px_12px_rgba(4,22,59,0.65)]">
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-[58px] font-bold text-white leading-[1.08] tracking-tight">
                   {slide.line1}{" "}
                   <span className="block text-[#E5C158]">{slide.highlight}</span>

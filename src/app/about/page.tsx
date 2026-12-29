@@ -18,7 +18,7 @@ const LEADERSHIP = [
   },
   {
     name: "Dr. Devandran",
-    role: "Chief Partnerships Officer (CPO)",
+    role: "Director of Institutional Partnerships",
     photo: "/images/team/devandran.webp",
     photoClass: "",
   },
@@ -65,14 +65,14 @@ const ADDITIONAL_LEADERS: LeaderProfileData[] = [
   },
   {
     id: "devandran",
-    eyebrow: "Our Chief Partnerships Officer",
+    eyebrow: "Our Director of Institutional Partnerships",
     name: "Dr. Devandran",
     roleLine:
-      "Chief Partnerships Officer (CPO), GNOSIS Global | Global Alliances & University Partnerships",
+      "Director of Institutional Partnerships, GNOSIS Global | Global Alliances & University Partnerships",
     photo: "/images/team/devandran.webp",
-    alt: "Dr. Devandran, Chief Partnerships Officer at GNOSIS Global",
+    alt: "Dr. Devandran, Director of Institutional Partnerships at GNOSIS Global",
     bio: [
-      "Dr. Devandran is Chief Partnerships Officer at GNOSIS Global, leading the development of the organisation's international university and industry network. He works with partner institutions and campuses to identify collaborations that fit their academic goals, departments and students.",
+      "Dr. Devandran is Director of Institutional Partnerships at GNOSIS Global, leading the development of the organisation's international university and industry network. He works with partner institutions and campuses to identify collaborations that fit their academic goals, departments and students.",
       "His role covers partner outreach, relationship management and alliance building — supporting MoUs, student and faculty exchanges, global immersion programmes and overseas internships. By keeping academic fit and quality at the centre of every partnership, he helps GNOSIS Global give institutions a network they can rely on.",
     ],
   },

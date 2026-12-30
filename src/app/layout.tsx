@@ -3,6 +3,8 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LeadPopup from "@/components/LeadPopup";
+import GnosisPreloader from "@/components/GnosisPreloader";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-marquee",
@@ -24,9 +26,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-[#1E1B16]">
+        <GnosisPreloader duration={2500} oncePerSession={false} />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <LeadPopup />
       </body>
     </html>
   );

@@ -42,7 +42,7 @@ export default function StageTabs() {
         role="tablist"
         aria-label="The four student stages"
         onKeyDown={onKeyDown}
-        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
       >
         {STUDENT_STAGES.map((s, i) => {
           const selected = i === active;
@@ -56,7 +56,7 @@ export default function StageTabs() {
               aria-controls={`stage-panel-${i}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex flex-col items-center gap-2 rounded-2xl border-2 px-3 py-3.5 text-center transition-all duration-200 sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-4 sm:text-left ${
+              className={`group flex flex-col items-center gap-2 rounded-2xl border-2 px-3 py-3.5 text-center transition-all duration-200 lg:flex-row lg:gap-3 lg:px-4 lg:py-4 lg:text-left ${
                 selected
                   ? "border-[#C9A227] bg-[#FBF6E6] shadow-[0_10px_24px_rgba(154,116,20,0.16)]"
                   : "border-[#E8DFC5] bg-white hover:border-[#C9A227]/70"
@@ -88,10 +88,10 @@ export default function StageTabs() {
         aria-labelledby={`stage-tab-${active}`}
         className="mt-5 rounded-3xl border-2 border-[#E8DFC5] bg-white p-6 shadow-[0_14px_34px_rgba(6,27,71,0.08)] sm:p-9"
       >
-        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-          <div>
-            <div className="flex items-start gap-4">
-              <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#C9A227]/40 bg-[#FBF6E6] p-1">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+          <div className="min-w-0">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#C9A227]/40 bg-[#FBF6E6] p-1 sm:h-20 sm:w-20">
                 <Image
                   src={STAGE_ART[stage.key]}
                   alt=""
@@ -100,11 +100,11 @@ export default function StageTabs() {
                   className="h-full w-full object-contain"
                 />
               </span>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A7414]">
                   Stage {stage.num}
                 </div>
-                <h3 className="font-display text-2xl font-bold leading-tight text-[#061b47] sm:text-3xl">
+                <h3 className="break-words font-display text-2xl font-bold leading-tight text-[#061b47] sm:text-3xl">
                   {stage.title}
                 </h3>
               </div>
@@ -131,7 +131,7 @@ export default function StageTabs() {
             </Link>
           </div>
 
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             <div className="rounded-2xl border border-[#E8DFC5] bg-[#FAF8F2] p-5">
               <h4 className="font-display text-lg font-bold text-[#061b47]">What you do</h4>
               <ul className="mt-3 space-y-2.5">
@@ -155,15 +155,15 @@ export default function StageTabs() {
             </div>
 
             {stage.key === "cohort" && (
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                 {COHORT_SUBSTAGES.map((sub) => (
                   <div
                     key={sub.key}
-                    className="rounded-2xl border border-[#C9A227]/45 bg-white p-3 text-center"
+                    className="rounded-2xl border border-[#C9A227]/45 bg-white p-2 text-center sm:p-3"
                     title={sub.text}
                   >
-                    <GoldIcon name={SUB_ICONS[sub.key]} className="mx-auto h-10 w-10 text-[#C9A227] sm:h-11 sm:w-11" />
-                    <div className="mt-1.5 font-display text-sm font-bold text-[#061b47] sm:text-base">
+                    <GoldIcon name={SUB_ICONS[sub.key]} className="mx-auto h-9 w-9 text-[#C9A227] sm:h-11 sm:w-11" />
+                    <div className="mt-1.5 font-display text-[13px] font-bold text-[#061b47] sm:text-base">
                       {sub.label}
                     </div>
                   </div>

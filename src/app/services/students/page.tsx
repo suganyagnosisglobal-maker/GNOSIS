@@ -220,51 +220,6 @@ export default function StudentServicesPage() {
         </div>
       </section>
 
-      {/* 3. STUDENT GALLERY */}
-      <section className="bg-[#FAF8F2] py-16 sm:py-20" aria-labelledby="student-gallery">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-9 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between stu-reveal">
-            <div>
-              <div className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9A7414]">
-                Student gallery
-              </div>
-              <h2 id="student-gallery" className="font-display text-3xl font-bold text-[#061b47] sm:text-4xl">
-                Learning in action
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#5A5346] sm:text-base">
-              From idea to prototype, mentoring to career direction, students
-              learn by doing on their own campus.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {GALLERY.map((photo, i) => (
-              <figure
-                key={photo.src}
-                style={{ ["--stu-delay" as string]: `${(i % 4) * 70}ms` }}
-                className={`stu-reveal group relative overflow-hidden rounded-2xl bg-[#F1EBDD] shadow-[0_8px_20px_rgba(6,27,71,0.08)] ${
-                  i === 0
-                    ? "h-64 sm:col-span-2 sm:row-span-2 sm:h-auto"
-                    : "h-56 lg:h-[212px]"
-                }`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes={i === 0 ? "(min-width: 1024px) 50vw, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041635]/90 via-[#041635]/40 to-transparent px-4 pb-3 pt-10 text-[13px] font-semibold leading-snug text-white">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. HOW THE STUDENT JOURNEY WORKS */}
       <section className="bg-white py-16 sm:py-20" aria-labelledby="student-journey">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -564,6 +519,48 @@ export default function StudentServicesPage() {
                 <div className="mt-2 text-sm leading-snug text-[#5A5346]">{stat.label}</div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-14 stu-reveal">
+            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9A7414]">
+                  Student gallery
+                </div>
+                <h3 id="student-gallery" className="font-display text-2xl font-bold text-[#061b47] sm:text-3xl">
+                  Learning in action
+                </h3>
+              </div>
+              <p className="max-w-md text-sm text-[#5A5346] sm:text-base">
+                From idea to prototype, mentoring to career direction, students
+                learn by doing on their own campus.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {GALLERY.map((photo, i) => (
+                <figure
+                  key={photo.src}
+                  style={{ ["--stu-delay" as string]: `${(i % 4) * 70}ms` }}
+                  className={`stu-reveal group relative overflow-hidden rounded-2xl bg-[#F1EBDD] shadow-[0_8px_20px_rgba(6,27,71,0.08)] ${
+                    i === 0
+                      ? "h-64 sm:col-span-2 sm:row-span-2 sm:h-auto"
+                      : "h-56 lg:h-[212px]"
+                  }`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes={i === 0 ? "(min-width: 1024px) 50vw, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041635]/90 via-[#041635]/40 to-transparent px-4 pb-3 pt-10 text-[13px] font-semibold leading-snug text-white">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
